@@ -1,0 +1,249 @@
+                             Ministerul Educaţiei, Cercetării, Tineretului şi Sportului
+                                    Centrul Naţional de Evaluare şi Examinare
+
+                             Examenul de bacalaureat 2012
+                                           Proba E. d)
+
+                             Proba scrisă la INFORMATICĂ
+                                        Limbajul C/C++
+
+                                                                                               Varianta 4
+
+Filiera teoretică, profilul real, specializările: matematică-informatică
+                                                              matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+• Toate subiectele sunt obligatorii. Se acordă 10 puncte din oficiu.
+• Timpul efectiv de lucru este de 3 ore.
+• În rezolvările cerute, identificatorii utilizaţi trebuie să respecte precizările din
+enunţ (bold), iar în lipsa unor precizări explicite, notaţiile trebuie să corespundă cu
+semnificaţiile asociate acestora (eventual în formă prescurtată).
+• În programele cerute, datele de intrare se consideră corecte, validarea acestora
+nefiind necesară.
+
+SUBIECTUL I                                                                              (30 de puncte)
+
+Pentru itemul 1, scrieţi pe foaia de examen litera corespunzătoare răspunsului corect.
+
+1. Variabila x este de tip întreg şi memorează un număr natural. ((x%5+1)%5+1)%5
+
+Expresia alăturată are valoarea 0 dacă şi numai dacă expresia
+
+x%5 are valoarea:                                                            (4p.)
+
+a. 1            b. 2                                  c. 3                               d. 4
+
+2. Se consideră algoritmul alăturat,                   citeşte n,p (numere naturale nenule)
+reprezentat în pseudocod.
+S-a notat cu x%y restul împărţirii numărului           s←0
+natural x la numărul natural nenul y.                 ┌pentru i←1,n execută
+                                                      │ j←i
+a) Scrieţi valoarea afişată dacă se citesc, în        │┌cât timp j%p≠0 execută
+
+această ordine, numerele 7, 5.  (6p.)                 ││ j←j-1
+                                                      │└■
+b) Scrieţi două seturi de date de intrare,
+      formate din numere naturale cu cel mult         │ s←s+j
+      două cifre fiecare, astfel încât în urma        └■
+      executării algoritmului, pentru fiecare dintre
+      acestea, să se afişeze valoarea 28. (4p.)        scrie s
+
+c) Scrieţi în pseudocod un algoritm, echivalent cu cel dat, în care să se înlocuiască structura
+
+pentru...execută cu o structură repetitivă cu test final.                                                              (6p.)
+
+d) Scrieţi programul C/C++ corespunzător algoritmului dat.                                                             (10p.)
+
+Probă scrisă la Informatică                                                                    Varianta 4
+
+Limbajul C/C++
+
+Filiera teoretică, profilul real, specializările: matematică-informatică, matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+                                1
+                             Ministerul Educaţiei, Cercetării, Tineretului şi Sportului
+                                    Centrul Naţional de Evaluare şi Examinare
+
+SUBIECTUL al II-lea                                                                      (30 de puncte)
+
+Pentru fiecare dintre itemii 1 şi 2 scrieţi pe foaia de examen litera corespunzătoare
+
+răspunsului corect.
+
+1. Într-un arbore cu rădăcină considerăm că un nod se află pe nivelul x dacă lanţul elementar
+
+care are o extremitate în nodul respectiv şi cealaltă extremitate în rădăcina arborelui are
+
+lungimea x. Pe nivelul 0 se află un singur nod (rădăcina).
+
+Se consideră arborele cu 7 noduri, numerotate de la 1 la 7, reprezentat prin vectorul de
+
+„taţi” (0,1,1,3,4,2,3). Mulţimea tuturor nodurilor aflate pe nivelul 2 este:                                           (4p.)
+
+a. {1, 2, 6}                 b. {2, 3}     c. {4, 7}                                     d. {4, 6, 7}
+
+2. Se consideră graful neorientat cu şase noduri, reprezentat
+
+alăturat.
+
+Numărul minim de muchii ce trebuie adăugate, astfel încât în
+
+graful obţinut fiecare nod să aparţină unui ciclu, este:                     (4p.)
+
+a. 1                         b. 2          c. 4                                          d. 5
+
+Scrieţi pe foaia de examen răspunsul pentru fiecare dintre cerinţele următoare.
+
+3. Se consideră declararea alăturată, în care variabilele t1 şi t2 struct triunghi {
+                                                                                               int a,b,c;
+memorează lungimile laturilor a două triunghiuri.
+                                                                                               } t1, t2;
+Scrieţi o expresie C/C++ care are valoarea 1 dacă şi numai dacă
+
+triunghiul corespunzător variabilei t1 are perimetrul strict mai
+
+mare decât perimetrul triunghiului corespunzător variabilei t2.
+
+                                                                             (6p.)
+
+4. Se consideră două şiruri de caractere a, de lungime na şi b, de lungime nb.
+
+Şirul a este numit sufix al şirului b dacă na≤nb şi subşirul lui b determinat de ultimele sale
+
+na caractere coincide cu a.
+
+În secvenţa de instrucţiuni de mai jos variabila i este de tip întreg, iar variabila s
+
+memorează un şir cu cel mult 20 de caractere.
+
+Fără a utiliza alte variabile, scrieţi una sau mai multe instrucţiuni care pot înlocui punctele
+
+de suspensie astfel încât, în urma executării secvenţei obţinute, să se afişeze pe ecran, în
+
+ordinea descrescătoare a lungimii, separate prin câte un spaţiu, toate sufixele şirului
+
+memorat în variabila s, ca în exemplu.
+
+Exemplu: pentru şirul elevi se afişează: elevi levi evi vi i
+
+for(i=0;i<strlen(s);i++)
+
+      ..................                                                                                               (6p.)
+
+5. Scrieţi un program C/C++ care citeşte de la tastatură un număr natural n (2<n≤15) şi
+       construieşte în memorie un tablou bidimensional cu n linii şi n coloane în care:
+       - toate elementele din prima coloană au valoarea 1;
+       - ultima linie conţine, în ordine strict crescătoare, numerele naturale din intervalul [1, n];
+       - oricare alt element este obţinut prin însumarea celor două elemente vecine cu el, aflate
+       pe linia imediat următoare şi pe aceeaşi coloană cu el, respectiv pe aceeaşi linie cu el şi pe
+       coloana anterioară, ca în exemplu.
+
+Programul afişează pe ecran tabloul obţinut, fiecare linie a tabloului 1 5 15 35
+
+pe câte o linie a ecranului, elementele fiecărei linii fiind separate prin 1 4 10 20
+                                                                                         1 3 6 10
+câte un spaţiu.
+Exemplu: pentru n=4 pe ecran se afişează tabloul alăturat. (10p.) 1 2 3 4
+
+Probă scrisă la Informatică                                                                    Varianta 4
+
+Limbajul C/C++
+
+Filiera teoretică, profilul real, specializările: matematică-informatică, matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+                                        2
+                             Ministerul Educaţiei, Cercetării, Tineretului şi Sportului
+                                    Centrul Naţional de Evaluare şi Examinare
+
+SUBIECTUL al III-lea                                                                     (30 de puncte)
+
+Pentru itemul 1, scrieţi pe foaia de examen litera corespunzătoare răspunsului corect.
+
+1. Utilizând metoda backtracking se generează, în ordine lexicografică, toate şirurile de
+
+maximum 4 litere distincte din mulţimea {a, v, i, o, n}. Primele 5 şiruri generate sunt, în
+
+această ordine: a, ai, ain, aino, ainv. Imediat după şirul avn se generează:                                           (4p.)
+
+a. avi                       b. avni        c. avo                                       d. iano
+
+Scrieţi pe foaia de examen răspunsul pentru fiecare dintre cerinţele următoare.
+
+2. Se consideră subprogramul f, definit int f(int x,int y)
+
+alăturat. Scrieţi valorile f(3,4) şi f(2,20). { if(x*2>y)
+
+                                         (6p.)         return x;
+                                                    return f(x*2,y);
+
+                                                 }
+
+3. Se consideră subprogramul zero, cu doi parametri:
+
+• n, prin care primeşte o valoare naturală 2<n<50;
+
+• v, prin care primeşte un tablou unidimensional cu 2•n elemente, numere naturale cu cel
+
+   mult 4 cifre. Numărul de elemente pare este egal cu numărul de elemente impare.
+
+   Elementele au indici de la 1 la 2•n.
+
+Subprogramul modifică tabloul astfel încât elementele impare să aibă indici impari, iar
+
+elementele pare să aibă indici pari. Tabloul modificat este furnizat tot prin parametrul v.
+
+Scrieţi definiţia completă a subprogramului.
+
+Exemplu: dacă n=5 şi v=(4, 5, 0, 9, 10, 7, 15, 3, 8, 10),
+
+atunci după apel o soluţie posibilă este: v=(5, 4, 9, 0, 15, 10, 7, 8, 3, 10).                                         (10p.)
+
+4. Fişierul bac.txt conţine pe prima linie un număr natural par n cu cel mult 3 cifre, iar pe
+
+următoarea linie un şir de n numere naturale cu cel mult nouă cifre. Numerele din şir sunt
+
+separate prin câte un spaţiu.
+
+Se cere să se afişeze pe ecran mesajul Da dacă în şir există un element care să fie strict
+
+mai mare decât jumătate dintre numerele din şir.
+
+Dacă în şir nu se află o astfel de valoare, pe ecran se afişează mesajul Nu.
+
+Pentru determinarea numărului cerut se utilizează un algoritm eficient din punctul de
+
+vedere al memoriei şi al timpului de executare.
+
+Exemplu: dacă fişierul bac.txt are conţinutul
+
+6
+
+8 34 34 34 5 34
+
+atunci pe ecran se afişează Nu, iar dacă fişierul are conţinutul
+
+8
+
+1 5 6 12 3 12 12 9
+
+atunci pe ecran se afişează Da.
+
+a) Descrieţi în limbaj natural algoritmul utilizat, justificând eficienţa acestuia.                                    (4p.)
+
+b) Scrieţi programul C/C++ corespunzător algoritmului descris.                                                         (6p.)
+
+Probă scrisă la Informatică                                                                       Varianta 4
+
+Limbajul C/C++
+
+Filiera teoretică, profilul real, specializările: matematică-informatică, matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+                                         3
+

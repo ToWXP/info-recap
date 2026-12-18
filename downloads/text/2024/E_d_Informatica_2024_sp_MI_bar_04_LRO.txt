@@ -1,0 +1,176 @@
+                                                    Ministerul Educației
+                                Centrul Național de Politici și Evaluare în Educație
+
+                                 Examenul național de bacalaureat 2024
+                                                      Proba E. d)
+
+                                                   INFORMATICĂ
+
+                                             BAREM DE EVALUARE ȘI DE NOTARE
+                                           (comun pentru limbajele C/C++ și Pascal)
+
+                                                                                                                                    Varianta 4
+
+Filieră teoretică, profil real, specializare matematică-informatică / matematică-informatică intensiv informatică
+Filieră vocațională, profil militar, specializare matematică-informatică
+
+• Se punctează orice modalitate de rezolvare corectă a cerinţelor.
+• Nu se acordă punctaje intermediare, altele decât cele precizate explicit în barem. Nu se
+acordă fracţiuni de punct.
+
+• Se acordă zece puncte din oficiu. Nota finală se calculează prin împărțirea la zece a
+punctajului total acordat pentru lucrare.
+
+• Utilizarea unui tip de date care depăşeşte domeniul de valori precizat în enunţ (de exemplu
+tipuri întregi cu semn pentru memorarea numerelor naturale, dimensiune a tablourilor) este
+acceptată din punctul de vedere al corectitudinii programului, dacă acest lucru nu afectează
+funcționarea sa.
+
+SUBIECTUL I                                                                           (20 de puncte)
+ 1a 2b 3d 4d 5c
+                                                 5x4p.
+
+SUBIECTUL al II - lea                                                                                        (40 de puncte)
+ 1. a. Răspuns corect: 1 1 3 1 5
+                                                  6p. Se acordă numai 1p. dacă doar un număr este
+     b. Pentru răspuns corect                           conform cerinței pe poziția corespunzătoare, numai
+                                                        2p. dacă doar două numere sunt conform cerinței pe
+     c. Pentru program corect                           poziția corespunzătoare, numai 3p. dacă doar trei
+     -declarare a variabilelor                          numere sunt conform cerinței pe poziția
+     -citire a datelor                                  corespunzătoare, numai 4p. dacă doar patru numere
+     -afișare a datelor                                 sunt conform cerinței pe poziția corespunzătoare și
+     -instrucțiune de decizie                           numai 5p. dacă în continuarea numerelor cerute, se
+     -instrucțiuni repetitive (*)                       precizează și alte numere.
+     -atribuiri
+     -corectitudine globală a programului1)       6p. Se acordă câte 3p. pentru fiecare dintre cele două valori
+     d. Pentru algoritm pseudocod corect                conform cerinţei (numere din intervalul [16,31]).
+     -utilizare a unei structuri repetitive de
+     tipul indicat (*)                           10p. (*) Se acordă numai 2p. dacă doar una dintre
+     -aspecte specifice ale secvenței obținute    1p. instrucțiunile repetitive este conform cerinței.
+     prin înlocuire, conform cerinței (**)        1p.
+     -algoritm complet, corectitudine globală a   1p.
+     algoritmului1)                               2p.
+ 2. Pentru răspuns corect                         3p.
+                                                  1p.
+ 3. Pentru răspuns corect                         1p.
+     -inițializare a variabilei c
+     -verificare a proprietății cerute (*)        6p. (*) Se acordă punctajul pentru orice formă de structură
+     -corectitudine globală a secvenței1)               repetitivă de tipul cerut (pentru ... execută, for ... do
+
+                                                  2p. etc.).
+                                                        (**) Se acordă câte 1p. pentru fiecare aspect specific
+
+                                                  3p. (expresie de inițializare a contorului, expresie pentru
+                                                        valoarea finală a contorului, doar actualizare implicită
+
+                                                  1p. a contorului) conform cerinței.
+                                                  6p. Se acordă câte 2p. pentru fiecare aspect specific (liste
+
+                                                        de adiacență ale unui graf parțial, graf conex, graf fără
+                                                        cicluri) conform cerinței.
+                                                  6p. (*) Se acordă câte 1p. pentru fiecare aspect specific
+                                                  1p. (identificare a lungimii unui cuvânt, identificare a unei
+                                                  4p. vocale/consoane, identificare a unui cuvânt cu/fără
+                                                  1p. proprietatea cerută, algoritm de bază de verificare a
+                                                        unei proprietăți într-o serie de valori) conform cerinței.
+
+Probă scrisă la INFORMATICĂ                                                                                        Varianta 4
+
+Filieră teoretică, profil real, specializare matematică-informatică / matematică-informatică intensiv informatică
+
+Filieră vocațională, profil militar, specializare matematică-informatică
+
+Barem de evaluare și de notare
+
+                                                 Pagina 1 din 2
+                                                    Ministerul Educației
+                                Centrul Național de Politici și Evaluare în Educație
+
+SUBIECTUL al III - lea                                                                    (30 de puncte)
+
+1. Pentru subprogram corect                  10p. (*) Se acordă câte 1p. pentru fiecare aspect al
+
+-antet al subprogramului (*)                 2p. antetului (structură, parametru de intrare) conform
+
+-verificare a proprietății cerute (**)       6p. cerinței.
+
+-instrucțiune/instrucțiuni de returnare a         (**) Se acordă câte 1p. pentru fiecare aspect specific
+
+rezultatului                                 1p. (algoritm de bază pentru parcurgerea cifrelor unui
+
+-declarare a tuturor variabilelor locale,         număr, algoritm de bază pentru verificarea unei
+
+corectitudine globală a subprogramului1) 1p. proprietăți/numărare pentru o serie de valori, număr
+
+                                                  care conține toate cele patru cifre indicate, număr care
+
+                                                  nu conține alte cifre decât cele indicate, număr de 9
+
+                                                  cifre, cifre suport verificate) conform cerinței.
+
+2. Pentru program corect                     10p. (*) Se acordă câte 1p. pentru fiecare aspect specific
+
+-declarare a unei variabile care să               (acces la un element al tabloului, construire a unui
+
+permită memorarea unui tablou                     număr generat prin alipirea unui număr de o cifră la o
+
+bidimensional, conform cerinței              1p. altă valoare, construire a unui număr generat prin
+
+-citire a datelor                            1p. alipirea unui număr de două cifre la o altă valoare,
+
+-construire a tabloului cerut (*)            6p. număr minim generat, elemente suport, construire în
+
+-afișare a datelor în formatul cerut         1p. memorie) conform cerinței.
+
+-declarare a variabilelor simple,
+
+corectitudine globală a programului1)        1p.
+
+3. a. Pentru răspuns corect                  2p. (*) Se acordă punctajul chiar dacă algoritmul ales nu
+
+- descriere coerentă a algoritmului,              este eficient.
+
+conform cerinței (*)                         1p. (**) Se acordă numai 3p. dacă algoritmul este
+
+- elemente de eficienţă justificate,              principial corect, dar nu oferă rezultatul cerut pentru
+
+conform cerinței                             1p. toate seturile de date de intrare.
+
+b. Pentru program corect                     8p. (***) Se acordă punctajul numai pentru un algoritm
+
+- operaţii cu fişiere: declarare, pregătire       liniar (de complexitate O(n)), care utilizează eficient
+
+în vederea citirii, citire din fişier        1p. memoria.
+
+- determinare a valorilor, conform cerinței       O soluţie posibilă citește datele din fișier și, pe măsura
+
+(*),(**)                                     5p. parcurgerii lor determină cifra maximă întâlnită
+
+- utilizare a unui algoritm eficient,             (cifMax), și primul și ultimul număr dintre cele citite
+
+conform cerinței (***)                       1p. care conțin această cifră (p, respectiv u). Pentru
+
+- declarare a variabilelor, afișare a             fiecare număr citit x se determină cifra maximă, cm
+
+datelor conform cerinței, corectitudine           (maximul dintre x%10 și [x/10]) și, dacă cm>cifMax se
+
+globală a programului1)                      1p. actualizează cifMax, p și u (cifMaxcm, px, u-1),
+
+                                                  iar dacă cm=cifMax, se actualizează u (ux). După
+
+                                                  parcurgerea tuturor numerelor, se afișează p și u sau
+
+                                                  mesajul indicat (dacă u=-1).
+
+1) Corectitudinea globală vizează structura, sintaxa, alte aspecte neprecizate în barem.
+
+Probă scrisă la INFORMATICĂ                                                                                        Varianta 4
+
+Filieră teoretică, profil real, specializare matematică-informatică / matematică-informatică intensiv informatică
+
+Filieră vocațională, profil militar, specializare matematică-informatică
+
+Barem de evaluare și de notare
+
+                                             Pagina 2 din 2
+

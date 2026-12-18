@@ -1,0 +1,158 @@
+                                                    Ministerul Educaţiei
+                                Centrul Național de Politici și Evaluare în Educație
+
+                                 Examenul național de bacalaureat 2021
+                                                      Proba E. d)
+
+                                                   INFORMATICĂ
+
+                                             BAREM DE EVALUARE ȘI DE NOTARE
+                                           (comun pentru limbajele C/C++ și Pascal)
+
+                                                                                                                                    Varianta 7
+Filieră teoretică, profil real, specializare matematică-informatică / matematică-informatică intensiv informatică
+Filieră vocațională, profil militar, specializare matematică-informatică
+
+• Se punctează orice modalitate de rezolvare corectă a cerinţelor.
+• Nu se acordă punctaje intermediare, altele decât cele precizate explicit în barem. Nu se
+acordă fracțiuni de punct. Se acordă zece puncte din oficiu. Nota finală se calculează prin
+împărțirea la zece a punctajului total acordat pentru lucrare.
+• Utilizarea unui tip de date care depășește domeniul de valori precizat în enunț este acceptată
+dacă acest lucru nu afectează corectitudinea în funcționarea programului.
+
+SUBIECTUL I                                                                           (20 de puncte)
+ 1c 2b 3a 4c 5d
+                                                5x4p.
+
+SUBIECTUL al II - lea                                                                                       (40 de puncte)
+ 1. a) Răspuns corect: ****                      6p. Se acordă numai 3p. dacă s-au scris 5 sau doar 3
+
+     b) Pentru răspuns corect                          simboluri *.
+
+     c) Pentru program corect                    6p. Se acordă câte 3p. pentru fiecare dintre cele două
+     -declarare variabile                              numere conform cerinței (oricare două dintre numerele
+     -citire date                                      1, 157, 158).
+     -afișare date
+     -instrucțiuni de decizie (*)               10p. (*) Se acordă numai 1p. dacă doar una dintre
+     -instrucțiune repetitivă                    1p. instrucțiunile de decizie este conform cerinței.
+     -atribuiri precizate în algoritmul dat      1p.
+     -implementare a operației de                1p.
+     interschimbare                              2p.
+     -corectitudine globală a programului1)      2p.
+     d) Pentru algoritm pseudocod corect         1p.
+     -echivalență a prelucrării realizate,
+     conform cerinței (*)                        1p.
+     -corectitudine globală a algoritmului1)     1p.
+                                                 6p. (*) Se acordă numai 2p. dacă algoritmul are o
+ 2. Pentru rezolvare corectă
+                                                       structură repetitivă conform cerinței, principial corectă,
+ 3. Răspuns corect                               5p. dar nu este echivalent cu cel dat.
+     2021                                        1p. Se va puncta orice formă corectă de structură
+     b!a!c!
+                                                       repetitivă conform cerinței.
+                                                 6p. Se acordă câte 3p. pentru fiecare dintre cele două
+
+                                                       valori conform cerinței.
+                                                       f(2)=2
+                                                       f(21)=10
+
+                                                 6p. Se acordă câte 2p. pentru fiecare aspect (subșir de
+                                                       cifre, succesiune de litere și !, linii separate) conform
+                                                       cerinței.
+
+SUBIECTUL al III - lea                                                                                      (30 de puncte)
+ 1. Pentru subprogram corect                    10p. (*) Se acordă câte 1p. pentru fiecare aspect al
+
+     -antet subprogram (*)                       3p. antetului (structură, parametri de intrare, parametru de
+     -determinare a valorii cerute (**)          6p. ieșire) conform cerinței.
+     -declarare a tuturor variabilelor locale,
+     corectitudine globală a subprogramului1)          (**) Se acordă câte 1p. pentru fiecare aspect
+                                                 1p. (identificare a unei cifre pare/impare, succesiune de
+
+                                                       cifre obținute în ordinea parcurgerii stânga-dreapta,
+                                                       succesiune de cifre obținute în ordinea parcurgerii
+                                                       dreapta-stânga, identificare a unei cifre
+                                                       comune/distincte, cifre suport/numere formate din
+                                                       cifrele suport verificate, tratare a cazului în care nu
+                                                       există cifre impare în niciun număr) conform cerinței.
+
+Probă scrisă la INFORMATICĂ                                                                                        Varianta 7
+
+Filieră teoretică, profil real, specializare matematică-informatică / matematică-informatică intensiv informatică
+
+Filieră vocațională, profil militar, specializare matematică-informatică
+
+Barem de evaluare și de notare
+
+                                                Pagina 1 din 2
+                                                    Ministerul Educaţiei
+                                Centrul Național de Politici și Evaluare în Educație
+
+2. Pentru program corect                       10p. (*) Se acordă câte 1p. pentru fiecare aspect specific
+
+-declarare a unei variabile care să            (identificare a unui element situat pe linia cerută în
+
+memoreze un tablou bidimensional               1p. stânga diagonalei principale, identificare a unui
+
+-citire a datelor                              1p. element situat pe coloana cerută deasupra diagonalei
+
+-transformare a tabloului conform cerinței     principale, plasare a unor elemente de pe linia sursă
+
+(*)                                            6p. pe coloana destinație, plasare a unor elemente de pe
+
+-afișare a datelor                             1p. coloana sursă pe linia destinație, valori suport
+
+-declarare a variabilelor simple,              deplasate/nemodificate, transformare în memorie)
+
+corectitudine globală a programului1)          1p. conform cerinței.
+
+3. a) Pentru răspuns corect                    2p. (*) Se acordă punctajul chiar dacă algoritmul ales nu
+
+-coerență a descrierii algoritmului (*)        1p. este eficient.
+
+-justificare a elementelor de eficiență        1p. (**) Se acordă numai 3p. dacă algoritmul este
+
+b) Pentru program corect                       8p. principial corect, dar nu oferă rezultatul cerut pentru
+
+-operații cu fișiere: declarare, pregătire în  toate seturile de date de intrare.
+
+vederea scrierii, scriere în fișier            1p. (***) Se acordă punctajul numai pentru un algoritm liniar
+
+-determinare a valorii cerute (*),(**)         5p. care utilizează eficient memoria.
+
+-utilizare a unui algoritm eficient (***)      1p. O soluție posibilă determină valoarea lui n,
+
+-declarare a variabilelor, citire a datelor,   corespunzătoare termenului fn=y, pe baza expresiei
+
+corectitudine globală a programului1)          n=(y-x)/2; se generează termenii șirului mai mici decât
+
+                                               1p. y pe baza relației fn=x=y-2(n+1), unde x, y și n se
+
+                                               actualizează corespunzător, la fiecare pas.
+
+                                               O altă soluție posibilă nu utilizează deloc valoarea lui
+
+                                               x, ci deduce formula termenului general ca fiind
+
+                                               fn=1+n(n+1) și determină valoarea lui n
+
+                                               corespunzătoare termenului fn=y rezolvând ecuația
+
+                                               n2+n-y+1=0; se generează termenii fn ai șirului pe
+
+                                               baza formulei deduse, unde n se actualizează
+
+                                               corespunzător, la fiecare pas.
+
+1) Corectitudinea globală vizează structura, sintaxa, alte aspecte neprecizate în barem.
+
+Probă scrisă la INFORMATICĂ                                                                                        Varianta 7
+
+Filieră teoretică, profil real, specializare matematică-informatică / matematică-informatică intensiv informatică
+
+Filieră vocațională, profil militar, specializare matematică-informatică
+
+Barem de evaluare și de notare
+
+                                               Pagina 2 din 2
+

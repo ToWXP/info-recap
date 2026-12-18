@@ -1,0 +1,201 @@
+             Ministerul EducaŃiei, Cercetării, Tineretului şi Sportului
+                    Centrul NaŃional de Evaluare şi Examinare
+
+                     Examenul de bacalaureat 2010
+                                   Proba E-d)
+
+                     Proba scrisă la INFORMATICĂ
+                                Limbajul C/C++
+
+                Specializarea matematică informatică
+
+                                                                                                    Varianta 10
+• Toate subiectele (I, II şi III) sunt obligatorii. Se acordă 10 puncte din oficiu.
+• Timpul efectiv de lucru este de 3 ore.
+• În rezolvările cerute, identificatorii utilizaŃi trebuie să respecte precizările din enunŃ
+
+    (bold), iar în lipsa unor precizări explicite, notaŃiile trebuie să corespundă cu
+    semnificaŃiile asociate acestora (eventual în formă prescurtată).
+
+SUBIECTUL I                                                                   (30 de puncte)
+
+Pentru itemul 1, scrieŃi pe foaia de examen litera corespunzătoare răspunsului corect.
+
+1. IndicaŃi care dintre expresiile C/C++ de mai jos are valoarea 1 dacă şi numai dacă
+
+numărul natural memorat în variabila întreagă n este divizibil cu 2 şi cu 7.            (4p.)
+
+a. !( (n%2==1) || (n%7!=0) )             b. (n%2==0) && (n%7!=0)
+c. (n%2==0) || !(n%7==0)                 d. (n%7==2) && (n%2==7)
+
+2. Se consideră algoritmul alăturat descris în           citeşte n (număr natural nenul)
+pseudocod:                                               m0
+S-a notat cu x%y restul împărŃirii numărului natural x  ┌repetă
+
+la numărul natural nenul y şi cu [z] partea întreagă a  │ c n%10
+
+numărului real z.                                       │ n [n/10]
+                                                        │┌dacă c>5 atunci
+a) ScrieŃi numărul afişat dacă pentru variabila n se
+                                                        ││ c [c/2]
+citeşte valoarea 64598.                  (6p.)          │└■
+                                                        │ m m*10+c
+b) ScrieŃi toate numerele de exact trei cifre care      └până când n=0
+                                                        scrie m
+pot fi citite pentru variabila n astfel încât, pentru
+
+fiecare dintre acestea, numărul afişat în urma
+
+executării algoritmului să fie 24.       (4p.)
+
+c) ScrieŃi în pseudocod un algoritm, echivalent cu cel dat, în care să se înlocuiască structura
+
+repetă...până când cu o structură repetitivă de alt tip.                                (6p.)
+
+d) ScrieŃi programul C/C++ corespunzător algoritmului dat.                    (10p.)
+
+Probă scrisă la INFORMATICĂ           1                                            Varianta 10
+                                                                              Limbajul C/C++
+Specializarea matematică-informatică
+                     Ministerul EducaŃiei, Cercetării, Tineretului şi Sportului
+
+                             Centrul NaŃional de Evaluare şi Examinare
+
+SUBIECTUL al II-lea                                                              (30 de puncte)
+
+Pentru fiecare dintre itemii 1 şi 2 scrieŃi pe foaia de examen litera corespunzătoare
+
+răspunsului corect.
+
+1. Se consideră declararea alăturată, în care variabila struct cerc {
+       FIG memorează coordonatele, în planul xOy, ale float x, y;
+       centrului unui cerc, precum şi lungimea razei acestuia. float raza;
+       O expresie C/C++ care are valoarea 1 dacă şi numai } FIG;
+
+dacă centrul cercului se află pe prima bisectoare a
+
+sistemului de coordonate al planului xOy este: (4p.)
+
+a. centru(x)==centru(y)                  b. FIG.cerc.x==FIG.cerc.y
+c. FIG(x)==FIG(y)                        d. FIG.x==FIG.y
+
+2. O matrice de adiacenŃă prin care poate fi reprezentat graful
+       orientat cu 3 vârfuri, reprezentat în figura alăturată, este: (4p.)
+
+a. 0 1 0             b. 0 0 1            c. 0 0 0                                d. 0 1 0
+      001                  001                 001                                     101
+      000                  000                 001                                     010
+
+ScrieŃi pe foaia de examen răspunsul pentru fiecare dintre cerinŃele următoare.
+
+3. În secvenŃa de instrucŃiuni de mai jos, variabilele i şi j sunt de tip întreg şi se consideră că
+       variabila A memorează elementele, iniŃial nule, ale unui tablou bidimensional, cu 5 linii şi 5
+       coloane, numerotate de la 0 la 4.
+
+       Fără a utiliza şi alte variabile decât cele menŃionate mai sus, scrieŃi o instrucŃiune care
+       poate înlocui punctele de suspensie astfel încât, în urma executării secvenŃei, tabloul
+       memorat în variabila A să aibă elementele din figura de mai jos.
+
+for(i=0;i<5;i++)                                                        12345
+   for(j=0;j<5;j++)                                                     34567
+       .......                                                          56789
+                                                                        7 8 9 10 11
+                                                                                            (6p.)
+                                                                        9 10 11 12 13
+
+4. Se consideră arborele cu rădăcină, având 10 noduri, numerotate de la 1 la 10, cu vectorul
+
+de „taŃi” t=(3,3,8,0,8,9,9,4,4,9). EnumeraŃi toate nodurile arborelui care au exact
+
+doi fii.                                                                                    (6p.)
+
+5. Se consideră un text cu cel mult 100 de caractere, format din cuvinte şi numere, separate
+
+prin unul sau mai multe spaŃii. Cuvintele sunt formate numai din litere ale alfabetului
+
+englez. Toate numerele sunt reale, pozitive şi sunt formate numai din parte întreagă sau
+
+din parte întreagă şi parte fracŃionară, separate prin punctul zecimal (.).
+
+ScrieŃi un program C/C++ care citeşte de la tastatură textul, pe care îl transformă,
+
+eliminând din componenŃa sa toate numerele care au parte fracŃionară. Programul afişează
+
+apoi pe ecran textul obŃinut.
+
+Exemplu: dacă textul citit este
+Reprezentat cu 4 zecimale PI este 3.1415 si e este 2.7182
+
+se va afişa pe ecran textul:
+
+Reprezentat cu 4 zecimale PI este si e este                                                 (10p.)
+
+Probă scrisă la INFORMATICĂ           2                                               Varianta 10
+                                                                                 Limbajul C/C++
+Specializarea matematică-informatică
+                      Ministerul EducaŃiei, Cercetării, Tineretului şi Sportului
+
+                             Centrul NaŃional de Evaluare şi Examinare
+
+SUBIECTUL al III-lea                                                              (30 de puncte)
+
+Pentru itemul 1, scrieŃi pe foaia de examen litera corespunzătoare răspunsului corect.
+
+1. Se consideră subprogramul p, definit int p(int m, int n)
+alăturat. Valoarea lui p(210, 49) { if(n==0) return 1;
+                                                return 1+p(n, m%n);
+este:
+                                             }
+                                      (4p.)
+a. 1                  b. 2                         c. 3                           d. 4
+
+ScrieŃi pe foaia de examen răspunsul pentru fiecare dintre cerinŃele următoare.
+
+2. Având la dispoziŃie cinci flori diferite, lalea, narcisă, mac, frezie, garoafă, se
+
+utilizează metoda backtracking pentru a obŃine toate posibilităŃile de a forma un
+
+aranjament floral, ştiind că se folosesc toate cele cinci flori şi contează ordinea de aşezare
+
+a acestora. Primele patru soluŃii obŃinute sunt, în această ordine: (lalea, narcisă, mac,
+
+frezie, garoafă), (lalea, narcisă, mac, garoafă, frezie), (lalea, narcisă,
+
+frezie, mac, garoafă), (lalea, narcisă, frezie, garoafă, mac). ScrieŃi ultimele
+
+două soluŃii generate, în ordinea obŃinerii lor.                                        (6p.)
+
+3. Subprogramul tablou are trei parametri:
+          n şi k, prin care primeşte câte un număr natural (3≤n≤20, 2≤k≤10);
+          a, prin care furnizează un tablou unidimensional care memorează un şir crescător de
+
+          n⋅k termeni, din mulŃimea primelor n numere naturale nenule, fiecare astfel de număr
+          fiind în şir de exact k ori.
+       ScrieŃi în limbajul C/C++ definiŃia completă a subprogramului.
+       Exemplu: dacă n=4, k=3 atunci, după apel, a=(1,1,1,2,2,2,3,3,3,4,4,4). (10p.)
+
+4. Fişierul BAC.TXT conŃine, în ordine crescătoare, cel puŃin două şi cel mult 10000 de
+       numere naturale. Numerele sunt separate prin câte un spaŃiu şi au cel mult 9 cifre fiecare.
+       Cel puŃin un număr din fişier este par.
+
+a) ScrieŃi un program C/C++ care citeşte toate numerele din fişier şi, printr-un algoritm
+
+eficient din punct de vedere al timpului de executare şi al memoriei utilizate, determină şi
+
+afişează pe ecran, în ordine strict crescătoare, separate prin câte un spaŃiu, toate
+
+numerele pare care apar în fişier. Fiecare număr se va afişa o singură dată.            (6p.)
+
+Exemplu: dacă fişierul are conŃinutul de mai jos
+1 1 2 2 2 7 10 10 10 10 24
+
+pe ecran se afişează, în această ordine, numerele 2 10 24.
+
+b) DescrieŃi în limbaj natural (3-4 rânduri) algoritmul utilizat la punctul a) şi justificaŃi
+
+eficienŃa acestuia.                                                                     (4p.)
+
+Probă scrisă la INFORMATICĂ                     3                                      Varianta 10
+                                                                                  Limbajul C/C++
+Specializarea matematică-informatică
+

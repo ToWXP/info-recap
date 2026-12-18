@@ -1,0 +1,98 @@
+[
+ {
+  "id": "structura-examen",
+  "title": "Structura examenului",
+  "description": "Cum arată proba, punctaj, timp, ce tipuri de cerințe apar la fiecare subiect.",
+  "order": 0
+ },
+ {
+  "id": "c-baza",
+  "title": "Elemente de bază C/C++",
+  "description": "Tipuri de date, operatori, expresii logice și aritmetice, instrucțiuni (if, while, for, do-while).",
+  "order": 1
+ },
+ {
+  "id": "pseudocod",
+  "title": "Algoritmi în pseudocod",
+  "description": "Urmărirea unui algoritm, valori pentru care se obține un rezultat, echivalarea structurilor repetitive, scrierea în C/C++.",
+  "order": 2
+ },
+ {
+  "id": "algoritmi-numere",
+  "title": "Algoritmi pe numere",
+  "description": "Cifrele unui număr, divizori, numere prime, cmmdc/cmmmc, oglindit, palindrom, baze de numerație, șiruri recurente.",
+  "order": 3
+ },
+ {
+  "id": "tablouri-1d",
+  "title": "Tablouri unidimensionale (vectori)",
+  "description": "Parcurgere, inserare/ștergere, sortare, căutare secvențială și binară, interclasare, vector de frecvență.",
+  "order": 4
+ },
+ {
+  "id": "tablouri-2d",
+  "title": "Tablouri bidimensionale (matrice)",
+  "description": "Matrice pătratice, diagonale, zone, parcurgeri pe linii/coloane, construirea unei matrice după o regulă.",
+  "order": 5
+ },
+ {
+  "id": "siruri-caractere",
+  "title": "Șiruri de caractere",
+  "description": "Funcții din cstring, cuvinte, vocale/consoane, transformări de text, prefix/sufix.",
+  "order": 6
+ },
+ {
+  "id": "structuri",
+  "title": "Structuri (struct)",
+  "description": "Declararea și accesarea câmpurilor unei structuri, structuri imbricate, tablouri de structuri.",
+  "order": 7
+ },
+ {
+  "id": "subprograme",
+  "title": "Subprograme",
+  "description": "Definire, parametri transmiși prin valoare și prin referință, antet, apel, subprograme cerute la Subiectul III.1.",
+  "order": 8
+ },
+ {
+  "id": "recursivitate",
+  "title": "Recursivitate",
+  "description": "Urmărirea apelurilor recursive, ce se afișează/returnează, număr de apeluri.",
+  "order": 9
+ },
+ {
+  "id": "backtracking",
+  "title": "Backtracking și combinatorică",
+  "description": "Generarea permutărilor, aranjamentelor, combinărilor, submulțimilor, produsului cartezian; a k-a soluție, numărul de soluții.",
+  "order": 10
+ },
+ {
+  "id": "grafuri-neorientate",
+  "title": "Grafuri neorientate",
+  "description": "Grad, lanț, ciclu, conexitate, componente conexe, graf complet, graf parțial/subgraf, arbore (ca graf), hamiltonian/eulerian.",
+  "order": 11
+ },
+ {
+  "id": "grafuri-orientate",
+  "title": "Grafuri orientate",
+  "description": "Grad intern/extern, drum, circuit, tare conexitate, componente tare conexe, matrice de adiacență.",
+  "order": 12
+ },
+ {
+  "id": "arbori",
+  "title": "Arbori cu rădăcină",
+  "description": "Vector de tați, rădăcină, frunze, descendenți, niveluri, înălțime, lanț elementar.",
+  "order": 13
+ },
+ {
+  "id": "fisiere-eficienta",
+  "title": "Fișiere text și algoritmi eficienți",
+  "description": "Citirea din fișier (până la sfârșit), Subiectul III.3: algoritm eficient ca timp și memorie, descriere + program.",
+  "order": 14
+ },
+ {
+  "id": "liste-stive-cozi",
+  "title": "Liste, stive, cozi",
+  "description": "Apar doar în subiectele vechi: liste alocate dinamic, stivă, coadă.",
+  "order": 15
+ }
+]

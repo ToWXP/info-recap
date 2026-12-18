@@ -1,0 +1,173 @@
+                                                             Ministerul Educaţiei Naționale
+                                                    Centrul Naţional de Evaluare şi Examinare
+
+                                     Examenul de bacalaureat naţional 2018
+                                                          Proba E. d)
+                                                          Informatică
+
+                                           Barem de evaluare și de notare
+
+                                    (comun pentru limbajele C/C++ şi Pascal)
+
+                                                                                                                        MODEL
+Filiera teoretică, profilul real, specializările: matematică-informatică
+
+                                                               matematică-informatică intensiv informatică
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+• Se punctează oricare alte modalităţi de rezolvare corectă a cerinţelor.
+• Nu se acordă punctaje intermediare, altele decât cele precizate explicit prin barem.
+Nu se acordă fracţiuni de punct.
+• Se acordă 10 puncte din oficiu. Nota finală se calculează prin împărţirea punctajului
+total acordat pentru lucrare la 10.
+• Utilizarea unui tip de date care depăşeşte domeniul de valori precizat în enunţ este
+acceptată dacă acest lucru nu afectează corectitudinea în funcţionarea programului.
+• Se vor lua în considerare atât implementările concepute pentru compilatoare pe 16
+biţi, cât şi cele pentru compilatoare pe 32 de biţi.
+
+SUBIECTUL I                                                                                    (30 de puncte)
+1. a                                               4p.
+2. a) Răspuns corect: 3 5 8                        6p. Se acordă câte 2p. pentru fiecare valoare
+
+    b) Răspuns corect: 21 33                             conform cerinței.
+                                                   4p. Se acordă câte 2p. pentru fiecare număr
+    c) Pentru algoritm pseudocod corect
+         -echivalenţă a prelucrării realizate,           conform cerinței.
+         conform cerinţei (*)                      6p. (*) Se acordă numai 2p. dacă algoritmul are
+         -corectitudine globală a algoritmului1)
+                                                         o structură repetitivă conform cerinței,
+    d) Pentru program corect                       5p. principial corectă, dar nu este echivalent cu
+         -declarare a tuturor variabilelor         1p. cel dat.
+         -citire a datelor
+         -afişare a datelor                              Se va puncta orice formă corectă de
+         -instrucţiune de decizie                        structură repetitivă conform cerinței.
+         -instrucţiuni repetitive (*)
+         -atribuiri                               10p. (*) Se acordă numai 2p. dacă doar una dintre
+         -corectitudine globală a programului1)    1p. instrucţiuni este conform cerinței.
+                                                   1p.
+                                                   1p.
+                                                   2p.
+                                                   3p.
+                                                   1p.
+                                                   1p.
+
+SUBIECTUL al II - lea                                                                        (30 de puncte)
+1. c                                              4p.
+2. d                                              4p.
+3. Pentru rezolvare corectă                       6p. (*) Se acordă câte 1p. pentru fiecare câmp
+
+    -definire principial corectă a unei                definit conform cerinței.
+    înregistrări                                  1p.
+    -definire a câmpurilor înregistrării (*)      3p.
+    -declarare a variabilei                       1p.
+    -corectitudine globală a secvenței1)          1p.
+
+Probă scrisă la informatică                                                  MODEL
+
+Filiera teoretică, profilul real, specializările: matematică-informatică, matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+Barem de evaluare şi de notare
+
+                                                  1 din 2
+                                        Ministerul Educaţiei Naționale
+                                Centrul Naţional de Evaluare şi Examinare
+
+4. Pentru rezolvare corectă                       6p. (*) Se acordă numai 2p. dacă șirul este
+    -determinare a lungimii unui șir              1p. obținut conform cerinței doar pentru unul
+    -memorare a șirului cerut (*)                 4p. dintre cazuri.
+    -corectitudine globală a secvenței1)          1p.
+                                                 10p. (*) Se acordă câte 1p. pentru fiecare aspect
+5. Pentru program corect                          1p. al cerinței (valori 1 pe diagonala secundară,
+    -declarare a variabilei de tip tablou         6p. valori 1 deasupra diagonale secundare,
+    -memorare a valorilor elementelor (*)         2p. valori 1 sub diagonala secundară, valori 2
+    -afişare a unui tablou (**)
+    -declarare și citire a variabilelor simple,         deasupra diagonalei secundare, valori 2
+    corectitudine globală a programului1)         1p. sub diagonala secundară, construire în
+
+                                                        memorie).
+                                                        (**) Se acordă numai 1p. dacă sunt afișate
+                                                        toate elementele, dar nu în formatul cerut.
+
+SUBIECTUL al III - lea                                                       (30 de puncte)
+
+1.  c                                            4p.
+
+2.  Pentru răspuns corect                        6p. Se acordă câte 2p. pentru fiecare aspect al
+
+    (trova, fado, doină, baladă,                          cerinței (prima soluție, a doua soluție, ordine a
+
+    romanță)                                              soluțiilor).
+
+    (trova, fado, doină, romanță,
+
+    baladă)
+
+3.  Pentru subprogram corect                     10p. (*) Se acordă câte 2p. pentru fiecare
+
+    -structură antet principial corectă          1p. proprietate a numerelor x, y și z (divizori,
+
+    -declarare corectă a parametrilor            1p. 0<x<y<z, x+y+z=n) conform cerinței.
+
+    -determinare a tripletelor cu
+
+    proprietatea cerută (*)                      6p.
+
+    -furnizare a valorilor nule conform
+
+    cerinței                                     1p.
+
+    -declarare a tuturor variabilelor
+
+    locale, corectitudine globală a
+    subprogramului1)
+                                                 1p.
+
+4. a) Pentru răspuns corect                      2p. (*) Se acordă punctajul chiar dacă
+
+    -descriere coerentă a algoritmului (*) 1p. algoritmul ales nu este eficient.
+
+    -justificare a unor elemente de
+
+    eficienţă                                    1p.
+
+    b) Pentru program corect                     8p. (*) Se acordă punctajul chiar dacă soluţia
+
+    -operaţii cu fişiere: declarare,                      propusă nu prezintă elemente de eficienţă.
+
+    pregătire în vederea citirii, citire din 1p. (**) Se acordă numai 2p. pentru algoritm
+
+    fişier                                                principial corect, dar care nu conduce la
+
+    -determinare a valorilor cerute (*, **) 4p. rezultatul cerut pentru toate cazurile.
+
+    -afișare a datelor și tratare a cazului               (***) Se acordă punctajul numai pentru un
+
+    nu exista                                    1p. algoritm liniar.
+
+    -utilizare a unui algoritm eficient (***) 1p. O soluţie posibilă utilizează un vector de
+
+    -afișare a datelor, declarare a tuturor               apariții, v, în care se actualizează numărul
+
+    variabilelor, corectitudine globală a                 de apariții vi pentru fiecare sub-număr i, la
+    programului1)
+                                                 1p. parcurgerea fişierului și prelucrarea
+
+                                                          corespunzătoare a termenilor șirului.
+
+                                                          Numerele cerute corespund valorilor i
+
+                                                                       pentru care vi are valoarea 1.
+1) Corectitudinea globală vizează structura, sintaxa, alte aspecte neprecizate în barem.
+
+Probă scrisă la informatică                                                                            MODEL
+
+Filiera teoretică, profilul real, specializările: matematică-informatică, matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+Barem de evaluare şi de notare
+
+                                                 2 din 2
+

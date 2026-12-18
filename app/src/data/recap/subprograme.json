@@ -1,0 +1,395 @@
+{
+ "id": "subprograme",
+ "summary": "Subprogramele (funcțiile C++) sunt baza itemului III.1, prezent în fiecare sesiune: scrii definiția completă a unui subprogram cu antetul impus de enunț. Mecanica (antet, return, parametri prin valoare sau prin referință, tablouri ca parametri, variabile locale) se punctează separat de algoritm. În grilă apar funcții cu parametri prin referință, de obicei recursive.",
+ "whereInExam": "Unde apare: Subiectul III.1 (10p) în fiecare sesiune din 2019–2026; III.3 în 2010–2018; Subiectul I (grilă) cu funcții care au parametri prin referință sau mai multe variante de funcții comparate.",
+ "sections": [
+  {
+   "title": "Ce este un subprogram: definiție, declarare, apel",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Un subprogram (în C++ o **funcție**) este o bucată de cod cu nume, care primește date prin **parametri** și fie **returnează** o valoare, fie face o acțiune (afișează, modifică parametrii). În subiecte, cuvântul „subprogram” înseamnă mereu o funcție C++."
+    },
+    {
+     "type": "list",
+     "items": [
+      "**Antetul** = prima linie: tipul rezultatului, numele, lista de parametri. Exemplu: `int suma(int a, int b)`.",
+      "**Definiția** = antetul + corpul între acolade. La III.1 se cere „definiția completă a subprogramului”, adică antet + corp. Nu se cere `main` și nici citirea datelor.",
+      "**Declarația (prototipul)** = doar antetul urmat de `;`. Se folosește când funcția e apelată înainte de locul unde e definită.",
+      "**Apelul** = folosirea funcției: `s = suma(2, 3);`. Valorile din apel se numesc parametri efectivi (actuali); cei din antet sunt parametri formali."
+     ]
+    },
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "#include <iostream>\nusing namespace std;\n\nint suma(int a, int b);          // declarare (prototip) - se termina cu ;\n\nint main()\n{\n    cout << suma(2, 3);          // apel: afiseaza 5\n    return 0;\n}\n\nint suma(int a, int b)           // definitie: antet + corp\n{\n    return a + b;\n}"
+    },
+    {
+     "type": "p",
+     "text": "O funcție cu tip `void` nu returnează nimic: o folosești ca instrucțiune (`f(x);`), nu într-o expresie. O funcție cu tip `int`, `long long`, `double` etc. trebuie să execute `return valoare;` pe orice drum prin cod."
+    },
+    {
+     "type": "note",
+     "text": "`return` oprește imediat funcția. Poți folosi asta: într-o căutare, `return k;` la prima valoare găsită și `return 0;` după buclă, pentru cazul în care nu ai găsit nimic."
+    }
+   ]
+  },
+  {
+   "title": "Antetul cerut de subiect: cum îl citești din enunț",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "La III.1 antetul valorează 2–3 puncte și se verifică exact: numele (scris îngroșat în enunț), numărul, ordinea și tipul parametrilor, tipul rezultatului. Enunțul îți spune tot, prin câteva formulări fixe:"
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Formularea din enunț",
+      "Ce scrii în antet"
+     ],
+     "rows": [
+      [
+       "„are un parametru, n, prin care primește un număr natural”",
+       "`int n` (transmis prin valoare)"
+      ],
+      [
+       "„Subprogramul returnează …”",
+       "tipul rezultatului e `int` (sau `long long`), iar în corp folosești `return`"
+      ],
+      [
+       "„furnizează prin parametrul x …”",
+       "`int &x` (prin referință), tipul funcției `void`"
+      ],
+      [
+       "„furnizează … tot prin parametrul n” / „prin același parametru”",
+       "`int &n` (parametru de intrare-ieșire), funcție `void`"
+      ],
+      [
+       "„afișează pe ecran …”",
+       "`void`, cu `cout` în corp; nu returnezi nimic"
+      ],
+      [
+       "„primește prin parametrul v un tablou cu n elemente”",
+       "`int v[]` și `int n`; dacă n se modifică, `int &n`"
+      ]
+     ]
+    },
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "// antetele din subiecte reale (aici scrise ca declaratii, cu ;)\nint ImparPar(int n);                   // returneaza un numar\nvoid secventa(int &n);                 // modifica n si il furnizeaza prin acelasi parametru\nvoid Putere(int n, int &x, int &p);    // primeste n, furnizeaza x si p\nvoid DNPI(int n);                      // afiseaza divizori, nu returneaza nimic\nvoid dublu(int &n, int v[]);           // modifica tabloul si numarul de elemente"
+    },
+    {
+     "type": "note",
+     "text": "Ordinea parametrilor este cea din enunț. Dacă enunțul spune „are trei parametri: n, x și p”, antetul este `(int n, int &x, int &p)`, nu altă ordine. Numele trebuie să fie exact cele din enunț (`ImparPar`, nu `imparpar`)."
+    },
+    {
+     "type": "p",
+     "text": "Tipul: dacă rezultatul poate depăși aproximativ 2·10⁹ (de exemplu un produs de divizori sau un număr cu 10 cifre), folosește `long long`. Baremul acceptă un tip „mai mare” decât e nevoie, dacă programul funcționează."
+    }
+   ]
+  },
+  {
+   "title": "Parametri prin valoare și prin referință; tablouri",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "**Prin valoare** (`int x`): funcția primește o copie. Ce schimbi în funcție nu se vede în apelant. **Prin referință** (`int &x`): funcția lucrează direct pe variabila din apel. Orice modificare rămâne după apel. La apel, pentru un parametru prin referință trebuie să dai o **variabilă**, nu o constantă sau o expresie."
+    },
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "void dublareValoare(int x)    { x = 2 * x; }\nvoid dublareReferinta(int &x) { x = 2 * x; }\n\nint main()\n{\n    int a = 7;\n    dublareValoare(a);     // a ramane 7\n    dublareReferinta(a);   // a devine 14\n    // dublareReferinta(5);  - eroare: 5 nu este o variabila\n    return 0;\n}"
+    },
+    {
+     "type": "p",
+     "text": "Un subprogram poate „întoarce” mai multe rezultate prin mai mulți parametri referință:"
+    },
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "void cifreExtreme(int n, int &cmin, int &cmax)\n{\n    cmin = 9; cmax = 0;\n    do {\n        int c = n % 10;\n        if (c < cmin) cmin = c;\n        if (c > cmax) cmax = c;\n        n = n / 10;\n    } while (n != 0);\n}\n// cifreExtreme(30872, a, b);  ->  a = 0, b = 8"
+    },
+    {
+     "type": "p",
+     "text": "**Tablourile** se transmit fără `&`: funcția primește adresa tabloului, deci modificările elementelor se văd în apelant. Numărul de elemente e un parametru separat. Dacă funcția schimbă numărul de elemente (inserare, ștergere), acel parametru trebuie să fie referință."
+    },
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "int sumaPare(int v[], int n)          // v nu se modifica\n{\n    int s = 0;\n    for (int i = 0; i < n; i++)\n        if (v[i] % 2 == 0) s = s + v[i];\n    return s;\n}"
+    },
+    {
+     "type": "note",
+     "text": "Când funcția modifică parametrul primit prin valoare (de exemplu `n = n / 10` ca să parcurgi cifrele), asta e corect și nu strică nimic în apelant. Dar dacă enunțul cere să furnizezi rezultatul tot prin parametrul n, ai nevoie de `int &n` și de o copie locală (`int m = n;`) pe care o distrugi, apoi `n = rezultat;` la final."
+    }
+   ]
+  },
+  {
+   "title": "Variabile locale și globale",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "**Locale**: declarate în corpul funcției (sau ca parametri). Există doar cât rulează funcția. **Nu sunt inițializate automat**: `int s;` conține o valoare oarecare, deci scrii `int s = 0;`.",
+      "**Globale**: declarate în afara oricărei funcții. Se văd din toate funcțiile de după ele și sunt inițializate cu 0.",
+      "O variabilă locală cu același nume ca una globală o **ascunde** pe cea globală în interiorul funcției."
+     ]
+    },
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "int g = 5;                          // globala\n\nvoid modifica() { g = g + 1; }      // schimba globala\nvoid ascunde()  { int g = 100; g++; } // schimba doar locala\n\n// dupa modifica(); ascunde();  ->  g este 6"
+    },
+    {
+     "type": "p",
+     "text": "La III.1, baremul dă 1p pentru „declarare a tuturor variabilelor locale, corectitudine globală”. Nu folosi variabile globale în locul celor locale și nu citi/afișa în subprogram dacă nu se cere: subprogramul primește datele doar prin parametri."
+    }
+   ]
+  },
+  {
+   "title": "Cum se punctează III.1",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Din 2019 până în 2026 baremul are aproape mereu aceeași structură (10p):"
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Subprogram care returnează",
+      "Subprogram care furnizează prin parametri"
+     ],
+     "rows": [
+      [
+       "antet: 2p (1p structură, 1p parametri de intrare)",
+       "antet: 3p (1p structură, 1p parametri de intrare, 1p parametri de ieșire cu `&`)"
+      ],
+      [
+       "determinarea valorii: 6p (pe „aspecte”)",
+       "determinarea valorii: 6p"
+      ],
+      [
+       "instrucțiunea `return` (și tratarea cazului „0” / „-1”): 1p",
+       "furnizarea rezultatului prin parametrul indicat: inclus sau 1p"
+      ],
+      [
+       "variabile locale declarate, corectitudine globală: 1p",
+       "variabile locale declarate, corectitudine globală: 1p"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Cele 6p de logică se dau pe aspecte, câte 1p sau 2p: de exemplu „algoritm de bază de parcurgere a cifrelor”, „algoritm de bază de obținere a unui număr din cifre”, „identificare a unui divizor”, „algoritm de bază pentru suma unei serii”, „numere suport verificate”, „ordinea cifrelor”. Deci chiar dacă nu ai rezultatul perfect, primești puncte pentru fiecare bucată corectă."
+    },
+    {
+     "type": "note",
+     "text": "„Cazul particular” e punctat separat: valoarea 0 sau -1 când nu există soluție, cifrele 0 de la finalul numărului care trebuie păstrate, n=0. Verifică-le mereu înainte să predai."
+    },
+    {
+     "type": "p",
+     "text": "În subiectele vechi (2010–2018, item III.3) punctajul era asemănător: 2p structura antetului, câte 1p pentru fiecare parametru declarat corect (simplu și tablou), 1p variabile locale, restul pentru algoritm."
+    }
+   ]
+  },
+  {
+   "title": "Șabloane folosite în aproape orice III.1",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Partea de teorie a numerelor (divizori, prim, cmmdc, pătrat perfect) este explicată în capitolul „Algoritmi pe numere”. Aici sunt formele de cod pe care le pui în corpul subprogramului."
+    },
+    {
+     "type": "p",
+     "text": "**Parcurgerea cifrelor** (de la dreapta la stânga):"
+    },
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "while (n > 0)          // pentru n = 0 nu intra deloc; foloseste do-while daca 0 conteaza\n{\n    int c = n % 10;    // cifra curenta\n    // ... prelucrare c\n    n = n / 10;\n}"
+    },
+    {
+     "type": "p",
+     "text": "**Construirea unui număr nou, în aceeași ordine a cifrelor** (cu puterea lui 10):"
+    },
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "int r = 0, p = 1;\nwhile (n > 0)\n{\n    int c = n % 10;\n    if (/* pastrez cifra c */ c % 2 == 0)\n    {\n        r = c * p + r;     // pun c in fata cifrelor deja puse\n        p = p * 10;\n    }\n    n = n / 10;\n}"
+    },
+    {
+     "type": "p",
+     "text": "**Construirea în ordine inversă** (oglinditul): `r = r * 10 + c;`."
+    },
+    {
+     "type": "p",
+     "text": "**„Toate cifrele au proprietatea”**: la prima cifră care nu o are, returnezi imediat."
+    },
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "int DoiTrei(int n)\n{\n    do {\n        int c = n % 10;\n        if (c != 2 && c != 3) return 0;\n        n = n / 10;\n    } while (n != 0);\n    return 1;\n}"
+    },
+    {
+     "type": "p",
+     "text": "**Căutare într-un interval** [a,b]: cel mai mic → parcurgi crescător și returnezi la prima găsire; cel mai mare → parcurgi descrescător; numărare/sumă → contor sau sumă, returnată după buclă."
+    },
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "for (int k = a; k <= b; k++)\n    if (/* k are proprietatea */ k % 7 == 0)\n        return k;        // primul gasit = cel mai mic\nreturn 0;                // nu exista"
+    }
+   ]
+  },
+  {
+   "title": "Rezolvări complete III.1",
+   "blocks": [
+    {
+     "type": "example",
+     "sessionId": "2026-sesiunea-de-vara",
+     "variant2009": null,
+     "subiect": "III",
+     "item": "1",
+     "statement": "Subprogramul ImparPar primește prin n un număr cu toate cifrele nenule (11 ≤ n < 10⁹), cu cel puțin o cifră pară și una impară. Returnează numărul format din cifrele impare ale lui n (în ordinea din n), urmate de cifrele pare (în ordinea din n). Exemplu: n=19472 → 19742.",
+     "solution": "Antet: returnează un număr, primește n → `int ImparPar(int n)`.\n\nIdee: parcurg cifrele de la dreapta. Construiesc separat numărul cifrelor impare `imp` și numărul cifrelor pare `par`, punând fiecare cifră nouă **în fața** celor deja puse (cu puterile `pi`, `pp`), ca ordinea să rămână cea din n. La final lipesc: `imp * pp + par`, unde `pp` = 10 la numărul de cifre pare.\n\n(codul este imediat sub acest exemplu)\n\nVerificare pe 19472: cifrele de la dreapta 2,7,4,9,1 dau par=42, imp=197, pp=100, rezultat 197·100+42 = 19742. Baremul punctează separat: parcurgerea cifrelor, construirea unui număr din cifre, cifrele impare, cifrele pare, ordinea în fiecare grup, ordinea grupurilor (câte 1p)."
+    },
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "int ImparPar(int n)\n{\n    int imp = 0, par = 0, pi = 1, pp = 1;\n    while (n > 0)\n    {\n        int c = n % 10;\n        if (c % 2 == 1) { imp = c * pi + imp; pi = pi * 10; }\n        else            { par = c * pp + par; pp = pp * 10; }\n        n = n / 10;\n    }\n    return imp * pp + par;\n}"
+    },
+    {
+     "type": "example",
+     "sessionId": "2022-sesiunea-de-vara",
+     "variant2009": null,
+     "subiect": "III",
+     "item": "1",
+     "statement": "Subprogramul secventa are un singur parametru, n (10 ≤ n < 10⁹), fără secvențe de mai mult de două cifre egale alăturate. Înlocuiește în n fiecare secvență 22 cu 20 și furnizează rezultatul **prin același parametru**. Exemplu: 202233228 → 202033208.",
+     "solution": "„Prin același parametru” înseamnă parametru de intrare-ieșire: `void secventa(int &n)`. Baremul dă 1p pentru structura antetului și 1p pentru parametrul de intrare-ieșire.\n\nIdee: lucrez pe o copie `m`. Construiesc rezultatul `r` de la dreapta, cu puterea `p`. Dacă ultimele două cifre ale lui m sunt 22 (`m % 100 == 22`), pun 20 și sar peste două cifre; altfel copiez o cifră.\n\n(codul este imediat sub acest exemplu)\n\nFolosind puterea `p`, cifrele 0 sunt păstrate corect (de exemplu 2200 → 2000), aspect punctat explicit în barem („inclusiv cifrele nule de la finalul numărului”). Fără `&`, rezultatul s-ar pierde la ieșirea din funcție."
+    },
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "void secventa(int &n)\n{\n    int r = 0, p = 1, m = n;\n    while (m > 0)\n    {\n        if (m % 100 == 22) { r = r + 20 * p; p = p * 100; m = m / 100; }\n        else { r = r + m % 10 * p; p = p * 10; m = m / 10; }\n    }\n    n = r;\n}"
+    },
+    {
+     "type": "example",
+     "sessionId": "2023-sesiunea-speciala",
+     "variant2009": null,
+     "subiect": "III",
+     "item": "1",
+     "statement": "Subprogramul Putere are trei parametri: n (2 ≤ n ≤ 10⁹), prin care primește un număr, și x, p, prin care furnizează două numere cu n = xᵖ, x fiind cel mai mic posibil. Exemple: 16 → x=2, p=4; 216 → x=6, p=3; 12 → x=12, p=1.",
+     "solution": "Antet: `void Putere(int n, int &x, int &p)`. Aici antetul are 3p: structură, parametrul de intrare, parametrii de ieșire.\n\nIdee: încerc bazele d = 2, 3, … în ordine crescătoare. Pentru fiecare împart n la d cât se poate și număr împărțirile. Dacă rămâne 1, n este o putere a lui d, și primul d găsit e cel mai mic. Dacă n = xᵖ cu p ≥ 2, atunci x ≤ √n, deci ajunge `d * d <= n`. Dacă nu găsesc nimic, x = n și p = 1.\n\n(codul este imediat sub acest exemplu)\n\nBaremul dă doar 3p din 6 dacă găsești o pereche (x,p) corectă, dar x nu e minim (de exemplu dacă returnezi mereu x=n, p=1, sau parcurgi d descrescător)."
+    },
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "void Putere(int n, int &x, int &p)\n{\n    x = n; p = 1;\n    for (int d = 2; d * d <= n; d++)\n    {\n        int m = n, e = 0;\n        while (m % d == 0) { m = m / d; e++; }\n        if (m == 1) { x = d; p = e; return; }\n    }\n}"
+    },
+    {
+     "type": "example",
+     "sessionId": "2024-sesiunea-de-vara",
+     "variant2009": null,
+     "subiect": "III",
+     "item": "1",
+     "statement": "Un număr e „major impar” dacă suma divizorilor săi proprii impari este mai mare strict decât suma divizorilor proprii pari (divizori proprii: diferiți de 1 și de el însuși). Subprogramul majImp primește a și b (2 ≤ a ≤ b ≤ 10⁴) și returnează cel mai mic număr major impar din [a,b], sau 0 dacă nu există. Exemplu: a=16, b=30 → 18.",
+     "solution": "Antet: `int majImp(int a, int b)`.\n\nIdee: parcurg k de la a la b (crescător, pentru „cel mai mic”). Pentru fiecare k calculez cele două sume pe divizorii d din [2, k-1]. La primul k bun returnez. După buclă returnez 0.\n\n(codul este imediat sub acest exemplu)\n\nPentru 18: impari 3+9 = 12, pari 2+6 = 8, deci 18 e returnat (16 și 17 nu sunt). Sumele se reinițializează **pentru fiecare k**, în interiorul primului for. Baremul: 2p antet, 6p logică (divizor par/impar, sumă, divizori suport, test, „primul număr cu proprietatea”, numere suport), 1p return și cazul 0, 1p variabile."
+    },
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "int majImp(int a, int b)\n{\n    for (int k = a; k <= b; k++)\n    {\n        int si = 0, sp = 0;\n        for (int d = 2; d < k; d++)\n            if (k % d == 0)\n            {\n                if (d % 2 == 1) si = si + d;\n                else sp = sp + d;\n            }\n        if (si > sp) return k;\n    }\n    return 0;\n}"
+    }
+   ]
+  },
+  {
+   "title": "Subprograme pe tablouri (subiectele 2010–2013)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Între 2010 și 2013 subprogramul de la III.3 lucra pe un tablou: inserare după anumite elemente, mutare, construire. Azi apar mai rar ca subprogram, dar tehnica (deplasarea elementelor la dreapta) e folosită și la III.2."
+    },
+    {
+     "type": "example",
+     "sessionId": "2012-sesiunea-de-vara",
+     "variant2009": null,
+     "subiect": "III",
+     "item": "3",
+     "statement": "Subprogramul dublu are doi parametri: n (2 < n < 50) și v, un tablou cu n numere întregi, cel puțin unul strict pozitiv. După fiecare element strict pozitiv inserează o copie a lui. Tabloul și noul n se furnizează prin aceiași parametri. Exemplu: n=6, v=(4,-5,0,9,9,-2) → n=9, v=(4,4,-5,0,9,9,9,9,-2).",
+     "solution": "Antet: `void dublu(int &n, int v[])` — n se schimbă, deci e referință; tabloul se modifică oricum, fără `&`. Dacă n nu era actualizat, baremul din 2012 dădea doar 1p din cele 2p pentru inserarea valorilor.\n\nIdee: parcurg cu i. La un element pozitiv, mut la dreapta cu o poziție tot ce e după el (de la capăt spre i, ca să nu suprascriu), pun copia pe i+1, cresc n și sar peste copie (i = i + 2).\n\n(codul este imediat sub acest exemplu)\n\nAici elementele sunt indexate de la 0. Dacă nu sari peste copie (i++ în loc de i = i + 2), copia e și ea pozitivă și se dublează la nesfârșit."
+    },
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "void dublu(int &n, int v[])\n{\n    int i = 0;\n    while (i < n)\n    {\n        if (v[i] > 0)\n        {\n            for (int j = n; j > i + 1; j--) v[j] = v[j - 1];\n            v[i + 1] = v[i];\n            n++;\n            i = i + 2;\n        }\n        else i++;\n    }\n}"
+    }
+   ]
+  },
+  {
+   "title": "Grilă: urmărirea unui subprogram cu efecte secundare",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "În Subiectul I apare des o funcție (de obicei recursivă) cu un parametru prin referință, sau două funcții comparate („pentru care dintre f1, f2, f3 se obține aceeași valoare”). Metoda sigură:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Fă un tabel cu o coloană pentru fiecare variabilă. Un parametru prin referință **nu** e o variabilă nouă: e aceeași căsuță cu variabila din apel. Scrie-l o singură dată și modifică-l acolo.",
+      "Un parametru prin valoare e o căsuță nouă, la fiecare apel. Schimbarea lui nu se întoarce în apelant.",
+      "Când două argumente sunt aceeași variabilă (`h(u, u)` cu primul prin referință), al doilea primește valoarea **de la momentul apelului**, apoi nu mai e legat de u.",
+      "La „care variantă dă rezultatul X” calculează fiecare variantă până la capăt; nu te opri la prima care pare bună."
+     ]
+    },
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "int h(int &a, int b) { a = a + b; b = b + a; return a + b; }\n\nint u = 3;\nint r = h(u, u);   // a este u, b = 3: u = 6, b = 9, r = 15"
+    },
+    {
+     "type": "example",
+     "sessionId": "2022-model",
+     "variant2009": null,
+     "subiect": "I",
+     "item": "2",
+     "statement": "Funcția `void f(int x, int y, int &z)`: dacă x și y sunt ambele impare, z=1; altfel apelează f(x/2, y/2, z) și apoi z=z+1. Variabila r are valoarea 0. După care apel r devine 2? a. f(21,22,r); b. f(20,21,r); c. f(19,20,r); d. f(18,19,r).",
+     "solution": "z este referință, deci toate apelurile lucrează pe r. Fiecare nivel la care x, y nu sunt ambele impare adaugă 1 la întoarcere; nivelul de oprire pune z=1. Deci r = 1 + numărul de înjumătățiri până când ambele devin impare.\n\na: (21,22) → (10,11) → (5,5): r = 1+2 = 3. b: (20,21) → (10,10) → (5,5): r = 3. c: (19,20) → (9,10) → (4,5) → (2,2) → (1,1): r = 5. d: (18,19) → (9,9): r = 1+1 = 2.\n\nRăspuns: **d**."
+    },
+    {
+     "type": "p",
+     "text": "Altă formă frecventă (2020, 2024 model): trei funcții care calculează aceeași sumă în moduri diferite (formulă, recursiv pas cu pas, recursiv cu înjumătățire). Calculează pe valoarea dată, de exemplu n=24: `n*(n+1)/2` = 300, suma recursivă 24+23+…+1 = 300; dacă și a treia dă 300, răspunsul este „toate trei”. Detalii despre urmărirea apelurilor recursive găsești în capitolul „Recursivitate”."
+    }
+   ]
+  }
+ ],
+ "checklist": [
+  "Știu să scriu antetul exact din enunț: nume, ordinea și tipul parametrilor, tipul rezultatului.",
+  "Știu să deosebesc „returnează” (return) de „furnizează prin parametrul …” (`&`, funcție void).",
+  "Știu să scriu un parametru de intrare-ieșire (`int &n`) și să lucrez pe o copie locală.",
+  "Știu să transmit un tablou și numărul lui de elemente, cu `&` la n când n se schimbă.",
+  "Știu diferența dintre variabile locale și globale și că locale nu se inițializează singure.",
+  "Știu să parcurg cifrele unui număr și să construiesc un număr nou în aceeași ordine sau invers.",
+  "Știu să caut în [a,b] cel mai mic / cel mai mare număr cu o proprietate și să returnez 0 sau -1 dacă nu există.",
+  "Știu să urmăresc pe hârtie un apel cu parametri prin referință, cu tabel de variabile.",
+  "Știu cum împarte baremul cele 10p de la III.1 (antet, logică pe aspecte, return, variabile)."
+ ],
+ "mistakes": [
+  "Uiți `&` când enunțul spune „furnizează prin parametrul …”: rezultatul se pierde și pierzi punctul de antet și pe cel de furnizare.",
+  "Pui `&` la toți parametrii „ca să fie sigur”: parametrii de intrare trebuie să fie prin valoare (antetul nu mai e „conform cerinței”).",
+  "Citești datele cu `cin` în subprogram sau afișezi rezultatul în loc să-l returnezi.",
+  "Schimbi numele sau ordinea parametrilor (`putere` în loc de `Putere`, `(x, p, n)` în loc de `(n, x, p)`).",
+  "Distrugi n în buclă (`n = n / 10`) și apoi îl folosești din nou, deși ai nevoie de valoarea inițială. Fă o copie.",
+  "Nu reinițializezi suma/contorul pentru fiecare număr verificat într-un interval.",
+  "Uiți cazul fără soluție (return 0 sau -1 după buclă) sau pierzi cifrele 0 de la final când construiești numărul cu `r*10+c` în loc de puteri ale lui 10.",
+  "Folosești `int` pentru un rezultat care poate depăși 2·10⁹ (produs de divizori, numere cu 10 cifre)."
+ ],
+ "examTips": [
+  "Scrie mai întâi antetul, exact după enunț. Sunt 2–3 puncte aproape sigure.",
+  "Nu scrie `main` la III.1 dacă nu se cere; se punctează doar definiția subprogramului. Nu pierzi puncte dacă îl scrii, dar pierzi timp.",
+  "Declară toate variabilele locale în subprogram (1p pentru „variabile locale, corectitudine globală”).",
+  "Testează pe exemplul din enunț și pe un caz-limită (n cu 0 la final, interval fără soluție, n minim).",
+  "Logica (6p) e punctată pe bucăți: chiar dacă nu ai ideea completă, scrie parcurgerea cifrelor/divizorilor și calculul de bază corect.",
+  "Dacă rezultatul e „cel mai mic x”, parcurge crescător și oprește-te la primul găsit; baremul taie jumătate din puncte dacă x nu e minim."
+ ]
+}

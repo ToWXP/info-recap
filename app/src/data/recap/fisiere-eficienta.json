@@ -1,0 +1,517 @@
+{
+  "id": "fisiere-eficienta",
+  "summary": "Ultimul item din Subiectul III (10p) cere un algoritm eficient care citește sau scrie într-un fișier text: o descriere în limbaj natural (2p) și programul C/C++ (8p). Datele sunt multe (până la 10^6 numere) sau mari (până la 10^9), așa că rezolvarea trebuie să parcurgă datele o singură dată, cu memorie mică, sau să folosească un vector de frecvență sau o formulă. Aceleași câteva tipuri de probleme revin în fiecare sesiune.",
+  "whereInExam": "Unde apare: Subiectul III.3 (din 2019 încoace; III.4 în 2010–2018), 10p: a) descrierea algoritmului cu justificarea eficienței (2p), b) programul (8p); până în 2016 era 4p + 6p. Apare în fiecare sesiune.",
+  "sections": [
+    {
+      "title": "Ce cere itemul „algoritm eficient” și cum se punctează",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "La Subiectul III, ultimul item (III.3 din 2019 încoace, III.4 în 2010–2018) valorează **10p** din 30. Enunțul spune întotdeauna ceva de felul: „Proiectați un algoritm eficient din punctul de vedere al timpului de executare și al memoriei utilizate.” Datele sunt multe (de obicei până la 10^6 numere, într-un fișier `bac.txt`, `bac.in` sau `date.in`) sau valorile sunt mari (până la 10^9), așa că o rezolvare „la prima vedere” nu mai este suficientă."
+        },
+        {
+          "type": "p",
+          "text": "Itemul are două părți: **a)** descrierea algoritmului în limbaj natural, cu justificarea eficienței (2p), și **b)** programul C/C++ (8p). Din 2017 punctajul este același în toate sesiunile (până în 2016 era 4p pentru descriere și 6p pentru program):"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parte",
+            "Ce se punctează",
+            "Puncte"
+          ],
+          "rows": [
+            [
+              "a)",
+              "descriere coerentă a algoritmului",
+              "1p"
+            ],
+            [
+              "a)",
+              "justificare a elementelor de eficiență",
+              "1p"
+            ],
+            [
+              "b)",
+              "operații cu fișiere: declarare, pregătire pentru citire/scriere, citire/scriere din/în fișier",
+              "1p"
+            ],
+            [
+              "b)",
+              "determinarea valorii (valorilor) cerute",
+              "5p"
+            ],
+            [
+              "b)",
+              "utilizarea unui algoritm eficient",
+              "1p"
+            ],
+            [
+              "b)",
+              "declararea variabilelor, afișarea datelor, corectitudine globală",
+              "1p"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Notele din barem care contează cel mai mult:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Descrierea din a) se punctează **chiar dacă algoritmul nu este eficient**, cât timp e coerentă.",
+            "Cele 5p pentru valoarea cerută se reduc la **3p** dacă algoritmul e principial corect, dar nu dă rezultatul bun pentru toate seturile de date de intrare (un caz special uitat, o inițializare greșită).",
+            "Punctul pentru eficiență se acordă **numai pentru un algoritm cel mult liniar** (O(n)) care folosește memoria eficient, adică nu reține toate numerele din fișier fără motiv.",
+            "Operațiile cu fișiere (1p) și declararea variabilelor cu afișarea (1p) se iau și când algoritmul de bază e incomplet. Deci chiar o rezolvare parțială aduce puncte."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Fișiere text în C++",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Datele de intrare vin dintr-un fișier text, iar rezultatul se afișează pe ecran sau se scrie într-un alt fișier. Se folosește biblioteca `<fstream>`:"
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "#include <iostream>\n#include <fstream>\nusing namespace std;\n\nint main()\n{\n    ifstream fin(\"bac.txt\");      // deschidere pentru citire\n    ofstream fout(\"rezultat.txt\"); // deschidere pentru scriere (fișierul se creează / se golește)\n    int x, nr = 0;\n    while (fin >> x)               // se oprește la sfârșitul fișierului\n        nr++;\n    fout << nr << \"\\n\";            // scriere în fișier, ca la cout\n    cout << nr;                    // sau afișare pe ecran\n    fin.close();\n    fout.close();\n    return 0;\n}"
+        },
+        {
+          "type": "list",
+          "items": [
+            "`ifstream fin(\"bac.txt\");` deschide fișierul pentru citire. Numele este **exact cel din enunț**, între ghilimele.",
+            "`ofstream fout(\"bac.txt\");` deschide fișierul pentru scriere. Dacă există, conținutul vechi se șterge. Se scrie cu `fout << ...`, exact ca la `cout`.",
+            "`fin >> x` citește un număr și sare peste spații și peste sfârșiturile de linie. Pentru program, un fișier cu numerele pe mai multe linii este la fel ca unul cu toate numerele pe o singură linie.",
+            "Verifică în enunț unde se afișează rezultatul. „se afișează pe ecran” înseamnă `cout`, iar „se scrie în fișierul bac.txt” înseamnă `fout`. Datele „citite de la tastatură” se citesc cu `cin`."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Citirea până la sfârșitul fișierului.** Enunțul spune „un șir de cel mult 10^6 numere”, adică nu știi câte sunt. Citești atât timp cât citirea reușește:"
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "int x;\nwhile (fin >> x)\n{\n    // prelucrezi pe x\n}"
+        },
+        {
+          "type": "note",
+          "text": "Nu folosi `while (!fin.eof())`. După ultimul număr mai rămâne de obicei un spațiu sau un sfârșit de linie, iar `eof()` nu devine adevărat încă. Bucla mai rulează o dată cu un `x` vechi și ultimul termen se prelucrează de două ori. Scrie `while (fin >> x)`."
+        },
+        {
+          "type": "p",
+          "text": "**Când prima valoare spune câte numere urmează.** Dacă fișierul începe cu `n`, îl citești mai întâi, apoi repeți citirea de `n` ori. Dacă începe cu alte valori (două numere `x` și `y` pe prima linie, ca în 2022 vară), le citești înainte de buclă:"
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "#include <iostream>\n#include <fstream>\nusing namespace std;\n\nint main()\n{\n    ifstream fin(\"date.in\");\n    int n, x, s = 0;\n    fin >> n;                       // prima valoare spune câte numere urmează\n    for (int i = 1; i <= n; i++)\n    {\n        fin >> x;\n        s = s + x;\n    }\n    cout << s;\n    return 0;\n}"
+        },
+        {
+          "type": "note",
+          "text": "Un fișier se citește **o singură dată**, de la început la sfârșit. Dacă ai nevoie de el de două ori, ai de fapt un algoritm în două parcurgeri, cel mai probabil nu cel eficient pe care îl vrea baremul."
+        }
+      ]
+    },
+    {
+      "title": "Cum alegi tehnica după datele din enunț",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Prima întrebare e: **ce limite au datele?** Răspunsul spune ce algoritm nu poți folosi și ce trebuie să alegi."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Ce scrie în enunț",
+            "Ce faci",
+            "Timp / memorie"
+          ],
+          "rows": [
+            [
+              "până la 10^6 numere în fișier, valori mari (de exemplu până la 10^9), dar întrebarea privește vecini, secvențe sau valori extreme",
+              "o singură parcurgere; ții doar câteva variabile (ultimul termen, lungimea curentă, maximul...)",
+              "O(n) / O(1)"
+            ],
+            [
+              "valori mici (cifre, numere de două cifre, valori sub 10^4–10^5) și se cere să compari sau să numeri valori",
+              "**vector de frecvență** de dimensiune fixă, nu de mărimea șirului (vezi capitolul „Tablouri unidimensionale”, secțiunea „Vectorul de frecvență”)",
+              "O(n) / O(valoare maximă)"
+            ],
+            [
+              "șirul este ordonat crescător sau descrescător",
+              "valorile egale sunt vecine, deci compari fiecare termen cu **cel dinaintea lui**; nu sortezi, nu cauți",
+              "O(n) / O(1)"
+            ],
+            [
+              "se cere ceva despre produsul 1·2·…·n, cu n până la 10^9",
+              "nu calculezi n!. Numeri factorii primi cu formula n/p + n/p² + n/p³ + …",
+              "O(log n) / O(1)"
+            ],
+            [
+              "un șir dat printr-o formulă de recurență, iar datele sunt ultimii termeni și se cer toți termenii în ordine inversă",
+              "calculezi termenul **anterior** din formulă, fără a ține tot șirul",
+              "O(n) / O(1)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Fraze din enunț care te îndreaptă spre răspuns: „un șir de cel mult 10^6 numere” (nu îl păstrezi), „valori din intervalul [0, 10^2)” (frecvențe), „ordonate crescător” (compari cu vecinul), „n ≤ 10^9” (formulă, nu bucle până la n cu n!)."
+        }
+      ]
+    },
+    {
+      "title": "Cum scrii descrierea de 2p (partea a)",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Descrierea se scrie în română, în câteva propoziții, **fără cod**. Primul punct e pentru o descriere coerentă a algoritmului, al doilea pentru motivul pentru care e eficient. Un șablon sigur are patru părți:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Ce rețin:** numești variabilele importante și ce înseamnă fiecare („`ant` = termenul citit anterior, `nr` = numărul cerut”).",
+            "**Cum parcurg:** citesc numerele din fișier unul câte unul, o singură dată, și pentru fiecare fac ... (spui ce faci).",
+            "**Ce actualizez și ce afișez la final:** când se schimbă valorile și ce se scrie la sfârșit.",
+            "**De ce e eficient:** „parcurg fișierul o singură dată, deci timpul este proporțional cu numărul de termeni, O(n); rețin doar câteva variabile, deci memoria nu depinde de numărul de termeni”. Dacă folosești un vector de frecvență spui și de ce are dimensiune fixă: „valorile sunt mai mici decât 100, deci vectorul are 100 de elemente indiferent de câți termeni sunt”."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Exemplu de descriere** (2022 vară, valori distincte într-un interval, dintr-un șir ordonat crescător):"
+        },
+        {
+          "type": "p",
+          "text": "„Citesc din fișier mai întâi x și y, apoi termenii șirului unul câte unul. Memorez în `ant` termenul precedent (la început 0) și în `nr` numărul valorilor distincte din [x,y]. Pentru fiecare termen `crt`: dacă `crt` este diferit de `ant` (șirul fiind crescător, valorile egale sunt alăturate, deci `crt` e o valoare nouă) și aparține intervalului [x,y], măresc `nr`; apoi `ant` devine `crt`. La final afișez `nr`. Algoritmul parcurge fișierul o singură dată, deci este de complexitate O(n), și folosește doar câteva variabile, fără să rețină șirul, deci memoria nu depinde de n.”"
+        },
+        {
+          "type": "note",
+          "text": "O descriere de tipul „parcurg șirul și aleg cel mai bun element” nu spune ce faci și nu justifică nimic. Scrie ce variabile folosești, ce faci cu ele și de ce nu e nevoie de mai mult."
+        }
+      ]
+    },
+    {
+      "title": "Tipul 1: maximul, minimul sau „recordul” pe parcurs",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cel mai simplu model: urmărești, în timp ce citești, cea mai mare (sau mică) valoare de până acum și faci ceva când apare una nouă. Nu ai nevoie de tablou. Variante apărute: vârfuri locale (2019 vară), diferență minimă între vecinii unui vârf (2020 specială), primul și ultimul număr care conține cea mai mare cifră (2024 specială), pașii la care apare un nou maxim (2023 simulare)."
+        },
+        {
+          "type": "p",
+          "text": "Minimul și maximul unui șir, scheletul de bază:"
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "#include <iostream>\n#include <fstream>\nusing namespace std;\n\nint main()\n{\n    ifstream fin(\"bac.txt\");\n    int x, mn, mx;\n    fin >> x;\n    mn = mx = x;               // inițializare cu primul termen\n    while (fin >> x)\n    {\n        if (x < mn) mn = x;\n        if (x > mx) mx = x;\n    }\n    cout << mn << \" \" << mx;\n    return 0;\n}"
+        },
+        {
+          "type": "note",
+          "text": "Dacă trebuie să ții cont doar de termenii cu o proprietate (de exemplu doar numerele de două cifre, ca în 2020 toamnă), nu inițializa cu primul termen citit, pentru că el poate să nu aibă proprietatea. Pornește cu valori de start sigure (`mn = 100`, `mx = 0`) și actualizează numai când `x >= 10 && x <= 99`. La final verifică dacă a existat vreun astfel de termen. În 2020 toamnă intervalul cerut era deschis, (a,b), deci se afișau `mn - 1` și `mx + 1`."
+        },
+        {
+          "type": "p",
+          "text": "Mai delicat este cazul în care valorile **egale** contează (care dintre ele se afișează). Exemplul de mai jos folosește două variabile: `tr` (cea mai mare temperatură de până acum) și `ptr` (poziția ultimului pas cu temperatura cel puțin `tr`). Un pas e reprezentativ dacă are o temperatură strict mai mare decât toate anterioare sau dacă repetă maximul, dar nu imediat după un pas cu aceeași valoare."
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "#include <iostream>\n#include <fstream>\nusing namespace std;\n\nint main()\n{\n    ifstream fin(\"bac.txt\");\n    int x, px = 0;          // x = temperatura curentă, px = poziția ei\n    int tr = -1, ptr = 0;   // tr = ultima temperatură reprezentativă, ptr = poziția ultimului pas cu x >= tr\n    while (fin >> x)\n    {\n        px++;\n        if (x > tr || (x == tr && px > ptr + 1))\n            cout << px << \" \";\n        if (x >= tr)\n        {\n            tr = x;\n            ptr = px;\n        }\n    }\n    fin.close();\n    return 0;\n}"
+        },
+        {
+          "type": "example",
+          "sessionId": "2023-simulare-clasa-a-xii-a",
+          "variant2009": null,
+          "subiect": "III",
+          "item": "3",
+          "statement": "Fișierul `bac.txt` conține cel mult 10^6 temperaturi (numere naturale din [0,10^4]), pe pașii 1, 2, 3 ... Un pas este reprezentativ dacă la niciun pas anterior nu a fost o temperatură strict mai mare; dintr-o secvență de pași consecutivi cu aceeași temperatură, doar primul e reprezentativ. Se cer pașii reprezentativi. Exemplu: `7 4 9 10 10 10 3 9 2 10 10 8 2 30` → `1 3 4 10 14`.",
+          "solution": "**a) (descriere)** Citesc temperaturile pe rând și rețin numărul pasului curent `px`, cea mai mare temperatură întâlnită `tr` și poziția `ptr` a ultimului pas cu temperatura cel puțin `tr`. Dacă temperatura curentă e mai mare decât `tr`, pasul e reprezentativ. Dacă e egală cu `tr`, e reprezentativ doar dacă nu urmează imediat după ultimul pas cu `tr` (`px > ptr + 1`). Apoi actualizez `tr` și `ptr`. Parcurg fișierul o singură dată și rețin doar patru numere, deci timpul e O(n) iar memoria O(1).\n\n**b)** Programul este cel de mai sus. Verificare pe exemplu: pașii 1 (7), 3 (9) și 4 (10) sunt mai mari decât tot ce a fost înainte; pașii 5 și 6 repetă 10 imediat după el, deci nu se afișează; pasul 10 (tot 10) nu urmează imediat după ultimul pas cu valoarea 10 (pasul 6), deci se afișează; pasul 14 (30) e un nou maxim. Rezultat: `1 3 4 10 14`.\n\nBaremul (10p): 1p+1p descrierea, 1p fișiere, 5p valorile cerute (cu condiția `x > tr` sau `x == tr` și poziții neconsecutive), 1p algoritm liniar cu memorie mică, 1p variabile și afișare. Soluția din barem folosește aceleași variabile (tr, ptr, x, px)."
+        }
+      ]
+    },
+    {
+      "title": "Tipul 2: cea mai lungă secvență cu o proprietate",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Se cere lungimea celei mai lungi secvențe de termeni consecutivi cu o proprietate, uneori și **câte** astfel de secvențe sunt, sau **care** e una dintre ele. Schema: ții lungimea secvenței curente `lg`. La fiecare termen nou, dacă proprietatea continuă, `lg++`; altfel `lg` revine la valoarea de start (de obicei 1). Apoi compari cu maximul."
+        },
+        {
+          "type": "list",
+          "items": [
+            "`lg` = lungimea secvenței care se termină la termenul curent.",
+            "`lgMax` = cea mai mare lungime văzută până acum.",
+            "`nr` = câte secvențe au lungimea `lgMax` (se pune pe 1 când `lgMax` crește, crește cu 1 când `lg == lgMax`).",
+            "Pentru o proprietate care privește doi termeni vecini, reții ultimul termen citit (`ant`) și îl compari cu cel curent."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Secvențe de aceeași paritate** (2022 toamnă): `ant` și `crt` au aceeași paritate dacă `ant % 2 == crt % 2`."
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "#include <iostream>\n#include <fstream>\nusing namespace std;\n\nint main()\n{\n    ifstream fin(\"bac.txt\");\n    int ant, crt;\n    int lg = 1;        // lungimea secvenței paritare care se termină la termenul curent\n    int lgMax = 0;     // lungimea maximă găsită\n    int nr = 0;        // câte secvențe au lungimea maximă\n    fin >> ant;\n    while (fin >> crt)\n    {\n        if (crt % 2 == ant % 2)\n            lg++;\n        else\n            lg = 1;\n        if (lg > 1)\n        {\n            if (lg > lgMax)\n            {\n                lgMax = lg;\n                nr = 1;\n            }\n            else if (lg == lgMax)\n                nr++;\n        }\n        ant = crt;\n    }\n    cout << nr << \" \" << lgMax;\n    return 0;\n}"
+        },
+        {
+          "type": "example",
+          "sessionId": "2022-sesiunea-de-toamna",
+          "variant2009": null,
+          "subiect": "III",
+          "item": "3",
+          "statement": "Fișierul `bac.txt` conține cel mult 10^6 numere naturale din [0,10^9]. O secvență paritară este un subșir de termeni consecutivi cu aceeași paritate. Să se afișeze numărul secvențelor paritare de lungime maximă și această lungime. Exemplu: `2 3 5 1 7 9 8 4 4 11 15 17 21 11 6 11 15 17 21 11 6 5 2 6 4 0 16` → `4 5`.",
+          "solution": "**a)** Citesc termenii unul câte unul. Memorez termenul anterior `ant`, lungimea `lg` a secvenței paritare curente, lungimea maximă `lgMax` și numărul `nr` al secvențelor de lungime maximă. Dacă `crt` și `ant` au aceeași paritate, `lg` crește cu 1, altfel `lg` devine 1. Dacă `lg` (cel puțin 2) depășește `lgMax`, `lgMax` ia valoarea `lg` și `nr` devine 1; dacă `lg` este egal cu `lgMax`, `nr` crește. Parcurg fișierul o dată și folosesc doar câteva variabile: O(n) timp, O(1) memorie.\n\n**b)** Programul de mai sus. Pe exemplu, secvențele de lungime 5 sunt patru (`3 5 1 7 9`, de două ori `11 15 17 21 11` și `2 6 4 0 16`), iar niciuna nu e mai lungă, deci se afișează `4 5`.\n\nBaremul spune aceeași idee: rețin ultimii doi termeni, dacă au aceeași paritate cresc lungimea secvenței curente, altfel o inițializez; actualizez lungimea maximă și numărul secvențelor. Se acordă 1p fișiere, 5p valorile cerute, 1p eficiența (liniar, fără a păstra șirul), 1p restul. Atenție: enunțul garantează că există cel puțin doi termeni vecini cu aceeași paritate, de aceea `lgMax` începe de la 0 și e corect."
+        },
+        {
+          "type": "p",
+          "text": "**Scară de cote** (2024 vară): secvență de valori consecutive crescătoare cu pasul 1 (`x == ultCrt + 1`). Se afișează o scară de lungime maximă sau `nu exista` dacă nu există niciuna de lungime cel puțin 2. Nu se rețin numerele, doar lungimea și **ultimul termen** al celei mai bune scări; la final se pot scrie toate valorile, pentru că sunt consecutive."
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "#include <iostream>\n#include <fstream>\nusing namespace std;\n\nint main()\n{\n    ifstream fin(\"bac.txt\");\n    int x, lgCrt = 0, lgMax = 0, ultCrt = 0, ultMax = 0;\n    while (fin >> x)\n    {\n        if (x == ultCrt + 1)\n            lgCrt++;        // x continuă scara curentă\n        else\n            lgCrt = 1;      // începe o scară nouă\n        ultCrt = x;\n        if (lgCrt > lgMax)\n        {\n            lgMax = lgCrt;\n            ultMax = x;     // ultimul termen al celei mai lungi scări\n        }\n    }\n    if (lgMax < 2)\n        cout << \"nu exista\";\n    else\n        for (int v = ultMax - lgMax + 1; v <= ultMax; v++)\n            cout << v << \" \";\n    return 0;\n}"
+        }
+      ]
+    },
+    {
+      "title": "Tipul 3: numărarea perechilor și potrivirea frecvențelor",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Când valorile sunt mici (cifre, numere de două cifre, valori sub 100 sau 10^4), nu compari fiecare termen cu fiecare. Numeri într-un **vector de frecvență** de câte ori apare fiecare valoare și rezolvi apoi doar pe vectorul acela. Cum se construiește și se folosește vectorul de frecvență e explicat în capitolul „Tablouri unidimensionale” (secțiunea „Vectorul de frecvență”), nu se repetă aici."
+        },
+        {
+          "type": "p",
+          "text": "Exemplu de gândire: dacă valoarea `v` apare de `a[v]` ori în șirul A și de `b[v]` ori în șirul B, atunci se pot forma exact `min(a[v], b[v])` perechi de poziții cu valoarea `v`, fiecare poziție folosită cel mult o dată. Numărul maxim de perechi e suma acestor minime."
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "#include <iostream>\n#include <fstream>\nusing namespace std;\n\nint main()\n{\n    ifstream fin(\"date.in\");\n    int m, n, x, v;\n    int a[100] = {0}, b[100] = {0};   // a[v], b[v] = de câte ori apare v în A, respectiv în B\n    fin >> m >> n;\n    for (int i = 0; i < m; i++)\n    {\n        fin >> x;\n        a[x]++;\n    }\n    for (int i = 0; i < n; i++)\n    {\n        fin >> x;\n        b[x]++;\n    }\n    int nr = 0;\n    for (v = 0; v < 100; v++)\n        nr = nr + min(a[v], b[v]);\n    cout << nr;\n    return 0;\n}"
+        },
+        {
+          "type": "example",
+          "sessionId": "2023-sesiunea-de-toamna",
+          "variant2009": null,
+          "subiect": "III",
+          "item": "3",
+          "statement": "Fișierul `date.in` conține pe prima linie `m` și `n` (din [1,10^6]), apoi pe a doua linie șirul A de `m` numere, iar pe a treia linie șirul B de `n` numere, toate din [0,100). Să se afișeze numărul maxim de perechi (pa,pb) cu A[pa] = B[pb], fiecare poziție apărând în cel mult o pereche. Exemplu: A = `1 0 4 1 5 3 5 5`, B = `1 1 1 7 5 3 5 3 0` → `6`.",
+          "solution": "**a)** Folosesc doi vectori de frecvență `a` și `b`, cu 100 de elemente, unde `a[v]` și `b[v]` sunt numărul aparițiilor lui `v` în A, respectiv în B. Îi completez pe măsura citirii din fișier. Pentru fiecare valoare `v`, se pot forma `min(a[v], b[v])` perechi, deci rezultatul este suma acestor minime. Parcurg fișierul o singură dată, timpul este O(m+n+100), iar memoria este fixă (200 de elemente), nu depinde de m și n.\n\n**b)** Programul de mai sus. Pe exemplu: valoarea 1 apare de 2 ori în A și de 3 ori în B, deci `min(2,3) = 2`; valoarea 0: `min(1,1) = 1`; valoarea 5 apare de 3 ori în A și de 2 ori în B, deci `min(3,2) = 2`; valoarea 3: `min(1,2) = 1`; valorile 4 și 7 apar doar într-unul dintre șiruri, deci dau 0. Total: 2 + 1 + 2 + 1 = 6.\n\nBaremul propune exact soluția cu doi vectori de frecvență și suma `min(a_i, b_i)`. Punctajul: 1p fișiere, 5p valoarea cerută, 1p algoritm liniar, 1p restul. Cine compară fiecare element din A cu fiecare din B face m·n pași și pierde punctul de eficiență."
+        },
+        {
+          "type": "p",
+          "text": "Aceeași idee apare în 2021 toamnă (perechi cu ultimele două cifre egale sau inversate), 2023 vară (valori care apar de același număr de ori ca prefix și ca sufix), 2025 specială (triunghiuri cu aceeași ipotenuză), 2025 simulare (perechi de cifre cele mai semnificative). Mereu: valorile mici → frecvențe → un calcul pe vector."
+        }
+      ]
+    },
+    {
+      "title": "Tipul 4: valori distincte într-un șir ordonat",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Când șirul este **ordonat** (crescător sau descrescător), valorile egale sunt una lângă alta. Ca să afli dacă un termen este o valoare nouă, ajunge să-l compari cu termenul **precedent**. Nu ai nevoie de vector de frecvență (valorile pot fi de până la 10^9) și nu trebuie să sortezi nimic."
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "#include <iostream>\n#include <fstream>\nusing namespace std;\n\nint main()\n{\n    ifstream fin(\"bac.txt\");\n    int x, y, ant = 0, crt, nr = 0;\n    fin >> x >> y;\n    while (fin >> crt)\n    {\n        if (crt != ant && crt >= x && crt <= y)\n            nr++;\n        ant = crt;\n    }\n    cout << nr;\n    return 0;\n}"
+        },
+        {
+          "type": "example",
+          "sessionId": "2022-sesiunea-de-vara",
+          "variant2009": null,
+          "subiect": "III",
+          "item": "3",
+          "statement": "Fișierul `bac.txt` conține pe prima linie `x` și `y` (x<y), iar pe a doua un șir de cel mult 10^6 numere din [1,10^9] ordonate crescător. Se cere numărul de valori distincte din șir care aparțin lui [x,y]. Exemplu: `2 9` și `1 1 1 2 2 3 5 5 5 5 6 6 7 8 10 10 12 15 21 21` → `6`.",
+          "solution": "**a)** (Descrierea e cea din secțiunea „Cum scrii descrierea”.) Citesc x și y, apoi termenii unul câte unul. Rețin termenul anterior `ant` (inițial 0) și numărul `nr`. Un termen `crt` este o valoare distinctă nouă dacă `crt != ant`. Dacă în plus `x <= crt <= y`, măresc `nr`. Apoi `ant = crt`. O singură parcurgere, câteva variabile: O(n) timp, O(1) memorie.\n\n**b)** Programul de mai sus. Pe exemplu, valorile distincte din [2,9] sunt 2, 3, 5, 6, 7, 8, deci 6.\n\nBaremul indică exact aceeași soluție: memorează ultimele două valori citite (`ant`, `crt`) și numărul `nr`, cu `ant` inițial 0, și crește `nr` pentru fiecare valoare distinctă din interval. Inițializarea cu 0 e sigură, pentru că toate valorile sunt cel puțin 1. 1p fișiere, 5p valoarea, 1p algoritm liniar cu memorie mică, 1p restul."
+        },
+        {
+          "type": "p",
+          "text": "Aceeași schemă, cu o condiție în plus: 2026 simulare cere doar valorile **pare** distincte (`crt % 2 == 0`), iar 2022 specială cere secvențe în care fiecare valoare apare de atâtea ori cât este ea (`3 3 3`), tot într-un șir crescător."
+        }
+      ]
+    },
+    {
+      "title": "Tipul 5: exponentul unui număr prim în n!",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Enunțul cere cel mai mare `p` pentru care `45^p` (sau `26^p`) divide `1·2·3·…·n`, cu `n` până la 10^9. Să calculezi `n!` e imposibil. Ideea: `n!` e un produs de numere, iar un număr prim `q` apare în el ca factor de atâtea ori cât dă formula:"
+        },
+        {
+          "type": "p",
+          "text": "**exponentul lui q în n! = [n/q] + [n/q²] + [n/q³] + …** (până când puterea depășește n)"
+        },
+        {
+          "type": "list",
+          "items": [
+            "`[n/q]` numără multiplii lui `q` (fiecare aduce un factor `q`), `[n/q²]` numără multiplii lui `q²` (aduc încă unul), și tot așa.",
+            "Se descompune baza în factori primi: `45 = 3²·5`, deci `45^p = 3^(2p)·5^p`. Cerința `45^p | n!` înseamnă `2p ≤ e3` și `p ≤ e5`, unde `e3`, `e5` sunt exponenții lui 3 și 5 în `n!`. Cel mai mare `p` este `min(e3/2, e5)` (împărțire întreagă).",
+            "`26 = 2·13`. Cum `2` apare în `n!` mai des decât `13`, singurul care limitează este 13, deci răspunsul este exponentul lui 13 în `n!`.",
+            "Numerele sunt mari (`n` până la 10^9, iar în buclă puterea `p` poate depăși 2·10^9), deci folosește `long long`."
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "#include <iostream>\n#include <fstream>\nusing namespace std;\n\nint main()\n{\n    ofstream fout(\"bac.txt\");\n    long long n, p, st = 0, sc = 0;\n    cin >> n;\n    for (p = 3; p <= n; p = p * 3)   // exponentul lui 3 în n!\n        st = st + n / p;\n    for (p = 5; p <= n; p = p * 5)   // exponentul lui 5 în n!\n        sc = sc + n / p;\n    // 45^k = 3^(2k) * 5^k\n    fout << min(st / 2, sc);\n    fout.close();\n    return 0;\n}"
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "#include <iostream>\n#include <fstream>\nusing namespace std;\n\nint main()\n{\n    ofstream fout(\"bac.txt\");\n    long long n, p, e = 0;\n    cin >> n;\n    for (p = 13; p <= n; p = p * 13)\n        e = e + n / p;\n    fout << e;   // 26 = 2*13, iar 2 apare în n! mai des decât 13\n    fout.close();\n    return 0;\n}"
+        },
+        {
+          "type": "example",
+          "sessionId": "2022-simulare-clasa-a-xii-a",
+          "variant2009": null,
+          "subiect": "III",
+          "item": "3",
+          "statement": "Se citește de la tastatură `n` (din [1,10^9]) și se cere să se scrie în `bac.txt` cel mai mare `p` pentru care `45^p` este divizor al lui `1·2·…·n`. Exemplu: `n=14` → `2` (`45^2 = 2025` divide `14! = 87178291200`).",
+          "solution": "**a)** Descompun `45 = 3²·5`. Calculez exponentul lui 3 în `n!` prin suma `[n/3] + [n/9] + [n/27] + …` și exponentul lui 5 în `n!` prin `[n/5] + [n/25] + …`. Fie `st` și `sc` aceste sume. Cel mai mare `p` este `min(st/2, sc)`. Fiecare sumă are cel mult log n termeni, deci algoritmul face câteva zeci de pași și folosește patru variabile; nu calculez `n!` și nu parcurg numerele până la `n`.\n\n**b)** Programul de mai sus. Pentru `n=14`: `st = 4 + 1 = 5`, `sc = 2`, `min(5/2, 2) = 2`.\n\nBaremul dă două soluții valide: parcurgerea numerelor din [2,n] cu descompunerea fiecăruia (timp liniar, memorie O(1)) și formula `[n/3]+[n/9]+…`. Punctajul de eficiență se dă pentru un algoritm cel mult liniar, deci ambele sunt acceptate. Ai 1p pentru fișiere (scriere), 5p pentru valoare, 1p eficiență, 1p restul (citire de la tastatură, variabile). Soluția cu formula e mai rapidă."
+        },
+        {
+          "type": "note",
+          "text": "2026 model: aceeași idee, cu `26^p`. Baremul explică `26 = 13·2` și scrie `p = [n/13] + [n/13²] + …`, adică exact al doilea program de mai sus. Pentru `n = 28`: `28/13 = 2`, `28/169 = 0`, deci `p = 2`."
+        }
+      ]
+    },
+    {
+      "title": "Tipul 6: termenii unui șir recurent în ordine inversă",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Se dă o formulă de recurență (`f(n)` în funcție de termenii dinainte) și, de obicei, **ultimii termeni** (una, două sau trei valori). Se cer toți termenii șirului **până la început**, în ordinea inversă apariției. Să generezi șirul de la început ar însemna să-l păstrezi tot, ca să-l afișezi invers. Din formulă afli însă termenul **anterior** celor pe care îi ai, deci mergi înapoi pas cu pas, fără să reții șirul. Tipul a apărut în 2019 specială, 2021 specială, 2024 toamnă, 2026 specială și 2026 vară rezervă. În 2019 se dădeau primii trei termeni și n: calculezi întâi înainte până la ultimii trei termeni, ținând doar trei variabile, apoi mergi înapoi cu formula inversată."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Scrie formula, apoi **rezolv-o în raport cu termenul cel mai vechi**. Din `f(n) = 3·f(n-1) - 2·f(n-2)` obții `f(n-2) = (3·f(n-1) - f(n)) / 2`.",
+            "Ții în variabile doar ultimii termeni (doi sau trei) și îi muți cu o poziție după fiecare termen găsit.",
+            "Afișezi mai întâi valorile citite, apoi cele găsite.",
+            "**Condiția de oprire** vine din enunț: șirul are un început cunoscut (0, 0, 1 sau 0, 3...). În 2024 toamnă te oprești când ai scris cei doi de 0 de la început; în 2026 specială, când ai scris valoarea 0.",
+            "Împărțirea la 2 este exactă pentru că valorile verifică formula, deci `/` între întregi e corect.",
+            "Folosește **`long long`**. Termenii sunt până la 10^9, iar `4·y` sau `3·y` depășește limita lui `int` (2·10^9)."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Două termeni (2026 specială, `f(n) = f(n-1) + 2·|f(n-1) - f(n-2)|`; șirul crește, deci modulul se elimină și rămâne `f(n) = 3·f(n-1) - 2·f(n-2)`):"
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "#include <iostream>\n#include <fstream>\nusing namespace std;\n\nint main()\n{\n    ofstream fout(\"bac.txt\");\n    long long z, y, x;      // z = ultimul termen, y = penultimul, x = termenul de dinaintea lor\n    cin >> z >> y;\n    fout << z << \" \" << y << \" \";\n    while (y != 0)\n    {\n        x = (3 * y - z) / 2;   // din f(n) = 3*f(n-1) - 2*f(n-2)\n        fout << x << \" \";\n        z = y;\n        y = x;\n    }\n    fout.close();\n    return 0;\n}"
+        },
+        {
+          "type": "example",
+          "sessionId": "2026-sesiunea-speciala",
+          "variant2009": null,
+          "subiect": "III",
+          "item": "3",
+          "statement": "Șirul numărului de pachete livrate este `0, 3, 9, 21, 45, 93, 189, 381 ...`: primul termen 0, al doilea 3, apoi fiecare termen este suma dintre precedentul și dublul valorii absolute a diferenței dintre cei doi dinaintea lui. Se citesc ultimul și penultimul termen (din [0,10^9]) și se scriu în `bac.txt`, în ordine descrescătoare, toți termenii până la început. Exemplu: `189 93` → `189 93 45 21 9 3 0`.",
+          "solution": "**a)** Șirul este crescător, deci `f(n) = f(n-1) + 2·(f(n-1) - f(n-2)) = 3·f(n-1) - 2·f(n-2)`, de unde termenul de dinaintea lui `y` (penultimul) se calculează cu `x = (3·y - z) / 2`, unde `z` este ultimul termen. Scriu `z` și `y`, apoi repet: calculez `x`, îl scriu și deplasez (`z = y`, `y = x`), până când ultimul termen scris este 0. Rețin doar trei numere și fac un singur pas pe termen, deci timpul e O(numărul de termeni) și memoria O(1).\n\n**b)** Programul de mai sus. Pe exemplu: `x = (3·93 - 189)/2 = 45`, apoi `(3·45 - 93)/2 = 21`, `(3·21 - 45)/2 = 9`, `(3·9 - 21)/2 = 3`, `(3·3 - 9)/2 = 0` și ne oprim.\n\nBaremul dă `x = [(3·y - z)/2]` și oprirea după ce s-a afișat 0, cu 1p fișiere (scriere), 5p valorile, 1p eficiență (liniar, fără a păstra șirul), 1p variabile, citire și corectitudine globală. Pentru a), descrierea trebuie să spună că termenul anterior se află din formulă și că șirul nu se păstrează."
+        },
+        {
+          "type": "p",
+          "text": "Trei termeni (2024 toamnă, `f(n) = 4·f(n-1) - 3·f(n-2) - 2·f(n-3)`, deci `f(n-3) = (4·f(n-1) - 3·f(n-2) - f(n)) / 2`; șirul începe cu `0, 0, 1`):"
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "#include <iostream>\n#include <fstream>\nusing namespace std;\n\nint main()\n{\n    ofstream fout(\"bac.txt\");\n    long long x, y, z, crt;   // x <= y < z sunt trei termeni consecutivi\n    cin >> x >> y >> z;\n    fout << z << \" \" << y << \" \" << x << \" \";\n    while (!(x == 0 && y == 0))   // ne oprim când am scris cei doi de 0 de la început\n    {\n        crt = (4 * y - 3 * x - z) / 2;   // termenul de dinaintea lui x\n        fout << crt << \" \";\n        z = y;\n        y = x;\n        x = crt;\n    }\n    fout.close();\n    return 0;\n}"
+        },
+        {
+          "type": "p",
+          "text": "Pentru exemplul `38 105 280`, programul scrie `280 105 38 13 4 1 0 0`, exact ca în enunț. Baremul din 2024 folosește `crt = [(4·y - 3·x - z)/2]` și se încheie după afișarea a două valori 0."
+        },
+        {
+          "type": "note",
+          "text": "În 2026 vară rezervă formula depinde de paritatea poziției (`3·f(n-1) - 1` pentru n impar, `2·f(n-2)` pentru n par). Ideea rămâne aceeași: din fiecare termen afli precedentul prin inversarea formulei potrivite, fără să reții șirul. Baremul lucrează cu perechi de termeni și se oprește când valoarea ajunge sub 2. E varianta cea mai încurcată; dacă o întâlnești, scrie pe hârtie primii termeni și caută regula înapoi."
+        }
+      ]
+    },
+    {
+      "title": "Eficient sau doar corect: ce pierzi, ce păstrezi",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nu trebuie să găsești soluția optimă pentru a lua punctaj bun. Baremul separă clar „corect” de „eficient”:"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Ce ai scris",
+            "Ce se întâmplă cu punctajul"
+          ],
+          "rows": [
+            [
+              "soluție corectă și eficientă (o parcurgere, memorie mică sau vector de frecvență)",
+              "toate cele 10p"
+            ],
+            [
+              "soluție corectă, dar care reține tot șirul într-un tablou sau face două bucle imbricate (O(n²))",
+              "pierzi punctul de eficiență de la b) (1p) și, de obicei, punctul de justificare de la a). Restul rămâne: fișiere 1p, valoarea cerută 5p, variabile și afișare 1p, descriere coerentă 1p"
+            ],
+            [
+              "algoritm principial corect, dar greșit pentru unele date (de exemplu cazul „nu există”, primul termen, egalități)",
+              "la „valoarea cerută” primești doar 3p din 5, în loc de 5p"
+            ],
+            [
+              "program care nu rezolvă tot, dar citește/scrie corect din fișier și declară variabilele",
+              "păstrezi 1p fișiere și 1p variabile/afișare/corectitudine, deci poți lua puncte și fără soluție completă"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Concluzie: întâi **corectitudine** pe toate cazurile (5p, sau 3p dacă ai ratat ceva), apoi **eficiență** (1p + 1p). Dacă ți se pare că nu găsești varianta rapidă, scrie varianta lentă și corectă; e mai bine decât o soluție eficientă dar greșită."
+        }
+      ]
+    }
+  ],
+  "checklist": [
+    "Știu să deschid un fișier pentru citire (`ifstream fin(\"bac.txt\");`) și pentru scriere (`ofstream fout(...)`) și să includ `<fstream>`.",
+    "Știu să citesc până la sfârșitul fișierului cu `while (fin >> x)` și să explic de ce nu folosesc `eof()`.",
+    "Știu să citesc întâi valorile din capul fișierului (`n`, sau `x` și `y`) și apoi șirul.",
+    "Știu să aleg între o singură parcurgere, vector de frecvență și formulă matematică, după limitele din enunț.",
+    "Știu să scriu descrierea de 2p: ce rețin, cum parcurg, ce afișez și de ce e eficient (O(n), memorie care nu depinde de n).",
+    "Știu să urmăresc un maxim sau un „record” pe parcurs, cu atenție la valorile egale.",
+    "Știu să găsesc cea mai lungă secvență cu o proprietate, cu lungime curentă, lungime maximă și număr de secvențe.",
+    "Știu să număr perechi sau valori potrivite cu doi vectori de frecvență și suma `min(a[v], b[v])`.",
+    "Știu să număr valorile distincte dintr-un șir ordonat comparând fiecare termen cu cel dinainte.",
+    "Știu să calculez exponentul unui prim în `n!` cu `[n/q] + [n/q²] + …` și să găsesc cel mai mare `p` cu `k^p | n!`.",
+    "Știu să parcurg un șir recurent în ordine inversă, rezolvând formula în raport cu termenul cel mai vechi.",
+    "Știu ce pierd dacă soluția e corectă, dar nu e eficientă, și ce pierd dacă e eficientă, dar nu merge pe toate cazurile."
+  ],
+  "mistakes": [
+    "**`while (!fin.eof())`.** Citește o dată în plus și ultimul termen se prelucrează de două ori. Folosește `while (fin >> x)`.",
+    "**Reții toate cele 10^6 numere într-un tablou** doar ca să le parcurgi o dată. Pierzi punctul de eficiență (iar un tablou local atât de mare poate umple stiva). Procesează fiecare număr imediat ce l-ai citit.",
+    "**Inițializare greșită a maximului sau minimului.** Pornești cu 0 când termenii pot fi 0 sau negativi, sau cu primul termen când el nu are proprietatea cerută. Alege o valoare de start sigură sau citește primul termen înainte de buclă.",
+    "**Nu readuci lungimea curentă la 1** când secvența se rupe, sau nu actualizezi `ant` la fiecare pas (și când condiția nu e îndeplinită).",
+    "**Uiți cazul special din enunț**: „nu există nicio scară” (`nu exista`), un șir cu un singur termen, toate valorile egale. Acestea reduc 5p la 3p.",
+    "**Depășire de `int`.** `4*y` cu `y` până la 10^9, sau `p*q` la exponentul din `n!`, ies din `int`. Folosește `long long`.",
+    "**Calculezi `n!`**, deși depășește orice tip întreg încă de la n = 21. Numără doar factorii primi, cu formula.",
+    "**Confunzi unde se afișează.** „Pe ecran” înseamnă `cout`, „în fișierul bac.txt” înseamnă `fout`. Numele fișierului trebuie să fie exact cel din enunț.",
+    "**Parcurgi fișierul de două ori** (o dată pentru maxim, o dată pentru rezultat). Caută o variabilă care să rețină informația dintr-o singură trecere.",
+    "**Descriere fără justificare.** Scrii doar ce face programul, fără să spui de ce e eficient. Pierzi al doilea punct de la a)."
+  ],
+  "examTips": [
+    "Citește enunțul și caută limitele: câte numere (10^6), cât de mari (10^9 sau sub 100), dacă șirul e ordonat. Ele decid tehnica, înainte să scrii ceva.",
+    "Verifică programul pe **exemplul din enunț**, pas cu pas, pe hârtie. Exemplele din enunțuri sunt mici și se verifică în două minute.",
+    "Descrierea de 2p are doar două puncte, dar le ia oricine: rezumă algoritmul în 3–5 propoziții cu numele variabilelor și încheie cu „o singură parcurgere, O(n), memorie care nu depinde de n”.",
+    "Chiar dacă nu găsești algoritmul bun, scrie declarațiile, deschiderea fișierului, bucla de citire și afișarea. Sunt 2p din 8 care se iau separat de restul.",
+    "Dacă ai de ales între o soluție eficientă dar nesigură și una mai lentă dar sigură, alege-o pe cea sigură: 5p la valoare contează mai mult decât 1p la eficiență.",
+    "La recurențe, scrie pe hârtie formula rezolvată în raport cu termenul cel mai vechi și calculează două-trei valori pe exemplul din enunț, înainte să scrii codul.",
+    "La probleme cu `n!` învață formula `[n/q] + [n/q²] + …`. A apărut în 2022 și în 2026, iar descompunerea bazei în factori primi se face în minte (`45 = 3²·5`, `26 = 2·13`).",
+    "Tehnicile din secțiunile de mai sus acoperă marea majoritate a temelor din 2019–2026: record sau maxim pe parcurs, secvență maximă, frecvențe, valori distincte într-un șir ordonat, `n!`, recurență inversă. Rezolvă câte un subiect din fiecare tip ca să le recunoști imediat."
+  ]
+}

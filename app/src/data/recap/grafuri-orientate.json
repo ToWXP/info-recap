@@ -1,0 +1,143 @@
+{
+  "id": "grafuri-orientate",
+  "summary": "Un graf orientat are arce cu sens: arcul (x,y) duce de la x la y, nu și invers. La examen apare o grilă pe an, în Subiectul I: grade interne și externe, drumuri și circuite, componente tare conexe și numărul minim sau maxim de arce pentru o proprietate. Componentele tare conexe sunt subiectul preferat din 2023 încoace.",
+  "whereInExam": "Unde apare: Subiectul I, itemul 4 sau 5 (grilă, 4p), regulat în 2023–2026; rar Subiectul II.2 (de exemplu 2019, un drum elementar de lungime maximă). În 2010–2018: Subiectul II.1–II.2 (grilă) și II.3–II.4. În 2009: Subiectul II.",
+  "sections": [
+    {
+      "title": "Definiții",
+      "blocks": [
+        { "type": "p", "text": "Un **graf orientat** G = (V, A) are o mulțime de **vârfuri** V = {1, …, n} și o mulțime de **arce** A. Un arc este o pereche **ordonată** `(x,y)`: pleacă din x (extremitatea inițială) și intră în y (extremitatea finală). `(x,y)` și `(y,x)` sunt arce diferite și pot exista amândouă. Notăm cu m numărul de arce." },
+        { "type": "table", "headers": ["Termen", "Ce înseamnă"], "rows": [
+          ["vârfuri **adiacente**", "x și y sunt adiacente dacă există arcul (x,y) sau arcul (y,x)"],
+          ["arc **incident** cu un vârf", "(x,y) este incident spre exterior cu x și spre interior cu y"],
+          ["**gradul extern** d+(x)", "numărul de arce care **pleacă** din x"],
+          ["**gradul intern** d−(x)", "numărul de arce care **intră** în x"],
+          ["vârf **izolat**", "d+(x) = d−(x) = 0"],
+          ["**succesor** / **predecesor** al lui x", "y este succesor dacă există (x,y); y este predecesor dacă există (y,x)"]
+        ] },
+        { "type": "p", "text": "**Formula gradelor:** suma gradelor externe = suma gradelor interne = **m** (fiecare arc pleacă dintr-un vârf și intră într-un vârf). Pentru fiecare vârf, d+(x) ≤ n−1 și d−(x) ≤ n−1." },
+        { "type": "p", "text": "Ca să numeri gradele dintr-o listă de arce, fă un tabel cu două rânduri: pentru fiecare arc (x,y) pui o liniuță la d+ în coloana lui x și o liniuță la d− în coloana lui y. Verifică la final că ambele rânduri au suma m." },
+        { "type": "note", "text": "Exemplu (2025, toamna, I.4): arcele (3,1), (4,1), (4,2), (4,3), (5,6), (6,4). d+ = 0, 0, 1, 3, 1, 1 și d− = 2, 1, 1, 1, 0, 1 pentru vârfurile 1…6. Grad extern egal cu cel intern au vârfurile 3 și 6, deci **2** vârfuri." }
+      ]
+    },
+    {
+      "title": "Reprezentare: matricea de adiacență și listele de adiacență",
+      "blocks": [
+        { "type": "p", "text": "**Matricea de adiacență**: `a[i][j] = 1` dacă există arcul (i,j), altfel 0. Spre deosebire de graful neorientat, matricea **nu este simetrică** în general. Numărul de valori 1 este m (nu 2m)." },
+        { "type": "list", "items": [
+          "Linia i descrie arcele care **pleacă** din i: suma liniei i = d+(i).",
+          "Coloana i descrie arcele care **intră** în i: suma coloanei i = d−(i).",
+          "**Listele de adiacență** conțin, pentru fiecare vârf x, succesorii lui x (vârfurile y cu arc (x,y)). Lungimea listei lui x = d+(x). Ca să afli d−(x), numeri de câte ori apare x în toate listele."
+        ] },
+        { "type": "code", "lang": "cpp", "code": "#include <iostream>\nusing namespace std;\n\nint a[101][101], n, m;\n\nint main()\n{\n    cin >> n >> m;\n    for (int k = 1; k <= m; k++) {\n        int x, y;\n        cin >> x >> y;\n        a[x][y] = 1;                // doar arcul x -> y\n    }\n    for (int i = 1; i <= n; i++) {\n        int dext = 0, dint = 0;\n        for (int j = 1; j <= n; j++) {\n            dext += a[i][j];        // linia i: arce care pleacă din i\n            dint += a[j][i];        // coloana i: arce care intră în i\n        }\n        cout << i << \": d+ = \" << dext << \", d- = \" << dint << \"\\n\";\n    }\n    return 0;\n}" },
+        { "type": "example", "sessionId": "2026-sesiunea-de-vara", "variant2009": null, "subiect": "I", "item": "4",
+          "statement": "Un graf orientat cu 5 vârfuri are matricea de adiacență cu liniile 01001, 10000, 11010, 00101, 00110. Câte vârfuri au |d− − d+| = 1? a. 2; b. 3; c. 4; d. 5.",
+          "solution": "Gradele externe sunt sumele liniilor: d+ = 2, 1, 3, 2, 2.\n\nGradele interne sunt sumele coloanelor: coloana 1 are 1 pe liniile 2 și 3 → 2; coloana 2: liniile 1, 3 → 2; coloana 3: liniile 4, 5 → 2; coloana 4: liniile 3, 5 → 2; coloana 5: liniile 1, 4 → 2. Deci d− = 2, 2, 2, 2, 2.\n\nVerificare: ambele sume sunt 10.\n\nDiferențe: |2−2| = 0, |2−1| = 1, |2−3| = 1, 0, 0. Doar vârfurile 2 și 3, deci **a** (2)." }
+      ]
+    },
+    {
+      "title": "Drumuri și circuite",
+      "blocks": [
+        { "type": "table", "headers": ["Termen", "Definiție"], "rows": [
+          ["**drum**", "succesiune de vârfuri x1, x2, …, xk în care pentru fiecare pereche consecutivă există **arcul** (xi, xi+1), în sensul de mers"],
+          ["**lungimea** drumului", "numărul de arce (k vârfuri → k−1 arce)"],
+          ["drum **elementar**", "vârfurile sunt distincte două câte două"],
+          ["**circuit**", "drum în care primul vârf = ultimul și arcele sunt distincte"],
+          ["circuit **elementar**", "circuit în care vârfurile sunt distincte, în afară de primul și ultimul"]
+        ] },
+        { "type": "list", "items": [
+          "La fiecare pas verifici arcul **în sensul de mers**: în drumul 1, 3, 4 trebuie să existe (1,3) și (3,4); arcul (3,1) nu ajută.",
+          "Circuitul se scrie cu primul vârf repetat la final: `1,2,3,1`. În 2025 (model, I.4) răspunsul corect era `1,2,3,1`; `1,2,3,4,5,3,1` nu era elementar (3 se repetă).",
+          "Drum elementar de lungime maximă: cel mult n−1. Un vârf cu d− = 0 poate fi doar primul în drum; un vârf cu d+ = 0 poate fi doar ultimul.",
+          "Capcană (2024, speciala, I.5): 5 vârfuri, fiecare cu d+ + d− = 4, deci 10 arce. Lungimea maximă a unui drum **elementar** e n−1 = **4**, nu 10.",
+          "Graf în care fiecare vârf are un singur arc de ieșire (2023, speciala, I.5: din i se merge la 2i dacă 2i ≤ 23, altfel la i−1): drumul din 1 e unic. Îl scrii până se repetă un vârf: 1, 2, 4, 8, 16, 15, 14, 13, 12, 11, 22, 21, 20, 19, 18, 17, apoi 16 se repetă. Deci **16** vârfuri."
+        ] },
+        { "type": "example", "sessionId": "2026-sesiunea-speciala", "variant2009": null, "subiect": "I", "item": "4",
+          "statement": "Un graf orientat cu 4 vârfuri are matricea de adiacență cu liniile 0110, 1010, 0001, 1100. Indicați un circuit elementar. a. 1,2,1,3,4,1; b. 1,2,3,4; c. 1,3,4,2,1; d. 1,4,3,2,1.",
+          "solution": "Arcele, citite pe linii: (1,2), (1,3), (2,1), (2,3), (3,4), (4,1), (4,2).\n\na: vârful 1 apare și în mijloc, deci nu e elementar.\nb: nu se închide (ultimul vârf nu e 1).\nc: (1,3), (3,4), (4,2), (2,1) există toate, vârfurile 1, 3, 4, 2 sunt distincte → circuit elementar.\nd: arcul (1,4) nu există (a[1][4] = 0).\n\nRăspuns: **c**." }
+      ]
+    },
+    {
+      "title": "Graf tare conex și componente tare conexe",
+      "blocks": [
+        { "type": "p", "text": "Un graf orientat este **tare conex** dacă pentru oricare două vârfuri x și y există un drum de la x la y **și** un drum de la y la x. O **componentă tare conexă** este un subgraf tare conex maximal: un grup de vârfuri în care fiecare ajunge la fiecare, căruia nu i se mai poate adăuga niciun vârf." },
+        { "type": "p", "text": "**Procedura de mână pentru componenta lui v:**" },
+        { "type": "list", "items": [
+          "Pasul 1. Mulțimea S (succesori): vârfurile în care **ajungi** din v. Pornești din v, urmezi arcele în sensul lor, adaugi vârfurile noi până nu mai apar.",
+          "Pasul 2. Mulțimea P (predecesori): vârfurile din care **se ajunge** în v. Pornești din v și urmezi arcele **invers** (cauți arcele care intră).",
+          "Pasul 3. Componenta lui v = S ∩ P (plus v). Tai aceste vârfuri și repeți cu un vârf rămas.",
+          "Scurtătură 1: un vârf cu d− = 0 sau cu d+ = 0 formează singur o componentă.",
+          "Scurtătură 2: toate vârfurile unui circuit sunt în aceeași componentă; două circuite cu un vârf comun sunt în aceeași componentă. De obicei e suficient să cauți circuitele și să le unești."
+        ] },
+        { "type": "example", "sessionId": "2023-model", "variant2009": null, "subiect": "I", "item": "4",
+          "statement": "Un graf orientat cu 8 vârfuri are arcele (1,2), (1,3), (2,3), (2,6), (3,2), (3,4), (3,6), (4,5), (4,7), (6,1), (7,4). Câte vârfuri are componenta tare conexă din care face parte vârful 3? a. 2; b. 3; c. 4; d. 5.",
+          "solution": "Din 3 se ajunge: 3 → 2, 4, 6; 2 → 6; 6 → 1; 4 → 5, 7. Deci S = {1, 2, 4, 5, 6, 7} (plus 3).\n\nÎn 3 se ajunge din: arce care intră în 3 vin din 1 și 2; în 1 intră din 6; în 2 intră din 1 și 3; în 6 intră din 2 și 3. Deci P = {1, 2, 6} (plus 3).\n\nS ∩ P = {1, 2, 6}, cu 3 → componenta {1, 2, 3, 6}, adică **4** vârfuri, varianta **c**.\n\nVerificare cu circuite: 3, 2, 6, 1, 3 este un circuit, deci 1, 2, 3, 6 sunt împreună. Din 4 nu se mai ajunge înapoi la 3 (4 duce doar la 5 și 7, iar 7 doar înapoi la 4)." }
+      ]
+    },
+    {
+      "title": "Câte arce trebuie adăugate, eliminate sau întoarse",
+      "blocks": [
+        { "type": "p", "text": "Pentru aceste întrebări, află întâi componentele tare conexe și desenează-le ca „bule”. Între bule, arcele merg într-un singur sens (dacă ar merge în ambele, bulele ar fi una singură)." },
+        { "type": "list", "items": [
+          "Un graf tare conex cu n vârfuri (n ≥ 2) are cel puțin **n** arce: cel mai mic e un circuit prin toate vârfurile.",
+          "Arce maxime eliminate păstrând tare conexitatea: dacă găsești un circuit elementar prin toate vârfurile, păstrezi doar cele n arce ale lui și elimini m − n (2016, model: 9 arce, 5 vârfuri, circuitul 1, 5, 3, 4, 2, 1 → se elimină **4**).",
+          "Arce minime adăugate ca graful să devină tare conex: numeri bulele în care nu intră niciun arc din alte bule (surse) și bulele din care nu iese niciun arc spre alte bule (destinații). Dacă sunt cel puțin două bule, răspunsul este maximul dintre cele două numere. Două bule fără arce între ele → **2** arce (2026, rezervă, I.5: {1,2,3} și {4,5,6,7}).",
+          "Arce minime adăugate ca să ai un anumit număr de componente: construiești circuite în grupurile cerute, refolosind arcele existente (2023, vara, I.5: grupurile {1,3,5}, {2,4}, {6}; ai deja (1,5), adaugi (5,3), (3,1), (2,4), (4,2) → **4** arce).",
+          "Arce cu sensul schimbat (2024, simulare, I.5): dacă există două bule cu arce doar de la A la B, întorci un singur arc de la A la B și cele două bule devin una."
+        ] },
+        { "type": "example", "sessionId": "2025-sesiunea-de-vara-rezerva", "variant2009": null, "subiect": "I", "item": "5",
+          "statement": "Un graf orientat cu 6 vârfuri are arcele (1,3), (2,1), (2,5), (2,6), (4,3), (6,4), (6,5). Care este numărul minim de arce care trebuie adăugate ca graful obținut să aibă două componente tare conexe? a. 1; b. 2; c. 3; d. 4.",
+          "solution": "Graful nu are niciun circuit (3 și 5 au d+ = 0, iar celelalte arce merg „în jos” de la 2), deci acum are 6 componente, câte una pentru fiecare vârf.\n\nCu 0 arce adăugate nu merge, deci încercăm cu 1. Adăugăm (3,2): apar circuitele 2, 1, 3, 2 și 2, 6, 4, 3, 2. Vârfurile 1, 2, 3, 4, 6 ajung unul la altul → o componentă. Vârful 5 are d+ = 0, deci rămâne singur.\n\nRezultă exact 2 componente cu un singur arc. Răspuns: **a**." },
+        { "type": "example", "sessionId": "2024-simulare-clasa-a-xii-a", "variant2009": null, "subiect": "I", "item": "5",
+          "statement": "5 parcuri A, B, C, D, E și piste cu sens unic: A→B, B→E, C→D, D→C, E→A, E→C, E→D. Care este numărul minim de piste cărora trebuie să li se schimbe sensul ca graful să fie tare conex? a. 1; b. 2; c. 4; d. 6.",
+          "solution": "Componente: A → B → E → A este un circuit, deci {A, B, E}; C → D → C, deci {C, D}.\n\nÎntre ele există doar arcele E→C și E→D, ambele de la prima bulă spre a doua. Din {C, D} nu poți reveni în {A, B, E}.\n\nÎntorci o singură pistă, de exemplu E→C devine C→E. Acum din C ajungi în E, iar din E ajungi în D și din D în C. Toate vârfurile ajung unul la altul. Răspuns: **a** (1)." }
+      ]
+    },
+    {
+      "title": "Formule de numărare",
+      "blocks": [
+        { "type": "table", "headers": ["Întrebare (n vârfuri)", "Răspuns", "Exemplu din subiecte"], "rows": [
+          ["număr maxim de arce", "n(n−1)", "fiecare pereche ordonată (x,y), x ≠ y"],
+          ["număr maxim de arce fără circuite", "n(n−1)/2", "2025, vara: 10 vârfuri → **45**; 2013, vara: 6 vârfuri → 15"],
+          ["număr minim de vârfuri fără circuite, cu m arce", "cel mai mic n cu n(n−1)/2 ≥ m", "2017, model: 15 arce → 6"],
+          ["număr maxim de vârfuri izolate, cu m arce", "n − p, p cel mai mic cu p(p−1) ≥ m", "2024, toamna: 24 vârfuri, 24 arce: p = 6 (6·5 = 30) → **18**"],
+          ["număr de grafuri orientate distincte", "4^(n(n−1)/2)", "fiecare pereche {x,y}: niciun arc, (x,y), (y,x) sau ambele (2009)"],
+          ["grafuri parțiale / subgrafuri", "2^m / 2^n − 1", "la fel ca la grafurile neorientate"],
+          ["număr maxim de arce cu componente tare conexe de mărimi s1, …, sk", "Σ si(si−1) + Σ(i<j) si·sj", "în interior toate arcele, între bule câte un singur sens"]
+        ] },
+        { "type": "p", "text": "De ce fără circuite maximul e n(n−1)/2: numerotezi vârfurile și pui doar arce de la un număr mai mic la unul mai mare; pentru fiecare pereche ai un singur arc. Cu ambele sensuri pentru o pereche ai deja circuitul x, y, x." },
+        { "type": "example", "sessionId": "2023-simulare-clasa-a-xii-a", "variant2009": null, "subiect": "I", "item": "5",
+          "statement": "Un magazin are 8 raioane împărțite în trei zone, fiecare cu un număr par, nenul, de raioane. Culoarele sunt arce cu sens unic. Care este numărul maxim de culoare astfel încât graful să aibă exact trei componente tare conexe, câte una pentru fiecare zonă? a. 20; b. 28; c. 36; d. 56.",
+          "solution": "Mărimile zonelor: trei numere pare nenule cu suma 8 → 2, 2, 4.\n\nÎn interiorul unei componente cu s vârfuri pot exista toate cele s(s−1) arce: 2·1 + 2·1 + 4·3 = 16.\n\nÎntre două componente diferite poate exista cel mult un arc pentru fiecare pereche de vârfuri și toate în același sens (dacă ar exista arce în ambele sensuri, componentele s-ar uni). Ordonezi bulele și pui arcele de la prima spre următoarele: 2·2 + 2·4 + 2·4 = 20.\n\nTotal: 16 + 20 = **36**, varianta **c**." },
+        { "type": "list", "items": [
+          "Număr minim de vârfuri cu m arce, k componente tare conexe și toate gradele nenule (2020, model: 10 arce, 3 componente): bula „sursă” (în care nu intră nimic din afară) și bula „destinație” (din care nu iese nimic) au nevoie de arce proprii, deci cel puțin 2 vârfuri fiecare; bula din mijloc poate avea 1 vârf. Minimum 2 + 1 + 2 = **5** vârfuri; verifici că încap 10 arce (maxim 2 + 2 + 2·1 + 1·2 + 2·2 = 12)."
+        ] }
+      ]
+    }
+  ],
+  "checklist": [
+    "Știu diferența dintre arcul (x,y) și muchia [x,y] și că (x,y) ≠ (y,x).",
+    "Știu să calculez gradul intern și extern din lista de arce, din matrice (coloană / linie) și din listele de adiacență.",
+    "Știu că suma gradelor externe = suma gradelor interne = m.",
+    "Știu să verific un drum sau un circuit elementar, respectând sensul arcelor.",
+    "Știu să găsesc componenta tare conexă a unui vârf cu metoda „unde ajung” ∩ „cine ajunge la mine”.",
+    "Știu că un vârf cu grad intern 0 sau grad extern 0 este singur în componenta lui.",
+    "Știu câte arce trebuie adăugate ca un graf să devină tare conex și ce înseamnă să întorc un arc.",
+    "Știu formulele n(n−1), n(n−1)/2 (fără circuite) și 4^(n(n−1)/2).",
+    "Știu să calculez numărul maxim de arce pentru componente tare conexe de mărimi date."
+  ],
+  "mistakes": [
+    "Citești matricea pe coloane în loc de linii: linia i = arcele care pleacă din i.",
+    "Accepți un drum care folosește un arc în sens invers.",
+    "Socotești că două vârfuri sunt în aceeași componentă tare conexă doar pentru că există un drum într-un singur sens.",
+    "Scrii un circuit fără să repeți primul vârf la final sau cu un vârf repetat în mijloc.",
+    "Răspunzi cu numărul de arce când se cere lungimea maximă a unui drum elementar (care e cel mult n−1).",
+    "Uiți că în graful orientat valorile 1 din matrice sunt m, nu 2m."
+  ],
+  "examTips": [
+    "Desenează graful: vârfurile în cerc, fiecare arc cu săgeată. Pentru componente, încercuiește circuitele.",
+    "La întrebări cu „minim de arce adăugate”, verifică întâi dacă 1 arc e suficient; răspunsurile mici sunt frecvente.",
+    "La grilele cu matrice, scrie lângă matrice suma fiecărei linii și a fiecărei coloane înainte de a răspunde.",
+    "La grilele cu situații din viață (depozite, parcuri, raioane), traduce întâi enunțul într-o listă de arce, apoi lucrează doar cu lista."
+  ]
+}

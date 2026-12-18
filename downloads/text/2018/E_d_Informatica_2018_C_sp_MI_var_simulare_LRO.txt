@@ -1,0 +1,274 @@
+                                            Ministerul Educaţiei Naționale
+                                   Centrul Naţional de Evaluare şi Examinare
+
+                             Examenul de bacalaureat naţional 2018
+                                                 Proba E. d)
+                                                 Informatică
+
+                                              Limbajul C/C++
+
+                                                                                    SIMULARE
+
+Filiera teoretică, profilul real, specializările: matematică-informatică
+                                                              matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+• Toate subiectele sunt obligatorii. Se acordă 10 puncte din oficiu.
+• Timpul de lucru efectiv este de 3 ore.
+• În rezolvările cerute, identificatorii utilizaţi trebuie să respecte precizările din
+enunţ (bold), iar în lipsa unor precizări explicite, notaţiile trebuie să corespundă cu
+semnificaţiile asociate acestora (eventual în formă prescurtată).
+
+• În programele cerute, datele de intrare se consideră corecte, validarea acestora
+nefiind necesară.
+
+SUBIECTUL I                                                                         (30 de puncte)
+
+Pentru itemul 1, scrieţi pe foaia de examen litera corespunzătoare răspunsului corect.
+
+1. Valoarea expresiei C/C++ alăturate este:                                  (4p.)  2018/3/22
+
+a. 30           b. 30.5758                            c. 14784                      d. 14798.7
+
+2. Algoritmul alăturat este reprezentat în             citeşte n
+pseudocod.
+S-a notat cu [a] partea întreagă a numărului real          (număr natural)
+a și cu a%b restul împărțirii numărului natural a la
+numărul natural nenul b.                               x1
+
+a) Scrieţi ce se afișează dacă se citește             ┌cât timp x≤[n/3] execută
+                                                      │ y x+1
+numărul 9.                   (6p.)                    │┌cât timp y≤[n/3] execută
+                                                      ││ z n-x-y
+b) Scrieți cel mai mic număr natural care poate       ││┌dacă z%2=x%2 atunci
+                                                      │││ scrie x,y,z,’*’
+fi citit astfel încât, în urma executării             ││└■
+                                                      ││ y y+1
+algoritmului, să se afișeze o singură dată            │└■
+                                                      │ x x+1
+simbolul *.                  (4p.)                    └■
+
+c) Scrieţi în pseudocod un algoritm echivalent        scrie ’#’
+     cu cel dat, înlocuind adecvat prima structură
+     cât timp...execută cu o structură
+
+     repetitivă de tip pentru...execută. (6p.)
+
+d) Scrieţi programul C/C++ corespunzător
+
+algoritmului dat.            (10p.)
+
+Probă scrisă la informatică                                                         Simulare
+
+Limbajul C/C++
+
+Filiera teoretică, profilul real, specializările: matematică-informatică, matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+                             1 din 3
+                                     Ministerul Educaţiei Naționale
+                             Centrul Naţional de Evaluare şi Examinare
+
+SUBIECTUL al II-lea                                                          (30 de puncte)
+
+Pentru fiecare dintre itemii 1 şi 2 scrieţi pe foaia de examen litera corespunzătoare
+
+răspunsului corect.
+
+1. Indicați matricea de adiacență a unui graf orientat cu 4 vârfuri, numerotate de la 1 la 4,
+
+căruia îi poate aparține drumul 1,3,4,3,2.                                                                             (4p.)
+
+a. 0 1 0 0                   b. 0 0 1 0           c. 0 0 1 0                 d. 0 1 1 0
+     1010                         1000                 0010                       0000
+     1001                         0001                 0101                       0101
+     0010                         0000                 0100                       0110
+
+2. Într-un arbore fiecare nod are cel mult 3 fii. Dacă 10 dintre nodurile sale au gradul egal
+
+cu 1, atunci numărul maxim de noduri cu gradul egal cu 4 este:                                                         (4p.)
+
+a. 3                         b. 4                 c. 5                       d. 7
+
+Scrieţi pe foaia de examen răspunsul pentru fiecare dintre cerinţele următoare.
+
+3. Pentru o stație meteo se memorează, în variabila m, următoarele informații: luna și anul în
+
+care au fost făcute măsurători, precum și temperaturile medii înregistrate în 15 dintre zilele
+
+lunii respective.
+
+Știind că expresiile C/C++ de mai jos au ca valori luna (un număr natural din intervalul
+
+[1,12]) și anul în care au fost măsurate temperaturi (număr natural), respectiv prima
+
+temperatură medie înregistrată (un număr real), scrieți definiția unei structuri cu eticheta
+
+meteo, care permite memorarea informațiilor precizate, și declarați corespunzător
+
+variabila m.
+
+m.luna
+
+m.an
+
+m.temperatura[0]                                                                                                       (6p.)
+
+4. Variabilele i şi j sunt de tip întreg, iar variabila a memorează 1 1 1 1 1 1 1 8 8
+
+un tablou bidimensional cu 9 linii şi 9 coloane, numerotate de la 1 1 1 1 1 1 8 8 8
+
+0 la 8, având iniţial toate elementele nule.                                 111118881
+
+Scrieţi secvenţa de instrucţiuni de mai jos, înlocuind punctele de 1 1 1 1 8 8 8 1 1
+suspensie astfel încât, în urma executării secvenţei obţinute, 1 1 1 8 8 8 1 1 1
+                                                                             118881111
+variabila a să memoreze tabloul alăturat.
+                                                                             188811111
+for(i=0;i<9;i++)
+                                                                             888111111
+      for(j=0;j<9;j++)
+                                                                             (6p.) 8 8 1 1 1 1 1 1 1
+      ..................
+
+5. O pereche de cuvinte, unul cu număr par de litere, iar celălalt cu număr impar de litere, se
+
+numește descentrată dacă se poate obține cuvântul cu număr par de litere din celălalt,
+
+prin duplicarea caracterului din mijlocul acestuia.
+
+Exemplu: perechile crezi și creezi, respectiv a și aa sunt descentrate.
+
+Un text are cel mult 100 de caractere, iar cuvintele sale sunt formate din litere mici ale
+
+alfabetului englez şi sunt separate prin câte un spațiu.
+
+Scrieţi un program C/C++ care citeşte de la tastatură un text de tipul precizat mai sus şi
+
+afișează pe ecran mesajul DA, dacă acesta conține cel puțin o pereche descentrată, sau
+
+mesajul NU în caz contrar.
+
+Exemplu: dacă textul citit este
+
+crezi ca poti sa creezi ceva original
+
+se afișează pe ecran mesajul
+
+DA                                                                                                                     (10p.)
+
+Probă scrisă la informatică                                                        Simulare
+
+Limbajul C/C++
+
+Filiera teoretică, profilul real, specializările: matematică-informatică, matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+                                         2 din 3
+                                     Ministerul Educaţiei Naționale
+                             Centrul Naţional de Evaluare şi Examinare
+
+SUBIECTUL al III-lea                                                         (30 de puncte)
+
+Pentru itemul 1, scrieţi pe foaia de examen litera corespunzătoare răspunsului corect.
+
+1. Subprogramul f este definit int f(int x, int y)
+
+alăturat.                    Valoarea { if(x*y==0) return 0;
+
+f(2203,2018) este:                  if(x%2==y%2) return 1+10*f(x/10,y/10);
+
+                                    (4p.) return 10*f(x/10,y/10);
+                                             }
+
+a. 1100                      b. 11            c. 2                           d. 0
+
+Scrieţi pe foaia de examen răspunsul pentru fiecare dintre cerinţele următoare.
+
+2. Utilizând metoda backtracking, se generează toate posibilitățile de a forma șiraguri de câte
+
+4 mărgele de culori distincte din mulţimea {roșu, albastru, roz, portocaliu,
+
+verde}, astfel încât în fiecare șirag nu pot fi pe poziții alăturate mărgele roșii și albastre.
+
+Două șiraguri sunt distincte dacă au cel puțin o mărgea de culoare diferită sau dacă
+
+ordinea culorilor mărgelelor este diferită.
+
+Primele cinci soluţii generate sunt, în această ordine, (roșu, roz, albastru,
+
+portocaliu), (roșu, roz, albastru, verde), (roșu, roz, portocaliu, albastru),
+
+(roșu, roz, portocaliu, verde), (roșu, roz, verde, albastru). Scrieţi cea de a
+
+şasea şi cea de a şaptea soluţie, în ordinea generării acestora.                                                       (6p.)
+
+3. Se consideră subprogramul radical, cu trei parametri:
+
+• n, prin care primeşte un număr natural (n∈[1,109]);
+
+• x și y, prin care furnizează două numere naturale cu proprietatea că √n poate fi scris
+
+sub forma x ∙ y, unde x are o valoare maximă.
+
+Scrieţi definiţia completă a subprogramului.
+
+Exemplu: pentru numărul n=15000, în urma apelului, x=50 şi y=6, iar pentru numărul
+
+n=9, în urma apelului, x=3 şi y=1.                                                                                     (10p.)
+
+4. Se consideră un șir ai cărui termeni sunt numere naturale nenule, de o singură cifră.
+
+Numim număr asociat al acestui șir un număr natural format cu termenii șirului, în ordinea
+
+în care aceștia apar în șir.
+
+Exemplu: numărul asociat șirului 1, 2, 5, 3, 2 este 12532.
+
+Fişierul text bac.txt conţine numere naturale din intervalul [1,9]: pe prima linie două
+
+numere, x și y, iar pe a doua linie un șir de cel puţin trei şi cel mult 105 termeni. Numerele
+
+aflate pe aceeași linie a fișierului sunt separate prin câte un spațiu.
+
+Se cere inserarea valorilor x și y în șirul aflat pe a doua linie fișierului, astfel încât numărul
+
+asociat șirului obținut să fie minim. Termenii șirului obținut se afișează pe ecran, separați
+
+prin câte un spațiu.
+
+Proiectați un algoritm eficient din punctul de vedere al memoriei utilizate și al timpului de
+
+executare.
+
+Exemplu: dacă fişierul bac.txt conţine numerele
+
+96
+
+175
+
+atunci, pentru că numerele asociate șirurilor care se pot obține sunt 96175, 69175,
+
+61975, 61795, 61759, 91675, 19675, 16975, 16795, 16759, 91765, 19765, 17965,
+
+17695, 17659, 91756, 19756, 17956, 17596, 17569, pe ecran se afişează șirul:
+
+16759
+
+a) Descrieţi în limbaj natural algoritmul proiectat, justificând eficienţa acestuia.                                   (2p.)
+
+b) Scrieţi programul C/C++ corespunzător algoritmului descris.                                                         (8p.)
+
+Probă scrisă la informatică                                                           Simulare
+
+Limbajul C/C++
+
+Filiera teoretică, profilul real, specializările: matematică-informatică, matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+                                    3 din 3
+

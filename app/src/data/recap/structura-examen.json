@@ -1,0 +1,602 @@
+{
+ "id": "structura-examen",
+ "summary": "Proba E. d) Informatică, Mate-Info, limbajul C/C++: 3 ore, 3 subiecte obligatorii, 90 de puncte pe lucrare și 10 din oficiu. Din 2019 structura este fixă: Subiectul I are 5 grile, Subiectul II începe cu un algoritm în pseudocod, Subiectul III cere un subprogram, un program și un algoritm eficient cu fișier. Capitolul arată ce se cere la fiecare item, cum se dau punctele și în ce ordine să recapitulezi.",
+ "whereInExam": "Toată proba: Subiectul I (20p), Subiectul II (40p), Subiectul III (30p), 10p din oficiu.",
+ "sections": [
+  {
+   "title": "Cum se desfășoară proba",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Timpul de lucru efectiv este de **3 ore**.",
+      "Toate subiectele sunt obligatorii. Se acordă **10 puncte din oficiu**. Lucrarea are 90 de puncte, deci total 100.",
+      "**Nota = punctajul total / 10.** De exemplu, 73 de puncte (cu oficiul inclus) înseamnă nota 7,30.",
+      "Primești subiectul în varianta C/C++. Baremul este comun pentru C/C++ și Pascal.",
+      "Datele de intrare se consideră corecte. Nu trebuie să verifici dacă utilizatorul a introdus valori greșite.",
+      "Identificatorii scriși îngroșat în enunț (numele subprogramului, al parametrilor, al fișierului `bac.txt`, al variabilelor) trebuie folosiți exact așa. Pentru restul variabilelor alegi nume care sugerează ce memorează.",
+      "La grile (Subiectul I) scrii pe foaia de examen **doar litera** răspunsului corect."
+     ]
+    },
+    {
+     "type": "note",
+     "text": "Baremul acceptă orice rezolvare corectă, nu doar soluția din barem. Acceptă și un tip de date mai mare decât e nevoie (de exemplu `int` pentru numere naturale sau `long long` în loc de `int`), dacă programul funcționează corect."
+    }
+   ]
+  },
+  {
+   "title": "Structura actuală a subiectului (2019–2026)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Din 2019 structura nu s-a mai schimbat. Fiecare sesiune (vară, toamnă, specială, simulare, model) are aceleași itemi, cu aceleași punctaje."
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Item",
+      "Ce se cere",
+      "Puncte",
+      "Capitolul tipic"
+     ],
+     "rows": [
+      [
+       "I.1",
+       "Grilă: valoarea unei expresii sau expresia adevărată „dacă și numai dacă”",
+       "4p",
+       "Elemente de bază C/C++ (mereu)"
+      ],
+      [
+       "I.2",
+       "Grilă: urmărirea unei funcții recursive sau completarea autoapelului",
+       "4p",
+       "Recursivitate (aproape mereu)"
+      ],
+      [
+       "I.3",
+       "Grilă: backtracking (a k-a soluție, soluția de după), uneori struct sau șir de caractere",
+       "4p",
+       "Backtracking"
+      ],
+      [
+       "I.4",
+       "Grilă: arbore (vector de tați), graf, backtracking sau struct",
+       "4p",
+       "Arbori, grafuri"
+      ],
+      [
+       "I.5",
+       "Grilă: graf neorientat sau orientat, uneori arbore",
+       "4p",
+       "Grafuri"
+      ],
+      [
+       "II.1a",
+       "Ce afișează algoritmul în pseudocod pentru datele date",
+       "6p",
+       "Pseudocod + algoritmi pe numere"
+      ],
+      [
+       "II.1b",
+       "Date de intrare pentru care se afișează un rezultat dat (de obicei două valori)",
+       "6p",
+       "Pseudocod + algoritmi pe numere"
+      ],
+      [
+       "II.1c",
+       "Programul C/C++ complet corespunzător algoritmului",
+       "10p",
+       "Pseudocod, C/C++ de bază"
+      ],
+      [
+       "II.1d",
+       "Algoritm echivalent în pseudocod, cu altă structură repetitivă",
+       "6p",
+       "Pseudocod"
+      ],
+      [
+       "II.2",
+       "Item cu răspuns scurt: struct, arbore, backtracking, graf",
+       "6p",
+       "variază"
+      ],
+      [
+       "II.3",
+       "Secvență de cod: struct (des), completarea unei matrice, șir de caractere",
+       "6p",
+       "Structuri, matrice, șiruri"
+      ],
+      [
+       "III.1",
+       "Definiția completă a unui subprogram, aproape mereu pe cifre sau divizori",
+       "10p",
+       "Subprograme + algoritmi pe numere"
+      ],
+      [
+       "III.2",
+       "Program complet: matrice sau șir de caractere (alternează)",
+       "10p",
+       "Matrice / șiruri de caractere"
+      ],
+      [
+       "III.3",
+       "Algoritm eficient pe date din fișier: a) descriere 2p, b) program 8p",
+       "10p",
+       "Fișiere și algoritmi eficienți"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Totaluri: Subiectul I = 5 × 4p = 20p. Subiectul II = 6 + 6 + 10 + 6 + 6 + 6 = 40p. Subiectul III = 10 + 10 + 10 = 30p. Plus 10p din oficiu = 100p."
+    }
+   ]
+  },
+  {
+   "title": "Ce capitol apare la fiecare item (statistică pe 41 de sesiuni, 2019–2026)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Numerele arată de câte ori a fost acel capitol subiectul principal al itemului, din 41 de seturi de subiecte (sesiuni, simulări și modele 2019–2026)."
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Item",
+      "Capitole (număr de apariții din 41)"
+     ],
+     "rows": [
+      [
+       "I.1",
+       "Elemente de bază C/C++ 41"
+      ],
+      [
+       "I.2",
+       "Recursivitate 33, backtracking 3, structuri 3, alte 2"
+      ],
+      [
+       "I.3",
+       "Backtracking 23, structuri 7, șiruri de caractere 5, recursivitate 3, matrice 3"
+      ],
+      [
+       "I.4",
+       "Arbori 14, backtracking 7, grafuri orientate 6, grafuri neorientate 5, structuri 5, alte 4"
+      ],
+      [
+       "I.5",
+       "Grafuri neorientate 20, arbori 10, grafuri orientate 10, alte 1"
+      ],
+      [
+       "II.1 a–d",
+       "Pseudocod 41 (în 38 din 41 algoritmul lucrează pe cifre, divizori sau numere prime)"
+      ],
+      [
+       "II.2",
+       "Structuri 9, arbori 9, backtracking 8, grafuri neorientate 7, recursivitate 4, șiruri 3, alte 1"
+      ],
+      [
+       "II.3",
+       "Structuri 17, matrice 14, șiruri de caractere 10"
+      ],
+      [
+       "III.1",
+       "Subprograme 41 (practic mereu pe cifre, divizori, prime, cmmdc/cmmmc, pătrate perfecte)"
+      ],
+      [
+       "III.2",
+       "Șiruri de caractere 21, matrice 20"
+      ],
+      [
+       "III.3",
+       "Fișiere și algoritmi eficienți 41 (secvențe, frecvențe, șiruri recurente, exponentul unui prim în n!)"
+      ]
+     ]
+    },
+    {
+     "type": "note",
+     "text": "Itemii II.1 și III.1 valorează împreună 38 de puncte și folosesc aproape mereu algoritmi pe numere (cifre, divizori, prime). Ei sunt baza notei."
+    }
+   ]
+  },
+  {
+   "title": "Cum arătau subiectele mai vechi",
+   "blocks": [
+    {
+     "type": "table",
+     "headers": [
+      "Perioada",
+      "Structura",
+      "Diferențe față de acum"
+     ],
+     "rows": [
+      [
+       "2009 (100 de variante)",
+       "I, II, III a câte 30p. I: o grilă + pseudocod a/b/c/d. II: 2 grile + 3 itemi deschiși. III: grilă, itemi deschiși, subprogram, program cu fișier + descriere.",
+       "Apar liste alocate dinamic, stive, cozi (nu mai sunt în programă). Recursivitate în aproape fiecare variantă. Nu există barem publicat."
+      ],
+      [
+       "2010–2018",
+       "I (30p): I.1 grilă 4p + I.2 pseudocod a 6p, b 4p, c echivalent 6p, d program 10p. II (30p): 2 grile 4p + II.3 6p + II.4 6p + II.5 program 10p. III (30p): III.1 grilă 4p + III.2 6p + III.3 subprogram 10p + III.4 algoritm eficient 10p.",
+       "Pseudocodul era la Subiectul I. Echivalentul era punctul c, programul punctul d. Problema de eficiență era III.4. Struct și „completează matricea după o regulă” apăreau în fiecare an la Subiectul II."
+      ],
+      [
+       "2019–2026",
+       "I: 5 grile × 4p. II: pseudocod a/b/c/d + II.2 + II.3. III: subprogram, program, algoritm eficient.",
+       "Structura actuală."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Subiectele vechi sunt bune pentru exercițiu: pseudocodul, subprogramul pe numere și problema de eficiență au același tip de cerință. Doar numerotarea și punctajele diferă."
+    }
+   ]
+  },
+  {
+   "title": "Cum se punctează: regulile generale ale baremului",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "**Nu se acordă punctaje intermediare** altele decât cele scrise în barem și **nu se acordă fracțiuni de punct**.",
+      "Se punctează **orice rezolvare corectă**, chiar dacă diferă de soluția din barem.",
+      "Grile: 4p pentru litera corectă, 0p altfel.",
+      "II.1a: punctaj întreg doar pentru răspunsul exact. Uneori baremul dă o parte (de exemplu 3p dacă e corectă doar una dintre valori, sau 4p dacă pe lângă valorile cerute ai scris și altele).",
+      "II.1b: de obicei câte 3p pentru fiecare dintre cele două valori cerute. Dacă se cer trei valori, câte 2p fiecare.",
+      "Programele și subprogramele se punctează pe **aspecte** (antet, citire, decizie, repetitivă, atribuiri etc.). Dacă o parte e greșită, pierzi doar punctele ei.",
+      "**Corectitudinea globală** (1p) înseamnă structură și sintaxă corectă: `#include`, `main`, acolade închise, `;`, variabile declarate."
+     ]
+    },
+    {
+     "type": "table",
+     "headers": [
+      "II.1c – program din pseudocod (10p)",
+      "Puncte"
+     ],
+     "rows": [
+      [
+       "declarare a variabilelor",
+       "1p"
+      ],
+      [
+       "citire a datelor",
+       "1p"
+      ],
+      [
+       "afișare a datelor",
+       "1p"
+      ],
+      [
+       "instrucțiune/instrucțiuni de decizie",
+       "2p sau 3p"
+      ],
+      [
+       "instrucțiune/instrucțiuni repetitive",
+       "2p sau 3p"
+      ],
+      [
+       "atribuiri",
+       "1p"
+      ],
+      [
+       "corectitudine globală a programului",
+       "1p"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Dintre decizii și repetitive, partea care are mai multe instrucțiuni (de exemplu două bucle imbricate) primește 3p, cealaltă 2p. Baremul precizează: „Se acordă numai 2p. dacă doar una dintre instrucțiunile repetitive este conform cerinței.” Total: 10p."
+    },
+    {
+     "type": "table",
+     "headers": [
+      "II.1d – algoritm echivalent (6p)",
+      "Puncte"
+     ],
+     "rows": [
+      [
+       "structură repetitivă de tipul cerut (se dă chiar dacă algoritmul nu e echivalent)",
+       "2p"
+      ],
+      [
+       "aspecte specifice ale înlocuirii: câte 1p pentru inițializarea contorului, condiție (expresia finală / de continuare), actualizarea contorului sau tratarea primului pas",
+       "3p"
+      ],
+      [
+       "algoritm complet, corectitudine globală",
+       "1p"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "headers": [
+      "III.1 – subprogram (10p)",
+      "Puncte"
+     ],
+     "rows": [
+      [
+       "antet: structură + fiecare parametru (intrare, ieșire)",
+       "2p sau 3p"
+      ],
+      [
+       "determinarea valorii cerute (pe aspecte: parcurgerea cifrelor, identificarea unui divizor etc.)",
+       "6p"
+      ],
+      [
+       "returnare sau furnizare prin parametrul indicat",
+       "1p"
+      ],
+      [
+       "declararea variabilelor locale, corectitudine globală",
+       "1p"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "headers": [
+      "III.3 – algoritm eficient (10p)",
+      "Puncte"
+     ],
+     "rows": [
+      [
+       "a. descriere coerentă a algoritmului (se dă chiar dacă nu e eficient)",
+       "1p"
+      ],
+      [
+       "a. elemente de eficiență justificate",
+       "1p"
+      ],
+      [
+       "b. operații cu fișierul: declarare, deschidere, citire",
+       "1p"
+      ],
+      [
+       "b. valori determinate corect",
+       "5p"
+      ],
+      [
+       "b. eficiență: algoritm liniar, cu memorie folosită eficient",
+       "1p"
+      ],
+      [
+       "b. variabile declarate, afișare, corectitudine globală",
+       "1p"
+      ]
+     ]
+    },
+    {
+     "type": "note",
+     "text": "Eficiența valorează doar 2p din 10 la III.3. Un program corect, dar neeficient, ia până la 8p. Dacă nu găsești soluția liniară, scrie una corectă."
+    }
+   ]
+  },
+  {
+   "title": "Ce trebuie să conțină un program ca să ia toate punctele",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "La II.1c și III.2 se cere un **program complet**. La III.1 se cere **definiția completă a subprogramului** (antet + corp), fără `main`. La II.3 se cere doar o secvență."
+    },
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "#include <iostream>\nusing namespace std;\n\nint main()\n{\n    int n, s = 0;          // toate variabilele declarate\n    cin >> n;              // citire, conform cerinței\n    while (n != 0)         // structura cerută\n    {\n        s = s + n % 10;    // atribuiri\n        n = n / 10;\n    }\n    cout << s;             // afișare\n    return 0;\n}"
+    },
+    {
+     "type": "list",
+     "items": [
+      "La III.1 nu citești și nu afișezi nimic dacă nu se cere: valorile vin prin parametri, rezultatul se returnează sau se pune în parametrul de ieșire.",
+      "La III.3 fișierul se deschide cu `ifstream f(\"bac.txt\");` (are nevoie de `#include <fstream>`).",
+      "Comentariile nu sunt punctate. Nu pierde timp cu ele."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Plan de timp pentru cele 3 ore",
+   "blocks": [
+    {
+     "type": "table",
+     "headers": [
+      "Etapă",
+      "Timp orientativ",
+      "Puncte"
+     ],
+     "rows": [
+      [
+       "Citești tot subiectul o dată, notezi ce știi sigur",
+       "5 min",
+       "–"
+      ],
+      [
+       "Subiectul II.1 (pseudocod a, b, c, d)",
+       "30 min",
+       "28p"
+      ],
+      [
+       "Subiectul III.1 (subprogram pe numere)",
+       "20 min",
+       "10p"
+      ],
+      [
+       "Subiectul I (5 grile)",
+       "25 min",
+       "20p"
+      ],
+      [
+       "Subiectul II.2 și II.3",
+       "20 min",
+       "12p"
+      ],
+      [
+       "Subiectul III.2 (matrice sau șir)",
+       "25 min",
+       "10p"
+      ],
+      [
+       "Subiectul III.3 (descriere + program)",
+       "35 min",
+       "10p"
+      ],
+      [
+       "Verificare: urmărești codul pe exemplul din enunț, verifici `;`, acolade, declarări",
+       "20 min",
+       "–"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "Începe cu itemii siguri și mulți la puncte: II.1 și III.1 (38p împreună).",
+      "Nu rămâne blocat la o grilă. Notează-ți-o și revino la final; o grilă valorează doar 4p.",
+      "Rezolvă subiectele în orice ordine, dar numerotează clar fiecare răspuns (de exemplu „II.1.c”)."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ce recapitulezi întâi",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Ordinea de mai jos vine din media punctelor pe care le aduce fiecare capitol într-un subiect din 2019–2026. Un item poate ține de mai multe capitole (de exemplu pseudocodul lucrează pe cifre)."
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Ordine",
+      "Capitol",
+      "Puncte în medie / subiect",
+      "Unde"
+     ],
+     "rows": [
+      [
+       "1",
+       "Algoritmi în pseudocod",
+       "≈ 28p",
+       "II.1 a, b, c, d"
+      ],
+      [
+       "2",
+       "Algoritmi pe numere",
+       "≈ 26p (în itemi comuni cu alte capitole)",
+       "II.1, III.1, uneori I.2 și III.3"
+      ],
+      [
+       "3",
+       "Elemente de bază C/C++",
+       "4p direct + baza tuturor programelor",
+       "I.1, II.1c"
+      ],
+      [
+       "4",
+       "Subprograme",
+       "≈ 10p",
+       "III.1"
+      ],
+      [
+       "5",
+       "Fișiere text și algoritmi eficienți",
+       "≈ 10p",
+       "III.3"
+      ],
+      [
+       "6",
+       "Șiruri de caractere",
+       "≈ 8p",
+       "III.2 (jumătate din ani), II.3, I.3"
+      ],
+      [
+       "7",
+       "Tablouri bidimensionale (matrice)",
+       "≈ 8p",
+       "III.2 (jumătate din ani), II.3"
+      ],
+      [
+       "8",
+       "Structuri (struct)",
+       "≈ 5p",
+       "II.3, II.2, I.3"
+      ],
+      [
+       "9",
+       "Backtracking",
+       "≈ 4p",
+       "I.3, II.2"
+      ],
+      [
+       "10",
+       "Recursivitate",
+       "≈ 4p",
+       "I.2"
+      ],
+      [
+       "11",
+       "Arbori cu rădăcină",
+       "≈ 4–5p",
+       "I.4, I.5, II.2"
+      ],
+      [
+       "12",
+       "Grafuri neorientate",
+       "≈ 3–4p",
+       "I.5, II.2"
+      ],
+      [
+       "13",
+       "Grafuri orientate",
+       "≈ 2p",
+       "I.4, I.5 (regulat din 2023)"
+      ],
+      [
+       "14",
+       "Tablouri unidimensionale",
+       "în III.3 (vector de frecvență) și III.2",
+       "III.3"
+      ],
+      [
+       "15",
+       "Liste, stive, cozi",
+       "0p (doar în 2009)",
+       "nu mai apar"
+      ]
+     ]
+    },
+    {
+     "type": "note",
+     "text": "Primele cinci capitole aduc împreună în jur de 60 de puncte din 90. Un elev care stăpânește pseudocodul, cifrele și divizorii, subprogramele și citirea din fișier are deja o notă de trecere sigură."
+    }
+   ]
+  }
+ ],
+ "checklist": [
+  "Știu că proba durează 3 ore, are 90 de puncte plus 10 din oficiu și că nota este punctajul împărțit la 10.",
+  "Știu ce se cere la fiecare item, de la I.1 la III.3, și câte puncte are.",
+  "Știu că II.1 (28p) și III.1 (10p) lucrează aproape mereu pe cifre, divizori și numere prime.",
+  "Știu ce aspecte punctează baremul la un program: declarări, citire, afișare, decizii, repetitive, atribuiri, corectitudine globală.",
+  "Știu diferența dintre „program complet” (II.1c, III.2, III.3b), „definiția subprogramului” (III.1) și „secvență” (II.3).",
+  "Știu că la III.3 descrierea valorează 2p și eficiența doar 1p din programul de 8p.",
+  "Am un plan de timp și știu cu ce itemi încep.",
+  "Știu ordinea în care recapitulez capitolele, după cât de des apar."
+ ],
+ "mistakes": [
+  "Scrii la grilă și explicația, dar uiți litera sau scrii două litere. Se punctează doar o singură literă corectă.",
+  "La II.1c scrii doar secvența, fără `#include`, `using namespace std;` și `int main()`. Pierzi corectitudinea globală și uneori declarările.",
+  "La III.1 citești datele cu `cin` în subprogram sau afișezi rezultatul, deși trebuia returnat. Pierzi punctele pentru antet și returnare.",
+  "Schimbi numele cerute în enunț (subprogramul `ImparPar` devenit `imparpar`, fișierul `bac.txt` devenit `date.txt`).",
+  "Pierzi timp mult la o grilă grea și nu mai ai timp de III.3, care are 10p.",
+  "La III.3 nu scrii descrierea în limbaj natural (punctul a) și pierzi 2p ușoare."
+ ],
+ "examTips": [
+  "Baremul nu dă fracțiuni de punct, dar dă puncte pe aspecte: un program incomplet, dar cu citire, decizii și repetitive corecte, ia o parte din puncte. Scrie mereu ceva la itemii de cod.",
+  "La II.1b dă exact câte valori se cer (de obicei două) și verifică-le prin urmărire. Fiecare valoare corectă are 3p.",
+  "La II.1d baremul dă 1p pentru tipul de structură cerut chiar dacă algoritmul nu e echivalent. Nu lăsa punctul gol.",
+  "La III.3 un program corect, dar neeficient, ia până la 8p din 10. Dacă nu vezi soluția liniară, scrie una corectă.",
+  "Un tip mai mare decât e nevoie (`long long` în loc de `int`) este acceptat. Folosește-l când un produs sau o sumă poate depăși 2·10^9.",
+  "În ultimele 15–20 de minute urmărește fiecare program pe exemplul din enunț. Așa prinzi greșelile care costă corectitudinea globală."
+ ]
+}

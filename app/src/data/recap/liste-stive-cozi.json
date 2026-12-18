@@ -1,0 +1,92 @@
+{
+  "id": "liste-stive-cozi",
+  "summary": "Capitolul nu mai apare la examen. Listele alocate dinamic, stivele și cozile au apărut doar în subiectele din 2009 (cam câte un item pe variantă) și au fost scoase din programa actuală. Recapitularea de aici e scurtă: îți ajunge ca să înțelegi și să rezolvi variantele din 2009 dacă le exersezi. Dacă înveți doar pentru examenul de acum, poți sări peste acest capitol.",
+  "whereInExam": "Unde apare: doar în 2009, Subiectul II (itemii 1–2 grilă, 3–5 răspuns scris). Din 2010 până în 2026 nu a mai apărut niciun item.",
+  "sections": [
+    {
+      "title": "Stiva (LIFO)",
+      "blocks": [
+        { "type": "note", "text": "Nu mai apare la examen. Util doar pentru variantele din 2009." },
+        { "type": "p", "text": "O **stivă** este o listă în care adaugi și elimini doar la un capăt, numit **vârf**. Ultimul element introdus este primul scos: **LIFO** (Last In, First Out), ca un teanc de farfurii." },
+        { "type": "list", "items": [
+          "AD(x) / introducere / push: pui x în vârf.",
+          "EL / extragere / pop: scoți elementul din vârf.",
+          "Ca să urmărești o secvență, scrie stiva pe orizontală, cu **vârful în dreapta**, și rescrie-o după fiecare operație.",
+          "Întrebările tipice: ce valoare e în vârf la final, câte elemente rămân, care e suma lor, câte extrageri trebuie ca în vârf să fie o anumită valoare."
+        ] },
+        { "type": "example", "sessionId": "2009-100-de-variante-bac-2009", "variant2009": 2, "subiect": "II", "item": "3",
+          "statement": "O stivă conține, introduse în ordine, 1, 2, 3. Se execută AD(4); EL; AD(5); EL; AD(6); EL; EL. a) Ce valoare e în vârful stivei? b) Care e suma valorilor din stivă? (3p + 3p)",
+          "solution": "Vârful în dreapta:\n1 2 3 → AD(4): 1 2 3 4 → EL: 1 2 3 → AD(5): 1 2 3 5 → EL: 1 2 3 → AD(6): 1 2 3 6 → EL: 1 2 3 → EL: 1 2.\n\na) vârful: **2**. b) suma: 1 + 2 = **3**." },
+        { "type": "example", "sessionId": "2009-100-de-variante-bac-2009", "variant2009": 26, "subiect": "II", "item": "4",
+          "statement": "Într-o stivă, x se poate adăuga doar dacă vârful are o valoare strict mai mare decât x; altfel se elimină întâi toate elementele din vârf care nu respectă condiția, apoi se adaugă x. Stiva e inițial vidă. Câte elemente are după adăugarea, în ordine, a valorilor 20, 5, 16, 9, 3, 7, 5, 4, 8? (6p)",
+          "solution": "Vârful în dreapta:\n20 → 20\n5 → 20 5\n16: 5 ≤ 16 se elimină → 20 16\n9 → 20 16 9\n3 → 20 16 9 3\n7: se elimină 3 → 20 16 9 7\n5 → 20 16 9 7 5\n4 → 20 16 9 7 5 4\n8: se elimină 4, 5, 7 → 20 16 9 8\n\nRămân **4** elemente." }
+      ]
+    },
+    {
+      "title": "Coada (FIFO)",
+      "blocks": [
+        { "type": "note", "text": "Nu mai apare la examen. Util doar pentru variantele din 2009." },
+        { "type": "p", "text": "O **coadă** este o listă în care adaugi la un capăt (**sfârșitul**) și elimini de la celălalt (**începutul**). Primul element introdus este primul scos: **FIFO** (First In, First Out), ca o coadă la casă." },
+        { "type": "list", "items": [
+          "AD(x): pui x la sfârșit (în dreapta).",
+          "EL: scoți elementul de la început (din stânga).",
+          "Scrie coada pe orizontală, începutul în stânga, și rescrie-o după fiecare operație."
+        ] },
+        { "type": "example", "sessionId": "2009-100-de-variante-bac-2009", "variant2009": 1, "subiect": "II", "item": "1",
+          "statement": "O coadă conține, în ordine, 1, 2. Câte elemente are după AD(4); EL; EL; AD(5); EL; AD(3)? a. 3; b. 1; c. 2; d. 5.",
+          "solution": "Începutul în stânga:\n1 2 → AD(4): 1 2 4 → EL: 2 4 → EL: 4 → AD(5): 4 5 → EL: 5 → AD(3): 5 3.\n\nRămân **2** elemente, varianta **c**." },
+        { "type": "example", "sessionId": "2009-100-de-variante-bac-2009", "variant2009": 21, "subiect": "II", "item": "4",
+          "statement": "În stiva S și în coada C se introduc, în ordine, 1, 2, 3, 4. S→C înseamnă: scoți din S și pui în C; C→S: scoți din C și pui în S. După C→S; C→S; S→C; C→S; S→C; S→C; C→S, care e ultima valoare introdusă în S și ultima adăugată în C? (6p)",
+          "solution": "S cu vârful în dreapta, C cu începutul în stânga. Inițial S = 1 2 3 4, C = 1 2 3 4.\n\nC→S: scoți 1 din C → S = 1 2 3 4 1, C = 2 3 4\nC→S: scoți 2 → S = 1 2 3 4 1 2, C = 3 4\nS→C: scoți 2 din S → S = 1 2 3 4 1, C = 3 4 2\nC→S: scoți 3 → S = 1 2 3 4 1 3, C = 4 2\nS→C: scoți 3 → S = 1 2 3 4 1, C = 4 2 3\nS→C: scoți 1 → S = 1 2 3 4, C = 4 2 3 1\nC→S: scoți 4 → S = 1 2 3 4 4, C = 2 3 1\n\nUltima valoare introdusă în S: **4**; ultima adăugată în C: **1**." },
+        { "type": "p", "text": "Implementare cu vectori (ca idee; nu se mai cere):" },
+        { "type": "code", "lang": "cpp", "code": "int st[100], vf = 0;          // stivă: elementele st[1..vf], vârful st[vf]\nint c[100], inc = 1, sf = 0;  // coadă: elementele c[inc..sf]\n\nst[++vf] = x;   // AD(x) în stivă\nvf--;           // EL din stivă\n\nc[++sf] = x;    // AD(x) în coadă\ninc++;          // EL din coadă\n// numărul de elemente: vf, respectiv sf - inc + 1" }
+      ]
+    },
+    {
+      "title": "Liste liniare alocate dinamic",
+      "blocks": [
+        { "type": "note", "text": "Nu mai apare la examen. Pointerii și alocarea dinamică nu mai fac parte din programa de bacalaureat." },
+        { "type": "p", "text": "O **listă simplu înlănțuită** este un șir de noduri; fiecare nod are o informație (`info`) și adresa nodului următor (`urm`). Ultimul nod are `urm = NULL`. Variabila `prim` reține adresa primului nod. În 2009 câmpurile aveau nume diferite de la o variantă la alta (`info`/`inf`/`nr`, `urm`/`adr`), dar ideea e aceeași." },
+        { "type": "code", "lang": "cpp", "code": "#include <iostream>\nusing namespace std;\n\nstruct nod {\n    int info;\n    nod *urm;\n};\n\nint main()\n{\n    nod *prim = NULL, *ultim = NULL;\n    // creare listă 1 2 3 4, adăugare la final\n    for (int x = 1; x <= 4; x++) {\n        nod *q = new nod;\n        q->info = x;\n        q->urm = NULL;\n        if (prim == NULL) prim = q;\n        else ultim->urm = q;\n        ultim = q;\n    }\n    // inserare nod nou cu info 10 după primul nod\n    nod *q = new nod;\n    q->info = 10;\n    q->urm = prim->urm;\n    prim->urm = q;\n    // ștergerea ultimului nod\n    nod *p = prim;\n    while (p->urm->urm != NULL)\n        p = p->urm;\n    delete p->urm;\n    p->urm = NULL;\n    // parcurgere: afișează 1 10 2 3\n    for (p = prim; p != NULL; p = p->urm)\n        cout << p->info << \" \";\n    cout << \"\\n\";\n    return 0;\n}" },
+        { "type": "table", "headers": ["Operație", "Secvență"], "rows": [
+          ["parcurgere", "`for (p = prim; p != NULL; p = p->urm) …`"],
+          ["p ajunge pe ultimul nod", "`while (p->urm != NULL) p = p->urm;`"],
+          ["p ajunge pe penultimul nod", "`while (p->urm->urm != NULL) p = p->urm;`"],
+          ["inserarea lui q după nodul d", "`q->urm = d->urm; d->urm = q;` (întâi legi q, apoi d)"],
+          ["eliminarea nodului de după d", "`q = d->urm; d->urm = q->urm; delete q;`"],
+          ["eliminarea primului nod", "`p = prim; prim = prim->urm; delete p;`"],
+          ["`p->urm->info`", "informația din nodul următor lui p"]
+        ] },
+        { "type": "list", "items": [
+          "**Listă dublu înlănțuită**: fiecare nod are și adresa nodului anterior (`ant`); se poate parcurge în ambele sensuri.",
+          "**Listă circulară**: ultimul nod indică spre primul (`ultim->urm = prim`); la parcurgere te oprești când revii la nodul de start (de obicei cu `do … while (p != prim)`).",
+          "La întrebările cu pointeri desenează nodurile ca dreptunghiuri cu săgeți și mută săgețile pe rând, în ordinea instrucțiunilor."
+        ] },
+        { "type": "example", "sessionId": "2009-100-de-variante-bac-2009", "variant2009": 12, "subiect": "II", "item": "2",
+          "statement": "Lista simplu înlănțuită conține 1, 2, 3, 4 (prim indică nodul 1). Ce conține după p=prim; prim=p->urm; p->urm=NULL; prim->urm->urm->urm=p;? a. 1 3 2 4; b. 2 3 4 1; c. 4 1 2 3; d. 1 4 3 2.",
+          "solution": "p = prim: p indică nodul 1.\nprim = p->urm: prim indică nodul 2, deci lista începe acum cu 2, 3, 4.\np->urm = NULL: nodul 1 nu mai e legat de nimic după el.\nprim->urm->urm este nodul 4 (2 → 3 → 4); `->urm = p` leagă după 4 nodul 1.\n\nLista: **2 3 4 1**, varianta **b**. Secvența mută primul nod la final." },
+        { "type": "example", "sessionId": "2009-100-de-variante-bac-2009", "variant2009": 37, "subiect": "II", "item": "2",
+          "statement": "Nodul referit de d e în listă, nodul referit de q nu. Care secvență inserează q ca succesor al lui d? a. d->adr=q; q->adr=d; b. q->adr=d->adr; d->adr=q; c. d->adr=q; q->adr=d->adr; d. d=q; q->adr=d->adr;",
+          "solution": "q trebuie să ajungă între d și fostul succesor al lui d. Întâi îl legi pe q de succesorul lui d (`q->adr = d->adr`), apoi îl legi pe d de q (`d->adr = q`).\n\nRăspuns: **b**. La c ordinea e inversă: după `d->adr = q`, adresa vechiului succesor s-a pierdut și `q->adr = d->adr` îl leagă pe q de el însuși." }
+      ]
+    }
+  ],
+  "checklist": [
+    "Știu că acest capitol nu mai apare la examen și apare doar în variantele din 2009.",
+    "Știu ce înseamnă LIFO (stivă) și FIFO (coadă).",
+    "Știu să urmăresc o secvență de AD și EL pe o stivă și pe o coadă, rescriind structura după fiecare pas.",
+    "Știu să urmăresc mutări între o stivă și o coadă.",
+    "Știu ce înseamnă `prim`, `p->urm`, `p->info` și `NULL` într-o listă simplu înlănțuită.",
+    "Știu în ce ordine se fac legăturile la inserarea unui nod după alt nod."
+  ],
+  "mistakes": [
+    "La coadă scoți elementul de la sfârșit, ca la stivă.",
+    "Uiți elementele care erau deja în structură înainte de secvența de operații.",
+    "La inserarea în listă faci întâi `d->urm = q` și pierzi restul listei.",
+    "Te oprești cu `while (p->urm != NULL)` pe ultimul nod când ai nevoie de penultimul (pentru ștergerea ultimului)."
+  ],
+  "examTips": [
+    "Dacă ai puțin timp, nu învăța acest capitol: nu mai face parte din programa de examen.",
+    "Dacă exersezi variantele din 2009, rescrie stiva sau coada după fiecare operație; nu încerca să ții totul în minte."
+  ]
+}

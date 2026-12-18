@@ -1,0 +1,542 @@
+{
+  "id": "structuri",
+  "summary": "Structura (înregistrarea) adună într-o singură variabilă mai multe date de tipuri diferite, de exemplu numele, clasa și media unui elev. La examen apare în fiecare sesiune din 2019 încoace, într-una din două forme: o grilă la Subiectul I (ce expresie accesează un câmp) sau un item de 6p la Subiectul II (scrie definiția unei structuri sau o secvență scurtă care folosește câmpurile). Din 2023 sunt foarte dese structurile imbricate (`x.data.an`) și câmpurile de tip tablou.",
+  "whereInExam": "Unde apare: Subiectul I (o grilă de 4p, itemul 2, 3 sau 4) și Subiectul II.2 sau II.3 (6p): definiția unei structuri cu declararea unei variabile, sau o secvență de instrucțiuni care folosește câmpurile. Nu apare la Subiectul III.",
+  "sections": [
+    {
+      "title": "Ce este o structură și cum se declară",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "O **structură** (în enunțuri și bareme: **înregistrare**) este un tip de date care adună într-o singură variabilă mai multe valori, numite **câmpuri**, de tipuri diferite. De exemplu, un elev are un nume (șir de caractere), o clasă (număr întreg) și o medie (număr real). Fără structură ai avea trei variabile separate; cu structură ai una singură, `e`, care le conține pe toate trei."
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "struct elev\n{\n    char nume[31];\n    int clasa;\n    float medie;\n};"
+        },
+        {
+          "type": "p",
+          "text": "Cuvântul după `struct` (aici `elev`) este **eticheta** structurii, adică numele noului tip. Ea nu este încă o variabilă: abia când declari `struct elev e;` se creează variabila `e`, care are în ea câmpurile `nume`, `clasa` și `medie`."
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "struct elev e;                  // în C++ merge și simplu: elev e;\nstrcpy(e.nume, \"Ana\");          // șirul se copiază cu strcpy, nu cu =\ne.clasa = 12;\ne.medie = 9.5;\ncout << e.nume << \" \" << e.clasa << \" \" << e.medie;"
+        },
+        {
+          "type": "list",
+          "items": [
+            "După `}` se pune **întotdeauna** `;`. Este cea mai frecventă greșeală de sintaxă.",
+            "Câmpurile se declară ca niște variabile obișnuite: tip, nume, `;`. Mai multe câmpuri de același tip se pot scrie împreună: `int zi, luna, an;`.",
+            "Un câmp de tip șir de caractere nu primește valori cu `=`, ci cu `strcpy` sau prin citire (`cin >> e.nume`). Pentru un șir de cel mult k caractere declari `char nume[k+1]`, pentru că mai trebuie loc pentru `'\\0'`.",
+            "În C++ poți scrie `elev e;`. În C trebuie `struct elev e;`. Forma cu `struct` merge în ambele limbaje, deci e cea sigură la examen."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Poți declara variabilele și odată cu definiția, între `}` și `;`, sau separat. Ambele forme sunt corecte:"
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "struct punct { int x, y; };          // doar definiția tipului\nstruct punct A, B;                   // declararea variabilelor A și B\n\nstruct cerc\n{\n    struct punct centru;             // câmp de tip structură\n    int raza;\n} c;                                 // definiție și declarare a variabilei c, odată"
+        },
+        {
+          "type": "p",
+          "text": "Atribuirea `A = c.centru;` copiază dintr-o dată toate câmpurile, pentru că cele două părți au același tip de structură."
+        }
+      ]
+    },
+    {
+      "title": "Accesul la câmpuri: operatorul punct",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Un câmp se accesează scriind **variabila, punct, numele câmpului**: `e.clasa`. Expresia `e.clasa` se comportă exact ca o variabilă de tip `int`: o poți citi, afișa, folosi în calcule sau în condiții."
+        },
+        {
+          "type": "p",
+          "text": "Când datele sunt mai complicate, expresia are mai mulți pași. Se citește **de la stânga la dreapta**, un pas pentru fiecare punct sau paranteză pătrată:"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Expresie",
+            "Cum se citește"
+          ],
+          "rows": [
+            [
+              "`e.clasa`",
+              "câmpul `clasa` al variabilei `e`"
+            ],
+            [
+              "`v[2].medie`",
+              "câmpul `medie` al celui de-al treilea element din tabloul de structuri `v`"
+            ],
+            [
+              "`m.valoare[0]`",
+              "primul element al câmpului-tablou `valoare` din structura `m`"
+            ],
+            [
+              "`e.d.an`",
+              "câmpul `an` din structura `d`, care este ea însăși câmp al lui `e`"
+            ],
+            [
+              "`s.stea[0].distanta`",
+              "câmpul-tablou `stea` (de structuri) din `s`, primul element, câmpul `distanta`"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Înaintea primului punct stă mereu **variabila**, nu eticheta tipului. Dacă ai `struct telefon {...} t;`, scrii `t.pret`, nu `telefon.pret`."
+        }
+      ]
+    },
+    {
+      "title": "Structuri imbricate (un câmp care este el însuși o structură)",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Un câmp poate avea ca tip o altă structură. Se numește structură **imbricată**. Exemplu: un eveniment are un identificator și o dată, iar data are zi, lună și an. Structura interioară se definește **înainte** de cea exterioară:"
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "struct data\n{\n    int zi, luna, an;\n};\n\nstruct eveniment\n{\n    int id;\n    struct data d;                   // câmp de tip structură\n} e;"
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "e.id = 7;\ne.d.zi = 18;\ne.d.luna = 12;\ne.d.an = 2026;\ncout << e.d.zi << \".\" << e.d.luna << \".\" << e.d.an;"
+        },
+        {
+          "type": "p",
+          "text": "Ca să ajungi la anul evenimentului treci prin două niveluri: `e` → câmpul `d` → câmpul `an`, deci `e.d.an`."
+        },
+        {
+          "type": "p",
+          "text": "Structura interioară poate fi scrisă și chiar în interiorul celei exterioare, fără etichetă:"
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "struct eveniment\n{\n    int id;\n    struct { int zi, luna; } d;      // structură definită chiar în câmp\n} e;"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Baremul acceptă ambele variante. La itemul din 2026 (sesiunea specială, observator) scrie explicit că se punctează câmpul de tip structurat atât dacă structura interioară e definită înainte de cea cerută, cât și dacă e definită în interiorul ei.",
+            "Dacă enunțul nu dă numele structurii interioare, îl alegi tu. Numele **câmpului** însă trebuie să fie exact cel din expresiile date (`expo`, `d`, `personal`).",
+            "Imbricările apar des: în aproape jumătate din sesiunile 2019–2026 itemul cu structuri are un câmp de tip structură (`e.data.an`, `c.centru.x`, `m.expo.zi`)."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Câmpuri de tip tablou",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Un câmp poate fi și un tablou. De exemplu, o casă de marcat memorează numărul de tipuri de bancnote, valoarea fiecărui tip și câte exemplare există din fiecare:"
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "struct magazin\n{\n    int nr;                          // câte tipuri de bancnote există\n    int valoare[20];                 // câmp de tip tablou\n    int exemplare[20];\n} m;"
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "m.nr = 2;\nm.valoare[0] = 10;  m.exemplare[0] = 3;\nm.valoare[1] = 50;  m.exemplare[1] = 2;\nint suma = 0;\nfor (int i = 0; i < m.nr; i++)\n    suma = suma + m.valoare[i] * m.exemplare[i];\ncout << m.valoare[0] * m.exemplare[0] << \" \" << suma;     // 30 și 130"
+        },
+        {
+          "type": "list",
+          "items": [
+            "`m.valoare[0]` este primul element al tabloului `valoare`. Indicii încep de la 0, ca la orice tablou.",
+            "Aici `m` este **o singură** structură; tablourile sunt în interiorul ei. Nu scrie `m[0].valoare`, pentru că `m` nu este tablou.",
+            "Dimensiunea tabloului se alege după enunț: dacă scrie „maximum 20 de tipuri”, declari `[20]`. Câmpul `nr` spune câte elemente sunt folosite efectiv."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Tablouri de structuri",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Dacă ai mai multe obiecte de același fel (15 săli, 100 de zone, 20 de sortimente de ciocolată), declari un **tablou de structuri**. Parantezele pătrate vin după numele variabilei, la sfârșit:"
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "struct sala\n{\n    int nrLocuri;\n    int pret;\n} t[15];                             // t este un tablou cu 15 structuri"
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "int s = 0;\nfor (int i = 0; i < 15; i++)\n{\n    t[i].nrLocuri = 100 + i;\n    t[i].pret = 20;\n}\nfor (int i = 0; i < 15; i++)\n    s = s + t[i].nrLocuri * t[i].pret;       // suma pe toate sălile pline\ncout << s;"
+        },
+        {
+          "type": "list",
+          "items": [
+            "`t[i]` este a (i+1)-a structură, iar `t[i].pret` este un câmp al ei. Întâi alegi elementul, apoi câmpul.",
+            "Al k-lea element are indicele `k-1`: al 11-lea sortiment este `x[10]`, primul oraș este `x[0]`.",
+            "Poți avea structuri în structuri în tablouri: `s.stea[0].magnitudine` este câmpul `magnitudine` al primei stele dintr-un tablou aflat într-o structură."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ce poți și ce nu poți face cu structuri întregi:"
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "struct masina\n{\n    int an;\n    float pret;\n} x[5], y;"
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "y.an = 2020;  y.pret = 9000;\nx[1] = y;                  // corect: se copiază toate câmpurile\nx[2].an = x[1].an + 1;     // corect: câmp cu câmp\n// x[1] = 5;               // greșit: 5 nu este o structură masina\n// if (x[1] == y) ...      // greșit: două structuri nu se compară cu ==\n// cin >> y;  cout << y;   // greșit: se citesc / se afișează câmpurile, unul câte unul"
+        },
+        {
+          "type": "p",
+          "text": "Regula: atribuirea între două structuri **de același tip** este permisă. Orice altceva (comparare, citire, afișare, operații aritmetice) se face **pe câmpuri**."
+        }
+      ]
+    },
+    {
+      "title": "Grila: care expresie accesează valoarea cerută",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Itemul de grilă (4p) dă o declarare de structură și cere o expresie, o atribuire sau o secvență. Răspunsul corect se găsește cu două verificări:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Unde sunt parantezele pătrate în declarare?** Dacă apar după numele variabilei (`}z[100];`), variabila este un tablou de structuri și scrii `z[i].camp`. Dacă apar după numele unui câmp (`int valoare[20];`), câmpul este tablou și scrii `m.valoare[i]`.",
+            "**Care e numele variabilei și care e al tipului?** Se pornește din variabilă, apoi se coboară câmp cu câmp. Dacă un câmp are tip structură (`struct data achizitionare;`), după el urmează un alt punct."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Variantele greșite din grilele reale se repetă. Le recunoști ușor:"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Greșeala din varianta de răspuns",
+            "Exemplu real"
+          ],
+          "rows": [
+            [
+              "Numele tipului pus în loc de variabilă",
+              "`telefon.an`, `x.ciocolata[10].tip`"
+            ],
+            [
+              "Numele tipului pus ca nume de câmp",
+              "`t.data.an` (câmpul se numește `achizitionare`, `data` e doar tipul)"
+            ],
+            [
+              "Ordine inversată: câmp înaintea variabilei",
+              "`densitate[0].z`, `densitate.z[0]`"
+            ],
+            [
+              "Tablou pus la nivelul greșit",
+              "`z.densitate[0]` când `z` e tablou de structuri, sau `m[0].valoare` când `m` e o structură simplă"
+            ],
+            [
+              "Sintaxă care nu există în C/C++",
+              "`m.[0][valoare]`, `m.[valoare.0]`"
+            ],
+            [
+              "Indice greșit",
+              "al 11-lea element are indicele 10, nu 11"
+            ]
+          ]
+        },
+        {
+          "type": "example",
+          "sessionId": "2024-sesiunea-speciala",
+          "variant2009": null,
+          "subiect": "I",
+          "item": "4",
+          "statement": "Structura `telefon` are câmpurile `char sistem`, `float pret` și `struct data achizitionare`, unde `data` are `int zi, luna, an`. Variabila este `t`. Care expresie accesează anul achiziționării?  a. `telefon.an`  b. `t.data.an`  c. `telefon.achizitionare.data.an`  d. `t.achizitionare.an`",
+          "solution": "Pornim din variabila `t`. Câmpul care conține data se numește `achizitionare` (nu `data`, care este tipul lui). În interiorul lui, câmpul anului este `an`. Rezultă `t.achizitionare.an`.\n\nVariantele a și c încep cu numele tipului `telefon`, iar b folosește tipul `data` în loc de numele câmpului.\n\nRăspuns corect: **d** (4p)."
+        },
+        {
+          "type": "example",
+          "sessionId": "2026-sesiunea-de-toamna",
+          "variant2009": null,
+          "subiect": "I",
+          "item": "3",
+          "statement": "Variabila `m` are tipul `struct magazin { int nr; int valoare[20]; int exemplare[20]; }`. Care expresie dă suma de bani obținută cu bancnotele de primul tip?  a. `m[0].valoare*m[0].exemplare`  b. `m.[0][valoare]*m.[0][exemplare]`  c. `m.valoare[0]*m.exemplare[0]`  d. `m.[valoare.0]*m.[exemplare.0]`",
+          "solution": "Suma pentru primul tip este valoarea unei bancnote înmulțită cu numărul de exemplare, adică `valoare[0]` · `exemplare[0]`.\n\n`m` este o singură structură (nu e tablou), iar `valoare` și `exemplare` sunt tablouri aflate în ea. Deci se scrie `m.valoare[0]` și `m.exemplare[0]`. Varianta a tratează `m` ca tablou, iar b și d au sintaxă inexistentă.\n\nRăspuns corect: **c** (4p)."
+        },
+        {
+          "type": "p",
+          "text": "Același tip de item a apărut în 2026 (model): cu `}z[100];` la sfârșitul declarării, `z` e tablou de structuri, deci numărul de locuitori ai primei zone (densitate · suprafață) este `z[0].densitate*z[0].suprafata`, varianta **a**."
+        }
+      ]
+    },
+    {
+      "title": "II: scrie definiția structurii (6p)",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Itemul cere definiția unei structuri cu o etichetă dată și declararea unei variabile. Enunțul nu spune direct câmpurile. Le dă **descrise în cuvinte**, apoi dă **două sau trei expresii** care arată cum se accesează datele. Din ele afli exact cum se numesc câmpurile și unde sunt tablourile sau structurile imbricate."
+        },
+        {
+          "type": "p",
+          "text": "Metoda, în pași:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "1. Scrie lista datelor din enunț, în ordinea lor, cu tipul fiecăreia (tabelul de mai jos).",
+            "2. Privește expresiile date. Ce e înaintea primului punct este **variabila**. Dacă are `[ ]` (`s[5].anAngajare`), variabila e un tablou de structuri.",
+            "3. După fiecare punct citești un nume de câmp. Dacă după un câmp mai urmează un punct (`m.expo.zi`), acel câmp este o **structură imbricată**. Definește-o înainte de cea principală.",
+            "4. Dacă după un câmp urmează `[0]` (`t.dimensiune[0]`, `p.informatii[0]`), câmpul este **tablou**. Dimensiunea o alegi din enunț (câte valori memorează).",
+            "5. Scrie definiția cu eticheta cerută, apoi declară variabila **cu numele din expresii** și pune `;` la sfârșit.",
+            "6. Verifică: scrie în minte fiecare expresie din enunț pe baza definiției tale. Dacă ceva nu se potrivește, ai greșit un nume sau un nivel."
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Ce scrie în enunț",
+            "Cum declari câmpul"
+          ],
+          "rows": [
+            [
+              "număr natural / întreg",
+              "`int`"
+            ],
+            [
+              "număr real",
+              "`float` (sau `double`)"
+            ],
+            [
+              "o literă",
+              "`char`"
+            ],
+            [
+              "șir de cel mult 15 caractere",
+              "`char luna[16];` (15 + 1 pentru `'\\0'`)"
+            ],
+            [
+              "un cod de 13 cifre (CNP) ca șir",
+              "`char CNP[14];`"
+            ],
+            [
+              "trei numere (lățime, grosime, lungime)",
+              "un tablou: `float dimensiune[3];`"
+            ],
+            [
+              "pentru fiecare dintre cele 200 de stele: ...",
+              "un tablou de structuri: `struct infoStea stea[200];`"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Cum se punctează de obicei (baremele 2024–2026, 6p): câte **1p** pentru fiecare dintre aceste aspecte. Dacă structura are doar câmpuri simple (2026, simulare), punctele se dau pe fiecare câmp."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Aspect",
+            "Puncte"
+          ],
+          "rows": [
+            [
+              "definire de bază corectă a structurii (`struct ... { ... };`)",
+              "1p"
+            ],
+            [
+              "etichetă / nume corect",
+              "1p"
+            ],
+            [
+              "câmpurile de tip simplu",
+              "1p"
+            ],
+            [
+              "câmpul de tip structurat (tablou sau structură imbricată)",
+              "1p"
+            ],
+            [
+              "declararea variabilei conform cerinței",
+              "1p"
+            ],
+            [
+              "corectitudine globală a secvenței",
+              "1p"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Cele patru forme care au apărut cel mai des, cu definițiile corecte."
+        },
+        {
+          "type": "p",
+          "text": "**Câmp tablou** (2024 model, telefon: `t.producator t.dimensiune[0] t.frecventa`):"
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "struct telefon\n{\n    char producator;\n    int frecventa;\n    float dimensiune[3];     // lățime, grosime, lungime\n} t;"
+        },
+        {
+          "type": "p",
+          "text": "**Structură imbricată** (2025 model, epoca: `m.anFabricatie m.expo.zi m.expo.luna`):"
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "struct expozitie\n{\n    int zi;\n    char luna[16];           // cel mult 15 caractere + '\\0'\n};\n\nstruct epoca\n{\n    int anFabricatie;\n    struct expozitie expo;\n} m;"
+        },
+        {
+          "type": "p",
+          "text": "**Tablou de structuri în structură** (2026 specială, observator: `s.numar s.stea[0].magnitudine s.stea[0].distanta`):"
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "struct infoStea\n{\n    float magnitudine;\n    int distanta;\n};\n\nstruct observator\n{\n    int numar;\n    struct infoStea stea[200];   // numar poate fi cel mult 200\n} s;"
+        },
+        {
+          "type": "p",
+          "text": "**Tablou de structuri** (2026 simulare, `s[0].nrLocuri s[0].durata`; variabila e tablou de 10 săli):"
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "struct sala\n{\n    int nrLocuri;\n    int durata;\n} s[10];"
+        },
+        {
+          "type": "example",
+          "sessionId": "2025-sesiunea-de-vara",
+          "variant2009": null,
+          "subiect": "II",
+          "item": "3",
+          "statement": "Variabila `p` memorează pentru o prăjitură: codul (număr natural de două cifre), prețul (număr real) și un set de trei numere naturale din [1,100], în ordinea: tipul glazurii, tipul cremei principale, numărul de blaturi. Expresiile `p.cod`, `p.pret`, `p.informatii[0]` au ca valori codul, prețul și tipul glazurii. Scrieți definiția structurii cu eticheta `prajitura` și declarați variabila `p`.",
+          "solution": "Expresiile arată trei câmpuri: `cod` și `pret` (simple) și `informatii`, care are `[0]`, deci este un tablou. Setul are trei valori, deci `informatii[3]`.\n\n`struct prajitura { int cod; float pret; int informatii[3]; } p;`\n\n(Codul de două cifre încape în `int`, prețul real e `float`.) Baremul: definire de bază, etichetă, câmpurile `cod` și `pret`, câmpul de tip tablou `informatii`, declarare variabilă și corectitudine globală, câte 1p, adică 6p."
+        },
+        {
+          "type": "example",
+          "sessionId": "2026-sesiunea-speciala",
+          "variant2009": null,
+          "subiect": "II",
+          "item": "3",
+          "statement": "Variabila `s` memorează datele unui observator astronomic: numărul de stele observate (natural din [10,200]) și, pentru fiecare stea, magnitudinea aparentă (real) și distanța în ani-lumină (natural din [1,10^6]). Expresiile `s.numar`, `s.stea[0].magnitudine` și `s.stea[0].distanta` au ca valori numărul de stele, magnitudinea primei stele și distanța ei. Definiți structura `observator` și declarați `s`.",
+          "solution": "`s` nu are `[ ]`, deci e o singură structură. Câmpul `numar` e simplu. Câmpul `stea` are `[0]` și după el vine un alt punct, deci este un **tablou de structuri**, fiecare cu `magnitudine` și `distanta`. Cel mult 200 de stele, deci `stea[200]`.\n\n`struct infoStea { float magnitudine; int distanta; };`\n`struct observator { int numar; struct infoStea stea[200]; } s;`\n\nBaremul (6p): definire de bază, etichetă, câmp simplu `numar`, câmp structurat `stea`, declarare variabilă, corectitudine globală. Se punctează și dacă structura interioară e definită înăuntrul celei cerute."
+        }
+      ]
+    },
+    {
+      "title": "II: secvențe care folosesc câmpurile",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Al doilea tip de item cu structuri dă **definiția deja scrisă** și cere câteva instrucțiuni. Rezolvările sunt scurte și folosesc ce știi deja din alte capitole (`if`, `for`, sume). Greutatea e doar în accesul corect la câmpuri."
+        },
+        {
+          "type": "p",
+          "text": "**Inițializare** (2019 vară: cerc cu raza 1 și centrul în origine; 2021 toamnă: anul nașterii dintr-un câmp imbricat). Atribui câmp cu câmp, până la nivelul cel mai de jos:"
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "c.centru.x = 0;\nc.centru.y = 0;\nc.raza = 1;\nA = c.centru;                        // atribuire de structuri: se copiază toate câmpurile"
+        },
+        {
+          "type": "p",
+          "text": "**Decizie pe un câmp** (2023 toamnă: prima literă a denumirii dacă prețul e mai mic de 100, altfel `*`). Un câmp de tip șir se indexează ca orice șir:"
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "struct produs\n{\n    char denumire[21];\n    float pret;\n} p;\nchar a;"
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "if (p.pret < 100)\n    a = p.denumire[0];       // prima literă a denumirii\nelse\n    a = '*';\ncout << a;"
+        },
+        {
+          "type": "p",
+          "text": "**Comparare de date** (2019 specială: este data `d` anterioară datei evenimentului `e`?). O dată este anterioară dacă luna e mai mică, sau dacă luna e egală și ziua e mai mică. Structurile nu se compară cu `<`, deci compari câmp cu câmp:"
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "struct data\n{\n    int zi, luna;\n};\n\nstruct eveniment\n{\n    int id;\n    struct data dt;\n} e;\n\nstruct data d;"
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "if (d.luna < e.dt.luna || (d.luna == e.dt.luna && d.zi < e.dt.zi))\n    cout << \"d este înainte de eveniment\";\nelse\n    cout << \"d nu este înainte de eveniment\";"
+        },
+        {
+          "type": "p",
+          "text": "**Parcurgerea unui tablou de structuri** (2022 specială: o sumă; 2023 model: numele a trei echipe în ordinea descrescătoare a rezultatelor): ca la tablourile obișnuite, doar că în loc de `a[i]` ai `t[i].camp`."
+        },
+        {
+          "type": "example",
+          "sessionId": "2022-sesiunea-speciala",
+          "variant2009": null,
+          "subiect": "II",
+          "item": "3",
+          "statement": "Pentru o sală de spectacole se memorează numărul de locuri (`nrLocuri`) și prețul biletului (`pret`). Variabilele `i` și `s` sunt întregi, iar `t` memorează datele celor 15 săli dintr-un oraș. Scrieți o secvență care memorează în `s` suma totală obținută dacă toate cele 15 săli ar fi ocupate complet.",
+          "solution": "O sală plină aduce `t[i].nrLocuri * t[i].pret`. Se adună pentru toate cele 15 săli:\n\n`s = 0; for (i = 0; i < 15; i++) s = s + t[i].nrLocuri * t[i].pret;`\n\nBaremul (6p): 1p accesul la un câmp al unei înregistrări, 4p determinarea sumei (câte 2p pentru algoritmul de bază al sumei unei serii de valori și pentru valorile corecte însumate), 1p corectitudine globală. Nu uita `s = 0` înainte de buclă."
+        },
+        {
+          "type": "example",
+          "sessionId": "2025-sesiunea-speciala",
+          "variant2009": null,
+          "subiect": "II",
+          "item": "3",
+          "statement": "Structura `punct` are `int x, y`, iar `figura` are două câmpuri de tip `punct`, `A` și `B`: vârfurile din stânga-sus și dreapta-jos ale unui dreptunghi cu laturile paralele cu axele. Variabila este `d`. Scrieți o secvență care afișează DA dacă figura este pătrat și NU în caz contrar.",
+          "solution": "Latura orizontală este `d.B.x - d.A.x` (B e la dreapta lui A), iar cea verticală este `d.A.y - d.B.y` (A e mai sus decât B). Dreptunghiul e pătrat când sunt egale:\n\n`if (d.B.x - d.A.x == d.A.y - d.B.y) cout << \"DA\"; else cout << \"NU\";`\n\nAici accesul are două niveluri: `d.A` (primul nivel), apoi `.x` sau `.y` (al doilea nivel). Baremul punctează separat accesul la câmpurile de pe primul nivel, cel de pe al doilea nivel, corespondența mesaje-proprietate și corectitudinea globală."
+        }
+      ]
+    }
+  ],
+  "checklist": [
+    "Știu să definesc o structură cu `struct eticheta { ... };`, fără să uit `;` după `}`.",
+    "Știu să declar o variabilă de tip structură (`struct eticheta v;`) și un tablou de structuri (`struct sala t[15];`).",
+    "Știu să accesez un câmp cu operatorul punct și să citesc o expresie ca `s.stea[0].distanta` de la stânga la dreapta.",
+    "Știu să deosebesc, din declarare, un tablou de structuri (`}z[100];`) de o structură cu câmp tablou (`int valoare[20];`).",
+    "Știu să scriu o structură imbricată, cu structura interioară definită înaintea celei exterioare, și să accesez `e.d.an`.",
+    "Știu să aleg tipul unui câmp din enunț: întreg, real, literă, șir (`char luna[16]` pentru cel mult 15 caractere) sau tablou.",
+    "Știu să scriu definiția cerută la II pornind de la expresiile date și să verific fiecare expresie pe definiția mea.",
+    "Știu că atribuirea între structuri de același tip e permisă, dar comparația, citirea și afișarea se fac pe câmpuri.",
+    "Știu să parcurg un tablou de structuri cu `for` și să calculez o sumă sau un maxim pe un câmp.",
+    "Știu să compar două date memorate ca structuri (lună, apoi zi)."
+  ],
+  "mistakes": [
+    "**Uiți `;` după `}`.** `struct elev { ... }` fără `;` nu compilează și pierzi punctul pentru definirea de bază.",
+    "**Pui eticheta tipului înaintea punctului.** Scrii `telefon.an` în loc de `t.achizitionare.an`. Înainte de punct stă mereu variabila.",
+    "**Încurci numele câmpului cu numele tipului.** În `struct data achizitionare;`, `data` e tipul, `achizitionare` e câmpul. Expresia folosește câmpul.",
+    "**Pui tabloul la nivelul greșit.** Dacă `[ ]` vine după variabilă, ai tablou de structuri (`z[0].camp`). Dacă vine după câmp, ai câmp tablou (`m.camp[0]`).",
+    "**Alegi alte nume decât cele din expresiile date.** Expresiile din enunț trebuie să funcționeze pe definiția ta, litera cu literă (majuscule inclusiv: `CNP`, `anNastere`).",
+    "**Uiți locul pentru `'\\0'`.** Un șir de cel mult 15 caractere are nevoie de `char luna[16]`.",
+    "**Compari sau afișezi o structură întreagă.** `if (a == b)`, `cout << a` nu merg. Compari și afișezi câmp cu câmp.",
+    "**Atribui un șir cu `=`.** `e.nume = \"Ana\"` e greșit. Folosești `strcpy(e.nume, \"Ana\")`.",
+    "**Scrii definiția fără declararea variabilei cerute.** Itemul de 6p cere și declararea (`p`, `t`, `m`, `s`). Fără ea pierzi un punct.",
+    "**Indice greșit.** Primul element este `[0]`, al 11-lea este `[10]`."
+  ],
+  "examTips": [
+    "Itemul de definire valorează 6p și se rezolvă în 3–4 minute. Lucrează-l metodic: lista câmpurilor, expresiile, apoi scrierea. Nu îl lăsa la sfârșit.",
+    "Copiază numele din enunț exact: eticheta, numele câmpurilor, numele variabilei. Baremul verifică etichetă/nume ca aspect separat.",
+    "Câmpul de tip structurat (tablou sau structură imbricată) are punct separat. Dacă ai dubii cum se numește structura interioară, alege orice nume clar. Baremul nu cere un nume anume pentru ea.",
+    "Baremul acceptă structura interioară definită înainte sau în interiorul celei cerute. Alege varianta pe care o scrii fără greșeli.",
+    "La grilă, caută mai întâi varianta cu sintaxă imposibilă (`m.[0][valoare]`) și pe cea care începe cu numele tipului. De obicei rămân două variante; le decide poziția parantezelor `[ ]` din declarare.",
+    "La secvențele de cod („fără a utiliza alte variabile decât...”) folosește doar variabilele din enunț. Dacă ți se dă `i` și `s` întregi, nu declara altele.",
+    "Pentru tablouri și sume în general vezi capitolul „Tablouri unidimensionale”; aici contează doar accesul corect la câmpuri."
+  ]
+}

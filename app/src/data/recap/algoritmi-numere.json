@@ -1,0 +1,417 @@
+{
+ "id": "algoritmi-numere",
+ "summary": "Prelucrarea cifrelor unui număr, divizori, numere prime, descompunere în factori primi, cmmdc și cmmmc, pătrate perfecte, șiruri recurente și baze de numerație. Sunt algoritmii din spatele itemilor II.1 (pseudocod) și III.1 (subprogram), adică aproape 40 de puncte în fiecare sesiune. Aici găsești șabloanele gata de folosit, în forma acceptată de barem.",
+ "whereInExam": "Unde apare: Subiectul III.1 (subprogram, 10p, în toate sesiunile 2019–2026), Subiectul II.1 a–d (algoritmul lucrează pe cifre sau divizori în 38 din 41 de sesiuni), uneori I.1, I.2 (funcții recursive pe cifre) și III.3 (exponentul unui prim în n!, șiruri recurente).",
+ "sections": [
+  {
+   "title": "Cifrele unui număr: parcurgerea de la dreapta la stânga",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Ideea de bază: `n % 10` este ultima cifră, `n / 10` este numărul fără ultima cifră. Repeți până când n devine 0. Cifrele se obțin de la dreapta la stânga (unități, zeci, sute…)."
+    },
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "int nrCifre(int n)\n{\n    int k = 0;\n    do {                 // do-while: pentru n = 0 numără o cifră\n        k++;\n        n = n / 10;\n    } while (n != 0);\n    return k;\n}\n\nint sumaCifre(int n)\n{\n    int s = 0;\n    while (n != 0) {\n        s = s + n % 10;\n        n = n / 10;\n    }\n    return s;\n}\n\nint cifraMax(int n)\n{\n    int mx = 0;\n    while (n != 0) {\n        if (n % 10 > mx) mx = n % 10;\n        n = n / 10;\n    }\n    return mx;\n}"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Cu `while (n != 0)` numărul 0 are zero cifre. Dacă n poate fi 0 și contează, folosește `do-while` sau tratează separat cazul.",
+      "Cifre cu o proprietate: în buclă iei `c = n % 10` și testezi `c % 2 == 0` (pară), `c == 2 || c == 3 || c == 5 || c == 7` (primă), `c > 4` etc.",
+      "Prima cifră (cea mai semnificativă): `while (n > 9) n = n / 10;` apoi n este prima cifră.",
+      "Cifra de pe poziția k de la dreapta (k = 1 pentru unități): `n / 10^(k-1) % 10`. De la stânga: afli întâi numărul de cifre.",
+      "Subprogramul primește n prin valoare, deci poți să-l modifici (`n = n / 10`) fără să afectezi variabila din apel."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Oglinditul și palindromul",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Oglinditul se construiește adăugând la dreapta cifra scoasă: `og = og * 10 + c`. Un număr este palindrom dacă este egal cu oglinditul lui."
+    },
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "int oglindit(int n)\n{\n    int og = 0;\n    while (n != 0) {\n        og = og * 10 + n % 10;\n        n = n / 10;\n    }\n    return og;\n}\n\nint palindrom(int n)\n{\n    return n == oglindit(n);\n}"
+    },
+    {
+     "type": "note",
+     "text": "Oglinditul lui 1230 este 321: zerourile de la final se pierd. Dacă n are până la 10 cifre, oglinditul poate depăși `int` (de exemplu 1999999999 → 9999999991); folosește `long long`."
+    }
+   ]
+  },
+  {
+   "title": "Construirea unui număr din cifre (eliminare, înlocuire, dublare)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Când vrei să păstrezi **ordinea** cifrelor, construiești rezultatul cu o putere a lui 10, `p`: fiecare cifră păstrată se adaugă la stânga cu `r = r + c * p; p = p * 10;`. Cu formula oglinditului (`r = r * 10 + c`) ordinea s-ar inversa."
+    },
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "// păstrează doar cifrele pare, în aceeași ordine: 19472 -> 42\nint doarPare(int n)\n{\n    int r = 0, p = 1;\n    while (n != 0) {\n        int c = n % 10;\n        if (c % 2 == 0) {\n            r = r + c * p;\n            p = p * 10;\n        }\n        n = n / 10;\n    }\n    return r;\n}\n\n// dublează fiecare cifră impară: 2345 -> 233455\nint dubleaza(int n)\n{\n    int r = 0, p = 1;\n    while (n != 0) {\n        int c = n % 10;\n        r = r + c * p; p = p * 10;\n        if (c % 2 == 1) {\n            r = r + c * p; p = p * 10;\n        }\n        n = n / 10;\n    }\n    return r;\n}\n\n// înlocuiește fiecare cifră impară cu cifra pară mai mică cu 1 (rezultat prin același parametru)\nvoid Impare(int &n)\n{\n    int r = 0, p = 1, x = n;\n    while (x != 0) {\n        int c = x % 10;\n        if (c % 2 == 1) c--;\n        r = r + c * p; p = p * 10;\n        x = x / 10;\n    }\n    n = r;\n}"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Eliminare: nu adaugi cifra și nu înmulțești p.",
+      "Înlocuire: adaugi altă cifră în locul celei vechi.",
+      "Inserare (de exemplu între două cifre vecine): ții minte cifra anterioară și adaugi două cifre la un pas.",
+      "Dacă rezultatul poate avea mai multe cifre decât n (dublare, inserare), folosește `long long` pentru r și p.",
+      "Zerourile contează: cifra 0 păstrată la final se adaugă corect (`0 * p`), iar p tot crește."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Divizori: parcurgere până la √n",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Divizorii vin în perechi: dacă d divide n, atunci și n/d divide n. Unul dintre ei este ≤ √n. De aceea parcurgi d de la 1 cât timp `d * d <= n` și iei ambii divizori ai perechii. Ai grijă la pătratele perfecte, unde d = n/d se numără o singură dată."
+    },
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "int sumaDiv(int n)\n{\n    int s = 0;\n    for (int d = 1; d * d <= n; d++)\n        if (n % d == 0) {\n            s = s + d;\n            if (d != n / d) s = s + n / d;\n        }\n    return s;\n}\n\nint nrDiv(int n)\n{\n    int k = 0;\n    for (int d = 1; d * d <= n; d++)\n        if (n % d == 0) {\n            k++;\n            if (d != n / d) k++;\n        }\n    return k;\n}"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Complexitate O(√n): pentru n = 10^9 sunt circa 31 623 de pași, față de un miliard dacă mergi până la n.",
+      "Varianta simplă `for (d = 1; d <= n; d++)` e corectă și este acceptată la III.1 dacă enunțul nu cere eficiență, dar poate fi lentă.",
+      "**Divizori proprii** = divizorii diferiți de 1 și de n (așa îi definesc și subiectele, de exemplu 2024 vară). Verifică definiția din enunț.",
+      "Divizorii impari / pari: testezi `d % 2` pentru fiecare divizor găsit.",
+      "Divizorii comuni ai lui a și b sunt exact divizorii lui cmmdc(a, b).",
+      "Un număr are număr impar de divizori dacă și numai dacă este pătrat perfect."
+     ]
+    },
+    {
+     "type": "note",
+     "text": "Scrie `d * d <= n`, nu `d <= sqrt(n)`: evită calculele cu reali. Pentru n apropiat de 2·10^9, `d * d` poate depăși `int`; atunci scrie `1LL * d * d <= n`."
+    }
+   ]
+  },
+  {
+   "title": "Numere prime",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Un număr este prim dacă are exact doi divizori: 1 și el însuși. 0 și 1 **nu** sunt prime; 2 este singurul prim par."
+    },
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "int prim(int n)\n{\n    if (n < 2) return 0;\n    for (int d = 2; d * d <= n; d++)\n        if (n % d == 0) return 0;\n    return 1;\n}"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Cele mai mari două numere prime mai mici decât n: cobori de la n-1 și te oprești la primele două găsite.",
+      "Primul prim după p: `q = p + 1; while (!prim(q)) q++;`.",
+      "Primele numere prime de știut: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47.",
+      "Cifrele prime sunt 2, 3, 5, 7."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Descompunerea în factori primi",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Împarți n la d cât timp se poate și numeri de câte ori (exponentul). Apoi treci la d+1. Factorii găsiți sunt automat primi, pentru că divizorii mai mici au fost deja eliminați. Te oprești când `d * d > n`; dacă a rămas n > 1, acel n este ultimul factor prim, cu exponentul 1."
+    },
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "void factori(int n)\n{\n    for (int d = 2; d * d <= n; d++) {\n        int e = 0;\n        while (n % d == 0) {\n            e++;\n            n = n / d;\n        }\n        if (e > 0) cout << d << \"^\" << e << \" \";\n    }\n    if (n > 1) cout << n << \"^1\";\n}\n\nint nrFactoriDistincti(int n)\n{\n    int k = 0;\n    for (int d = 2; d * d <= n; d++)\n        if (n % d == 0) {\n            k++;\n            while (n % d == 0) n = n / d;\n        }\n    if (n > 1) k++;\n    return k;\n}"
+    },
+    {
+     "type": "list",
+     "items": [
+      "360 = 2^3 · 3^2 · 5^1. 2600 = 2^3 · 5^2 · 13, deci are 3 factori primi distincți (2026, sesiunea specială, II.1a).",
+      "Cel mai mare factor prim: ultimul d găsit, sau n-ul rămas la final dacă e > 1.",
+      "Numărul de divizori din descompunere: (e1+1)(e2+1)…. De exemplu 360 are 4·3·2 = 24 de divizori.",
+      "n este putere a unui singur prim dacă are exact un factor prim distinct (de exemplu 16, 27, 49, 13)."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Exponentul unui număr prim în n! (formula lui Legendre)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Exponentul lui p (prim) în n! este `[n/p] + [n/p²] + [n/p³] + …`. Se calculează împărțind repetat n la p și adunând câturile. Apare la II.1a (2019) și la III.3 (2022, 2026)."
+    },
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "int legendre(int n, int p)     // p prim\n{\n    int e = 0;\n    while (n >= p) {\n        n = n / p;\n        e = e + n;\n    }\n    return e;\n}"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Exemplu: exponentul lui 2 în 10! este 5 + 2 + 1 = 8.",
+      "Pentru un număr compus k, descompui k. Cel mai mare q cu k^q | n!: pentru 45 = 3²·5, q = min(e3 / 2, e5), unde e3, e5 sunt exponenții lui 3 și 5 în n!.",
+      "Pentru 26 = 2·13 decide doar exponentul lui 13, pentru că 2 apare mereu de mai multe ori decât 13 în n!. Baremul din 2026 (model) folosește exact această observație.",
+      "Numărul de zerouri de la finalul lui n! este exponentul lui 5 în n!."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Cmmdc și cmmmc",
+   "blocks": [
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "int cmmdc(int a, int b)          // Euclid cu împărțiri\n{\n    while (b != 0) {\n        int r = a % b;\n        a = b;\n        b = r;\n    }\n    return a;\n}\n\nint cmmdcScaderi(int a, int b)   // Euclid cu scăderi; a, b nenule\n{\n    while (a != b)\n        if (a > b) a = a - b;\n        else b = b - a;\n    return a;\n}\n\nlong long cmmmc(int a, int b)\n{\n    return 1LL * a / cmmdc(a, b) * b;\n}"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Varianta cu împărțiri funcționează și când unul e 0: cmmdc(a, 0) = a.",
+      "Varianta cu scăderi intră în buclă infinită dacă un număr e 0. Apare des în pseudocod (II.1, 2022 toamnă, 2026 model): recunoaște-o după `dacă x>y atunci x←x-y altfel y←y-x`.",
+      "a și b sunt prime între ele dacă `cmmdc(a, b) == 1`.",
+      "cmmmc(a, b) = a · b / cmmdc(a, b). Împarte întâi, apoi înmulțește, ca să nu depășești domeniul.",
+      "Pentru trei numere: cmmmc(cmmmc(x, y), z). Asta se cere în problemele de tip „lungimea minimă” (mozaic 2022, depozit 2026).",
+      "Simplificarea unei fracții a/b: împarți ambele la cmmdc(a, b)."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Pătrate perfecte, cuburi, numere perfecte",
+   "blocks": [
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "#include <cmath>\n\nint patratPerfect(int n)\n{\n    int r = (int)sqrt((double)n);\n    while (r * r > n) r--;              // corecție pentru erori de rotunjire\n    while ((r + 1) * (r + 1) <= n) r++;\n    return r * r == n;\n}\n\nint patratPerfect2(int n)               // fără sqrt\n{\n    int r = 0;\n    while (r * r < n) r++;\n    return r * r == n;\n}\n\nint cubPerfect(int n)\n{\n    int r = 0;\n    while (r * r * r < n) r++;\n    return r * r * r == n;\n}\n\nint perfect(int n)                      // n = suma divizorilor săi, fără n\n{\n    return n > 1 && sumaDiv(n) - n == n;\n}"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Pătratele perfecte dintr-un interval [a, b] sunt k² cu k de la ⌈√a⌉ la ⌊√b⌋. Nu e nevoie să testezi fiecare număr.",
+      "Cel mai mare divizor pătrat perfect al lui n: parcurgi d cu `d * d <= n` și reții ultimul d² care divide n.",
+      "Numerele perfecte mici: 6, 28, 496, 8128.",
+      "Primele cuburi perfecte nenule: 1, 8, 27, 64, 125, 216, 343, 512, 729, 1000."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Șiruri recurente (Fibonacci și altele)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Pentru un șir definit prin termenii anteriori nu ai nevoie de vector: ții minte doar ultimii doi (sau trei) termeni și îi „muți” la fiecare pas."
+    },
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "int fibo(int n)          // f1 = f2 = 1, fi = fi-1 + fi-2\n{\n    int a = 1, b = 1;\n    for (int i = 3; i <= n; i++) {\n        int c = a + b;\n        a = b;\n        b = c;\n    }\n    return b;\n}"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Ordinea atribuirilor contează: calculezi termenul nou, apoi `a = b; b = c;`.",
+      "Termenii ≤ o limită: `while (b <= lim)` în loc de `for`.",
+      "În ordine inversă, pornind de la doi termeni consecutivi (x, y) ai lui Fibonacci: termenul dinainte este `y - x`. Această idee apare la III.3 din 2024 încoace (vezi capitolul Fișiere text și algoritmi eficienți).",
+      "Pentru o recurență ca f(n) = 4f(n-1) - 3f(n-2) - 2f(n-3) ții trei variabile și le muți la fiecare pas."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Baze de numerație",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Trecerea din baza 10 în baza b (b ≤ 10): împarți repetat la b; resturile sunt cifrele în baza b, de la dreapta la stânga. Trecerea din baza b în baza 10: fiecare cifră se înmulțește cu o putere a lui b."
+    },
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "int din10InB(int n, int b)   // rezultatul scris cu cifre zecimale: 13 în baza 2 -> 1101\n{\n    int r = 0, p = 1;\n    while (n != 0) {\n        r = r + (n % b) * p;\n        p = p * 10;\n        n = n / b;\n    }\n    return r;\n}\n\nint dinBIn10(int n, int b)   // 1101 (baza 2) -> 13\n{\n    int r = 0, p = 1;\n    while (n != 0) {\n        r = r + (n % 10) * p;\n        p = p * b;\n        n = n / 10;\n    }\n    return r;\n}\n\nint baza(int n, int b)       // 1 dacă toate cifrele lui n sunt < b, altfel -1 (2026 toamnă)\n{\n    do {\n        if (n % 10 >= b) return -1;\n        n = n / 10;\n    } while (n != 0);\n    return 1;\n}"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Numerele cu un singur bit 1 în baza 2 sunt puterile lui 2: 1, 2, 4, 8, 16….",
+      "Un număr este scris corect în baza b dacă toate cifrele lui sunt din [0, b-1].",
+      "Rezultatul lui `din10InB` crește repede (13 → 1101); pentru numere mari folosește `long long`."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Rezultatul prin parametri de ieșire (stilul III.1)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Multe subprograme de la III.1 nu returnează rezultatul, ci îl „furnizează prin parametrul x”. Asta înseamnă un parametru transmis **prin referință** (`int &x`). Dacă același parametru primește și furnizează valoarea („furnizează, prin același parametru”), e un parametru de intrare-ieșire. Detalii despre antet în capitolul Subprograme."
+    },
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "// n = x^p, cu x cel mai mic posibil (2023, sesiunea specială)\nvoid Putere(int n, int &x, int &p)\n{\n    for (int b = 2; 1LL * b * b <= n; b++) {\n        long long v = b;\n        int e = 1;\n        while (v < n) {\n            v = v * b;\n            e++;\n        }\n        if (v == n) {\n            x = b; p = e;\n            return;\n        }\n    }\n    x = n; p = 1;\n}\n\n// suma divizorilor primi care apar la putere impară (2021, vară)\nvoid divPrim(int n, int &s)\n{\n    s = 0;\n    for (int d = 2; d * d <= n; d++) {\n        int e = 0;\n        while (n % d == 0) {\n            e++;\n            n = n / d;\n        }\n        if (e % 2 == 1) s = s + d;\n    }\n    if (n > 1) s = s + n;      // ultimul factor prim are exponentul 1\n}"
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Formularea din enunț",
+      "Antetul corect"
+     ],
+     "rows": [
+      [
+       "„are un parametru n … returnează …”",
+       "`int f(int n)`"
+      ],
+      [
+       "„are parametrii n și s; prin s furnizează …”",
+       "`void f(int n, int &s)`"
+      ],
+      [
+       "„prin x și y furnizează …”",
+       "`void f(int n, int &x, int &y)`"
+      ],
+      [
+       "„furnizează, prin același parametru, numărul obținut”",
+       "`void f(int &n)`"
+      ]
+     ]
+    },
+    {
+     "type": "note",
+     "text": "Baremul dă câte 1p pentru fiecare aspect al antetului: structură, parametrul de intrare, parametrul de ieșire. Fără `&` la parametrul de ieșire, rezultatul nu ajunge în apel și pierzi și punctul de „furnizare prin parametrul indicat”."
+    }
+   ]
+  },
+  {
+   "title": "Subprograme rezolvate din subiectele trecute",
+   "blocks": [
+    {
+     "type": "example",
+     "sessionId": "2026-sesiunea-de-vara",
+     "variant2009": null,
+     "subiect": "III",
+     "item": "1",
+     "statement": "Subprogramul ImparPar primește n (cifre nenule, cel puțin o cifră pară și una impară) și returnează numărul format din cifrele impare ale lui n, urmate de cifrele pare, fiecare grup în ordinea din n. Exemplu: 19472 → 19742.",
+     "solution": "Construiești două numere în paralel, cu câte o putere a lui 10: `imp` din cifrele impare și `par` din cifrele pare, păstrând ordinea (`r = r + c * p`). La final lipești `par` la dreapta lui `imp`: `imp * pp + par`, unde `pp` este 10 la numărul de cifre pare.\n\nPentru 19472: imp = 197, par = 42, pp = 100, rezultat 197·100 + 42 = 19742.\n\nBaremul: 2p antet, 6p pe aspecte (parcurgerea cifrelor, construirea numărului, cifrele impare, cifrele pare, ordinea în fiecare grup, ordinea grupurilor), 1p returnare, 1p declarări."
+    },
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "int ImparPar(int n)\n{\n    int imp = 0, par = 0, pi = 1, pp = 1;\n    while (n != 0) {\n        int c = n % 10;\n        if (c % 2 == 1) { imp = imp + c * pi; pi = pi * 10; }\n        else            { par = par + c * pp; pp = pp * 10; }\n        n = n / 10;\n    }\n    return imp * pp + par;\n}"
+    },
+    {
+     "type": "example",
+     "sessionId": "2022-sesiunea-de-vara",
+     "variant2009": null,
+     "subiect": "III",
+     "item": "1",
+     "statement": "Subprogramul secventa are un singur parametru, n (n ∈ [10, 10^9), fără mai mult de două cifre identice consecutive). Înlocuiește în n fiecare secvență 22 cu 20 și furnizează rezultatul prin același parametru. Exemplu: 202233228 → 202033208.",
+     "solution": "Parametrul este de intrare-ieșire: `void secventa(int &n)`. Lucrezi pe o copie x și construiești rezultatul r cu puterea p.\n\nLa fiecare pas te uiți la ultimele două cifre: dacă `x % 100 == 22`, adaugi 20 și tai două cifre; altfel adaugi ultima cifră și tai una. La final adaugi cifra rămasă și pui rezultatul în n.\n\nEnunțul garantează că nu există trei de 2 la rând, deci nu apar suprapuneri. Baremul cere explicit să păstrezi și cifrele nule de la final, ceea ce construcția cu p face automat."
+    },
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "void secventa(int &n)\n{\n    int r = 0, p = 1, x = n;\n    while (x > 9) {\n        if (x % 100 == 22) {\n            r = r + 20 * p; p = p * 100; x = x / 100;\n        }\n        else {\n            r = r + (x % 10) * p; p = p * 10; x = x / 10;\n        }\n    }\n    r = r + x * p;      // cifra rămasă (sau 0)\n    n = r;\n}"
+    },
+    {
+     "type": "example",
+     "sessionId": "2021-sesiunea-de-vara",
+     "variant2009": null,
+     "subiect": "III",
+     "item": "1",
+     "statement": "Subprogramul divPrim are parametrii n (n ∈ [2, 10^9]) și s; prin s furnizează suma divizorilor primi ai lui n care apar la putere impară în descompunere. Exemplu: 360 = 2³·3²·5 → s = 2 + 5 = 7; pentru 16 → s = 0.",
+     "solution": "Antetul are parametrul de ieșire prin referință: `void divPrim(int n, int &s)` (3p: structură, intrare, ieșire).\n\nFolosești descompunerea în factori primi: pentru fiecare d numeri exponentul e; dacă e este impar, aduni d. Factorul rămas la final (n > 1) are exponentul 1, deci se adună. Codul este în secțiunea „Rezultatul prin parametri de ieșire”.\n\nVerificare: 360 → 2 (e=3, impar), 3 (e=2, par), 5 rămas → 7. 16 = 2^4 → e par → 0."
+    },
+    {
+     "type": "example",
+     "sessionId": "2025-sesiunea-speciala",
+     "variant2009": null,
+     "subiect": "III",
+     "item": "1",
+     "statement": "Subprogramul diviz primește n (n ∈ [1, 10^9]) și returnează cel mai mare divizor al lui n care este pătrat perfect. Exemple: 72 → 36, 16 → 16, 15 → 1.",
+     "solution": "Un divizor pătrat perfect are forma d², deci parcurgi d de la 1 cât timp `d * d <= n` și, dacă `n % (d * d) == 0`, reții d². Ultimul găsit este cel mai mare. Sunt cel mult 31 623 de pași.\n\nVerificare: 72: d=1 (1), d=2 (4), d=3 (9), d=6 (36) → 36. 15: doar 1."
+    },
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "int diviz(int n)\n{\n    int best = 1;\n    for (int d = 1; d * d <= n; d++)\n        if (n % (d * d) == 0)\n            best = d * d;\n    return best;\n}"
+    },
+    {
+     "type": "example",
+     "sessionId": "2024-sesiunea-de-toamna",
+     "variant2009": null,
+     "subiect": "III",
+     "item": "1",
+     "statement": "n este moderat dacă este produsul a două numere prime consecutive în șirul numerelor prime. Subprogramul moderat primește n (n ∈ [1, 10^5]) și returnează 1 dacă n este moderat, altfel 0. Exemple: 35 = 5·7 → 1; 18, 55, 4 → 0.",
+     "solution": "Cel mai mic divizor d > 1 al lui n este prim. Dacă nu există un astfel de d ≤ √n, n este 1 sau prim, deci nu e moderat. Altfel q = n / d trebuie să fie prim, diferit de d, și să nu existe niciun prim strict între d și q.\n\n55 = 5·11: între 5 și 11 este 7, deci 0. 4 = 2·2: aceeași valoare, deci 0. 18 = 2·9: 9 nu e prim, deci 0."
+    },
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "int prim(int n)\n{\n    if (n < 2) return 0;\n    for (int d = 2; d * d <= n; d++)\n        if (n % d == 0) return 0;\n    return 1;\n}\n\nint moderat(int n)\n{\n    int p = 2;\n    while (p * p <= n && n % p != 0) p++;\n    if (p * p > n) return 0;          // n este 1 sau prim\n    int q = n / p;\n    if (q == p || !prim(q)) return 0;\n    for (int x = p + 1; x < q; x++)\n        if (prim(x)) return 0;         // există un prim între p și q\n    return 1;\n}"
+    },
+    {
+     "type": "example",
+     "sessionId": "2022-model",
+     "variant2009": null,
+     "subiect": "III",
+     "item": "1",
+     "statement": "Subprogramul mozaic primește lungimile x, y, z (din [10, 200]) a trei tipuri de plăcuțe și returnează lungimea minimă a unui mozaic cu trei benzi de aceeași lungime, fiecare formată din plăcuțe întregi de un singur tip. Exemplu: 30, 40, 20 → 120.",
+     "solution": "Lungimea trebuie să fie multiplu comun al lui x, y și z, iar cea mai mică este cmmmc(x, y, z) = cmmmc(cmmmc(x, y), z).\n\nPentru 30, 40, 20: cmmmc(30, 40) = 120, cmmmc(120, 20) = 120.\n\nBaremul dă câte 2p pentru: identificarea unui multiplu sau divizor, a unui multiplu comun a două numere, a celui mai mic multiplu comun. Poți scrie și varianta simplă: cauți primul m ≥ max(x, y, z) cu `m % x == 0 && m % y == 0 && m % z == 0`."
+    },
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "int cmmdc(int a, int b)\n{\n    while (b != 0) {\n        int r = a % b;\n        a = b;\n        b = r;\n    }\n    return a;\n}\n\nint mozaic(int x, int y, int z)\n{\n    int m = x / cmmdc(x, y) * y;\n    return m / cmmdc(m, z) * z;\n}"
+    }
+   ]
+  }
+ ],
+ "checklist": [
+  "Știu să parcurg cifrele unui număr și să număr, să adun sau să găsesc maximul cifrelor cu o proprietate.",
+  "Știu să calculez oglinditul și să verific dacă un număr este palindrom.",
+  "Știu să construiesc un număr din cifrele altuia, păstrând ordinea (cu puterea p), și să elimin, înlocuiesc sau dublez cifre.",
+  "Știu să găsesc toți divizorii în O(√n) și să calculez suma și numărul lor, fără să număr de două ori √n.",
+  "Știu să verific dacă un număr este prim (inclusiv cazurile 0, 1, 2).",
+  "Știu să descompun un număr în factori primi și să număr factorii distincți sau exponenții.",
+  "Știu formula lui Legendre pentru exponentul unui prim în n!.",
+  "Știu algoritmul lui Euclid (cu împărțiri și cu scăderi) și să calculez cmmmc pentru două sau trei numere.",
+  "Știu să verific pătrate și cuburi perfecte și numere perfecte.",
+  "Știu să calculez termenii unui șir recurent ținând doar ultimii termeni.",
+  "Știu să trec un număr din baza 10 în baza b și invers.",
+  "Știu să scriu antetul corect când rezultatul se furnizează printr-un parametru (`int &x`)."
+ ],
+ "mistakes": [
+  "Folosești `r = r * 10 + c` când trebuia păstrată ordinea cifrelor. Obții oglinditul în loc de numărul cerut.",
+  "La sumele de divizori pe perechi (d, n/d) aduni de două ori √n pentru pătratele perfecte.",
+  "Consideri 1 număr prim sau uiți că 2 este prim.",
+  "La descompunere uiți factorul prim rămas la final (n > 1 după buclă), de exemplu 13 la 2600.",
+  "Lucrezi direct pe n (care e parametru prin referință) și pierzi valoarea inițială înainte de a termina. Fă o copie.",
+  "Uiți `&` la parametrul prin care se furnizează rezultatul.",
+  "Calculezi cmmmc ca `a * b / cmmdc(a, b)` cu `int` și depășești domeniul; împarte întâi.",
+  "Folosești Euclid cu scăderi când un număr poate fi 0 (buclă infinită).",
+  "Uiți cazul n = 0 la numărarea cifrelor (cu `while` obții 0 cifre).",
+  "Nu tratezi cazul cerut explicit „altfel returnează 0 / -1” (baremul îl punctează separat)."
+ ],
+ "examTips": [
+  "La III.1 baremul împarte cele 6p ale prelucrării pe aspecte (parcurgerea cifrelor, identificarea unui divizor, ordinea cifrelor etc.). Un subprogram care face corect doar o parte din cerință tot ia puncte.",
+  "Scrie definiția completă: antet + corp. Nu scrie `main`, nu citi și nu afișa în subprogram dacă enunțul nu cere.",
+  "Verifică subprogramul pe exemplul din enunț și pe un caz-limită (n cu o singură cifră, n = 1, n prim).",
+  "Eficiența nu se punctează separat la III.1, dar parcurgerea până la √n te ferește de programe lente și e la fel de scurtă.",
+  "La II.1, când recunoști un algoritm cunoscut (cmmdc prin scăderi, numărarea factorilor primi, oglinditul), punctele b și c devin mult mai ușoare.",
+  "Folosește numele de parametri din enunț exact cum sunt scrise (de exemplu `n`, `s`, `x`, `p`)."
+ ]
+}

@@ -1,0 +1,249 @@
+                                     Ministerul Educaţiei Naționale
+                             Centrul Naţional de Evaluare şi Examinare
+
+                             Examenul de bacalaureat naţional 2018
+                                                 Proba E. d)
+
+                                                 Informatică
+                                              Limbajul C/C++
+
+                                                                                    Varianta 2
+
+Filiera teoretică, profilul real, specializările: matematică-informatică
+                                                              matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+• Toate subiectele sunt obligatorii. Se acordă 10 puncte din oficiu.
+• Timpul de lucru efectiv este de 3 ore.
+• În rezolvările cerute, identificatorii utilizaţi trebuie să respecte precizările din
+enunţ (bold), iar în lipsa unor precizări explicite, notaţiile trebuie să corespundă cu
+semnificaţiile asociate acestora (eventual în formă prescurtată).
+
+• În programele cerute, datele de intrare se consideră corecte, validarea acestora
+nefiind necesară.
+
+SUBIECTUL I                                                                         (30 de puncte)
+
+Pentru itemul 1, scrieţi pe foaia de examen litera corespunzătoare răspunsului corect.
+
+1. Variabilele x și y sunt de tip întreg și memorează câte un !(x%y!=0 || y<2)
+
+număr natural nenul. O expresie echivalentă cu cea
+
+alăturată poate fi:                                                          (4p.)
+
+a. x%y==y%x && y>1                         b. (x+y)%y==0 || y>=1
+
+c. (x/y)*y==x && y>=2                      d. x%y==0 || y>2
+
+2. Algoritmul alăturat este reprezentat în                citeşte n
+pseudocod.
+S-a notat cu a%b restul împărţirii numărului natural a        (număr întreg nenul)
+la numărul natural nenul b şi cu [a] partea întreagă a   ┌dacă n<0 atunci
+numărului real a.                                        │ n -n
+                                                         └■
+a) Scrieţi numărul afişat dacă se citeşte valoarea
+                                                          s0
+2018.                                      (6p.)         ┌repetă
+                                                         │ x n%10
+b) Scrieţi patru numere distincte din intervalul         │┌pentru i 1,x execută
+      [10,103] care pot fi citite astfel încât, în urma  ││ s s+x
+                                                         │└■
+executării algoritmului, pentru fiecare dintre           │ n [n/10]
+                                                         └până când n=0
+acestea, să se afișeze valoarea 100.       (4p.)
+                                                         scrie s
+c) Scrieţi în pseudocod un algoritm echivalent cu
+
+cel dat, înlocuind adecvat structura
+
+pentru...execută cu o atribuire.           (6p.)
+
+d) Scrieţi programul C/C++ corespunzător
+
+algoritmului dat.                     (10p.)
+
+Probă scrisă la informatică                                                         Varianta 2
+
+Limbajul C/C++
+
+Filiera teoretică, profilul real, specializările: matematică-informatică, matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+                                  1 din 3
+                                     Ministerul Educaţiei Naționale
+                             Centrul Naţional de Evaluare şi Examinare
+
+SUBIECTUL al II-lea                                                                 (30 de puncte)
+
+Pentru fiecare dintre itemii 1 şi 2 scrieţi pe foaia de examen litera corespunzătoare
+
+răspunsului corect.
+
+1. În declararea alăturată, variabila m memorează, pentru fiecare struct medicament
+
+dintre cele 20 de medicamente dintr-o farmacie, prețul, precum { float pret;
+
+și date despre substanța activă specifică: doza și codul                               struct
+                                                                                       { int cod, doza;
+acesteia. O expresie a cărei valoare reprezintă codul substanţei                       }substanta;
+                                                                                    }m[20];
+active specifice din primul medicament este:                                 (4p.)
+
+a. m[0].cod.substanta                         b. m[0].substanta.cod
+
+c. m.cod.substanta[0]                         d. m.substanta.cod[0]
+
+2. Într-un graf orientat cel puțin două vârfuri au gradul intern 2, cel puțin un vârf are gradul
+       intern 3 și cel puțin un vârf are gradul extern 3. Numărul minim de vârfuri ale grafului este:
+                                                                                                                            (4p.)
+
+a. 3                         b. 4             c. 5                                  d. 6
+
+Scrieţi pe foaia de examen răspunsul pentru fiecare dintre cerinţele următoare.
+
+3. Un arbore are 9 noduri, numerotate de la 1 la 9, şi muchiile [1,2], [1,6], [1,8], [1,9],
+
+[2,3], [2,7], [4,5], [5,7]. Scrieți trei noduri care ar putea fi alese drept rădăcină
+
+astfel încât nodul 2 să aibă un număr minim de descendenți.                                                            (6p.)
+
+4. Variabilele i şi j sunt de tip întreg, iar variabila a memorează un 0 1 2 3 4 5 6 7 0
+
+tablou bidimensional cu 9 linii şi 9 coloane, numerotate de la 0 la                 103456701
+8, având iniţial toate elementele egale cu -1.                                      230567012
+Fără a utiliza alte variabile, scrieţi secvenţa de instrucţiuni de mai              345070123
+jos, înlocuind punctele de suspensie astfel încât, în urma                          456701234
+executării secvenţei obţinute, variabila a să memoreze tabloul                      567010345
+alăturat.                                                                           670123056
+for(i=0;i<9;i++)                                                                    701234507
+                                                                                    012345670
+   for(j=0;j<9;j++)
+
+      ..................                                                     (6p.)
+
+5. Fiind dat un cuvânt s, format numai din litere, și un cod c, de aceeași lungime cu s, format
+       numai din cifre, numim codificare a lui s pe baza codului c operația de construire a unui
+       nou șir, în care inițial se copiază prima literă din s, apoi, parcurgând de la stânga la dreapta
+       restul șirului s, se adaugă litera curentă la începutul noului șir, dacă cifra corespunzătoare
+       de pe aceeași poziție în c este pară, sau la finalul noului șir, în caz contrar.
+       Exemplu: dacă șirul s este etalon, iar codul este 025843 se obține cuvântul oltean
+       (inițial șirul conține litera e, apoi se adaugă, în ordinea parcurgerii lui s, literele t, l și o la
+       început, iar restul literelor la final).
+       Scrieţi un program C/C++ care citeşte de la tastatură două cuvinte, notate cu s și c, fiecare
+       având cel mult 102 caractere, s fiind format doar din litere mici ale alfabetului englez, iar c
+
+       fiind format doar din cifre. După primul cuvânt se tastează Enter. Programul construiește în
+       memorie și afișează pe ecran cuvântul obținut prin codificarea lui s pe baza lui c, dacă cele
+       două cuvinte au aceeași lungime, sau mesajul cod incorect, în caz contrar.
+
+Exemplu: dacă se citesc cuvintele alăturate, se afişează pe ecran cuvântul etalon
+
+oltean                                                                              (10p.) 025843
+
+Probă scrisă la informatică                                                               Varianta 2
+
+Limbajul C/C++
+
+Filiera teoretică, profilul real, specializările: matematică-informatică, matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+                                   2 din 3
+                                     Ministerul Educaţiei Naționale
+                             Centrul Naţional de Evaluare şi Examinare
+
+SUBIECTUL al III-lea                                                          (30 de puncte)
+
+Pentru itemul 1, scrieţi pe foaia de examen litera corespunzătoare răspunsului corect.
+
+1. O companie organizează cursuri de programare în limbaje din mulțimea
+
+{PHP, Java, Python, C#, SQL}, astfel încât o persoană poate opta pentru un curs în care
+
+se studiază un număr par de limbaje, dar nu poate alege Java și Python în același curs.
+
+Utilizând metoda backtracking se generează toate posibilitățile unei persoane de a opta
+
+pentru un curs în cadrul ofertei companiei. Două cursuri sunt distincte dacă diferă prin cel
+
+puțin un limbaj sau prin ordinea în care se studiază limbajele. Primele cinci soluții generate
+
+sunt, în această ordine: (PHP, Java), (PHP, Java, C#, SQL), (PHP, Java, SQL, C#),
+
+(PHP, Python), (PHP, Python, C#, SQL).
+
+Soluția generată imediat după (Java, PHP, SQL, C#) este:                                                               (4p.)
+
+a. (Java, C#)                                        b. (Java, PHP, C#, SQL)
+
+c. (SQL, Python)                                     d. (SQL, Java, C#, PHP)
+
+Scrieţi pe foaia de examen răspunsul pentru fiecare dintre cerinţele următoare.
+
+2. Subprogramul f este definit alăturat. void f(char ch, int x)
+
+Scrieți trei valori naturale pe care le { cout<<ch; | printf("c",ch);
+
+poate avea variabila întreagă x astfel if(x==0)
+                                                     cout<<'*'; | printf("*");
+încât, în urma apelului de mai jos,
+                                                        else if(ch=='a')
+pentru fiecare dintre acestea, să NU se                              cout<<x; | printf("%d",x);
+afișeze niciun caracter *
+f('e',x);                                                        else
+                                                                     f(ch-1,x-1);
+                                              (6p.)
+                                                     }
+
+3. Subprogramul resturi are patru parametri, n, x, y și r, prin care primeşte câte un număr
+       natural din intervalul [1,109], r<x<y<n. Subprogramul returnează numărul de valori
+       naturale din intervalul [1,n] pentru care atât restul împărțirii la x, cât și restul împărțirii la
+       y, sunt egale cu r.
+
+       Scrieţi definiţia completă a subprogramului.
+       Exemplu: pentru n=200, x=5, y=14 și r=2, subprogramul returnează numărul 3 (pentru
+       numerele 2, 72 și 142 atât restul împărțirii la 5, cât și restul împărțirii la 14, este 2). (10p.)
+
+4. Numim secvență neuniformă a unui șir de numere naturale un subșir al acestuia, format
+
+din termeni aflați pe poziții consecutive în șirul dat, cu proprietatea că oricare trei termeni
+
+aflați pe poziții consecutive sunt diferiți. Lungimea secvenței este egală cu numărul de
+
+termeni ai acesteia.
+
+Fișierul bac.txt conține un șir de cel mult 106 numere naturale din intervalul [0,9].
+
+Numerele sunt separate prin câte un spațiu, iar în șir există cel puțin trei termeni diferiți pe
+
+poziții consecutive.
+
+Se cere să se afișeze pe ecran lungimea maximă a unei secvențe neuniforme a șirului aflat
+
+în fișier. Proiectați un algoritm eficient din punctul de vedere al timpului de executare și al
+
+memoriei utilizate.
+
+Exemplu: dacă fişierul bac.txt conţine numerele
+
+7713775333789
+
+atunci pe ecran se afișează valoarea 4
+
+a) Descrieţi în limbaj natural algoritmul proiectat, justificând eficienţa acestuia.                                   (2p.)
+
+b) Scrieţi programul C/C++ corespunzător algoritmului descris.                                                         (8p.)
+
+Probă scrisă la informatică                                                           Varianta 2
+
+Limbajul C/C++
+
+Filiera teoretică, profilul real, specializările: matematică-informatică, matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+                             3 din 3
+

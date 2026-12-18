@@ -1,0 +1,251 @@
+                                      Ministerul Educației și Cercetării
+                             Centrul Național pentru Curriculum și Evaluare
+
+                                            Examenul național de bacalaureat 2026
+                                                                 Proba E. d)
+
+                                                              INFORMATICĂ
+                                                              Limbajul C/C++
+
+                                                                                                                                     Simulare
+Filieră teoretică, profil real, specializare matematică-informatică / matematică-informatică intensiv informatică
+Filieră vocațională, profil militar, specializare matematică-informatică
+
+• Toate subiectele sunt obligatorii. Se acordă zece puncte din oficiu.
+• Timpul de lucru efectiv este de trei ore.
+• Identificatorii utilizați în rezolvări trebuie să respecte precizările din enunț (bold), iar în lipsa unor
+
+      precizări explicite, notațiile trebuie să corespundă cu semnificațiile asociate acestora (eventual în
+      formă prescurtată). Datele de intrare se consideră corecte, validarea lor nefiind necesară.
+• În grafurile din cerințe oricare arc/muchie are extremități distincte și oricare două arce/muchii
+      diferă prin cel puțin una dintre extremități.
+
+THEMA I                                                                                    (20 Punkte)
+
+Für jeden der Punkte von 1 bis 5, schreibt auf das Prüfungsblatt den, der richtigen Antwort,
+
+entsprechenden Buchstaben. Jede richtige Antwort wird mit 4 Punkten bewertet.
+
+1. Die Variable x ist vom Typ ganz. Bestimmt einen Ausdruck der den Wert        x<=20 || x>26
+     1 hat, wenn und nur wenn der nebenstehende C/C++ Ausdruck den Wert
+     1 hat.
+
+a. !(x>20) || !(x<=26)                                 b. !(x>=20) && !(x>=26)
+c. !(x<20 || x<=26)                                    d. !(x<20 && x<26)
+
+2. Ein Mosaik besteht aus mehreren quadratförmigen, gleichgroßen Plättchen von weißer oder roter Farbe,
+
+    die auf zwei Reihen und wie im Beispiel angeordnet sind. Das Mosaik hat ein wechselndes Muster, wenn
+
+    jedwelche der zwei Plättchen mit einer gemeinsamen Seite verschiedene Farbe haben. Es ist bekannt,
+
+    dass die Plättchen von der rechten Seite verschiedene Farben haben.
+
+    Die Variablen j und ok sind vom Typ ganz, und die Variable a ist ein zweidimensionales Feld mit 2 Zeilen und
+
+    12 Spalten, dessen Elemente vom Typ char sind. In jeder Zeile wird der Reihe nach die Abfolge der Plättchen
+
+    gespeichert, die sich auf einer Reihe des Mosaiks befinden, wobei die Roten mit dem Buchstaben R und die
+
+    Weißen mit dem Buchstaben A notiert werden. Die Zeilen und Spalten sind ab 0 nummeriert. Gebt den Ausdruck
+
+    an, der die Auslassungspunkte ersetzen kann, sodass nach der Ausführung der erhaltenen C/C++ Sequenz die
+
+    Variable ok den Wert 1 hat, wenn das Mosaik ein Zickzackmuster aufweist, oder den Wert 0 andernfalls.
+
+    Beispiel: nach der Ausführung der Sequenz für das untenstehende Mosaik, in dem zwei Bereiche
+
+    hervorgehoben sind, in denen das Muster nicht eingehalten wird, gilt ok=0.
+
+    ok=1;                                                                    R A A RA R A R A R AR
+    for(j=0;j<11;j++)                                                        ARR ARARA RRRA
+
+       if(........) ok=0;
+
+a. a[0][j]==a[0][j-1] || a[0][j]==a[1][j-1] b. a[0][j]==a[0][j+1] || a[0][j]==a[1][j+1]
+
+c. a[0][j]==a[0][j-1] || a[0][j]==a[1][j+1] d. a[0][j]==a[0][j+1] || a[0][j]==a[1][j]
+
+3.  Das Unterprogramm f ist nebenstehend definiert, void f(int &n)
+    und die Variable x ist vom Typ ganz. Gebt an, was { if(n>0) {cout<<n; | printf("%d",n);
+    nach der Ausführung der folgenden C/C++Sequenz
+                                                                             n=n-1; f(n);
+    angeschrieben wird.
+                                                                             cout<<n; | printf("%d",n);
+    x=3; f(x);
+                                                                          }
+
+                                                    }
+
+a. 321000                    b. 321012                 c. 321123                d. 3210123
+
+4. Beim Abschlussball der Absolventen werden sechs Preise für ein Gewinnspiel mit 30 Karten, nummeriert
+     von 30 bis 1, in dieser Reihenfolge, vergeben. Unter Verwendung der Backtracking-Methode werden alle
+     Möglichkeiten erzeugt, die Karten der sechs Gewinner auszuwählen, die in fallender Reihenfolge der Zahlen
+     auf den Karten bekannt gegeben werden. Zwei Lösungen unterscheiden sich durch mindestens eine Karte.
+     Die ersten drei erzeugten Lösungen sind in dieser Reihenfolge: (30,29,28,27,26,25),
+     (30,29,28,27,26,24), (30,29,28,27,26,23). Gebt die vorletzte erzeugte Lösung an.
+
+a. (7,6,5,4,3,2)             b. (7,6,5,3,2,1)          c. (7,6,4,3,2,1)         d. (7,5,4,3,2,1)
+
+Probă scrisă la INFORMATICĂ                                                                Simulare
+
+Limbajul C/C++
+
+Filieră teoretică, profil real, specializare matematică-informatică / matematică-informatică intensiv informatică
+
+Filieră vocațională, profil militar, specializare matematică-informatică
+
+                                        Pagina 1 din 3
+                                      Ministerul Educației și Cercetării
+                             Centrul Național pentru Curriculum și Evaluare
+
+5. In einem Baum mit 7 Knoten, nummeriert von 1 bis 7, der Knoten 3 ist die Wurzel und für jeden mit i
+     (i[1,7]) nummerierten Knoten gilt: bezeichnet man mit F(i) die Anzahl seiner direkten Nachfolger
+     („Kinder“), dann ist F(i)=0, wenn i ein „Blatt” ist, oder F(i)=i-1, sonst. Gebt die maximale Anzahl von
+     „Geschwister” des Knotens 1 an.
+
+a. 1                         b. 2                        c. 3                    d. 4
+
+THEMA II                                                                                      (40 Punkte)
+
+1. Der nebenstehende Algorithmus ist im Pseudocode dargestellt. lese n
+
+Man beschriftet mit a%b den Rest der Teilung der natürlichen Zahl a durch (natürliche Zahl)
+
+die natürliche, von Null verschiedenen Zahl, b und mit [c] den ganzen x0; y0; p1
+
+Teil der reellen Zahl c.                                                         ┌wiederhole
+
+a. Schreibt was nach dem Durchlaufen des Algorithmus angeschrieben │ cn%10; n[n/10]
+                                                                          (6P.) │┌wenn c%2=0 dann
+wird, wenn die Zahl 250326 eingelesen wird.                                       ││ xx*10+c
+
+b. Schreibt zwei Zahlen aus dem Intervall [1000,9999] die eingelesen ││ yc*p+y; pp*10
+werden können, sodass für jede dieser, nach dem Durchlaufen des │└■
+Algorithmus, der Wert 64 angeschrieben wird.                              (6P.) └bis n=0
+
+c. Schreibt das, dem gegebenen Algorithmus, entsprechende C/C++ ┌wenn x<y dann schreibe x
+
+Programm.                                                                 (10P.) │anders schreibe y
+
+d. Schreibt in Pseudocode einen, mit dem gegebenen, äquivalenten └■
+
+Algorithmus und ersetzt die Struktur wiederhole...bis mit einer
+
+kopfgesteuerten Wiederholungsstruktur.                                    (6P.)
+
+2. Ein ungerichteter Graph ohne Zyklen hat 26 Kanten und zwei konnexe Komponenten. Gebt für jede der beiden
+
+Komponenten jeweils ein Beispiel für die Anzahl der Knoten, sowie die Anzahl der Kanten an.                        (6P.)
+
+3. Für einen Prüfungsraum werden folgende spezifische Daten gespeichert: die Anzahl der verfügbaren Plätze
+
+und die Dauer der Prüfung, ausgedrückt in Stunden. Die Variable s speichert die spezifischen Daten für
+
+jede der 10 Räume eines Prüfungszentrums, und die untenstehenden Ausdrücke haben ganzzahlige Werte
+
+und stellen die Anzahl der Plätze des ersten Raumes bzw. die Dauer der Prüfung in diesem Raum dar.
+
+Definiert eine C/C++-Struktur mit der Bezeichnung sala, die das Speichern der Daten für einen Prüfungsraum
+
+ermöglicht, und deklariert entsprechend die Variable s.
+
+s[0].nrLocuri s[0].durata                                                                                          (6P.)
+
+THEMA III                                                                                     (30 Punkte)
+
+1. In einem Lager wird ein Regal mit drei gleich langen Böden und mit den Breiten x, y beziehungsweise z,
+
+montiert. Auf den Regalböden werden nebeneinander würfelförmige Kisten, deren Seitenlänge der Breite des
+
+Regalbodens entspricht gestellt. Im Lager gibt es genügend Kisten von jedem Typ, und das Regal ist nur dann
+
+im Gleichgewicht, wenn jeder Regalboden vollständig mit Kisten belegt ist.
+
+Das Unterprogramm depozit hat drei Parameter, x, y und z, über die es drei natürliche Zahlen aus dem
+
+Intervall [10,100] erhält, die die Breiten der drei Regalböden, in Zentimetern ausgedrückt, darstellen. Das
+
+Unterprogramm gibt eine natürliche Zahl zurück, die die minimale Länge, in Zentimetern ausgedrückt, eines
+
+Regalbodens des ausgeglichenen Regals angibt.
+
+Schreibt die vollständige Definition des C/C++-Unterprogramms.
+
+Beispiel: für x=40, y=20 und z=30, gibt das Unterprogramm den Wert 120 zurück (das
+
+Regal hat drei Böden, jeweils mit einer Länge von 120 cm: der erste kann 3 Kisten mit
+
+einer Seitenlänge von 40 cm enthalten, der zweite 6 Kisten mit einer Seitenlänge von 20
+
+cm und der dritte 4 Kisten mit einer Seitenlänge von 30 cm).                     (10P.)
+
+2. Eine Methode zur Verschlüsselung einer Zahlenfolge basiert sich auf einer Chiffre, die aus mehreren
+     Codes, natürlichen Zahlen, besteht. Bei der Verschlüsselung werden zunächst die Leerzeichen entfernt,
+     danach wird bei jedem Schritt ein Paar betrachtet, das aus einem Buchstaben des Textes und einem Code der
+     Chiffre besteht, dieser Buchstabe wird dann durch denjenigen ersetzt, der durch eine zyklische Verschiebung
+     nach rechts im englischen Alphabet um eine Anzahl von Positionen erhalten wird, die dem Code des jeweiligen
+     Paares entspricht. Das erste Paar besteht aus dem ersten Buchstaben des Textes und dem ersten Code der
+     Chiffre, und auf jedes Paar folgt dasjenige, das aus dem nächsten Buchstaben des Textes von links nach rechts
+     gelesen bzw. aus dem nächsten Code der Chiffre besteht, die zyklisch nach rechts durchlaufen wird, wie im
+     Beispiel.
+     In einem Text von höchstens 100 Zeichen bestehen die Wörter aus Großbuchstaben des englischen Alphabets
+
+     und sind durch ein oder mehrere Leerzeichen getrennt. Das englische Alphabet hat 26 Buchstaben.
+
+Probă scrisă la INFORMATICĂ                                                                   Simulare
+
+Limbajul C/C++
+
+Filieră teoretică, profil real, specializare matematică-informatică / matematică-informatică intensiv informatică
+
+Filieră vocațională, profil militar, specializare matematică-informatică
+
+                                              Pagina 2 din 3
+                                      Ministerul Educației și Cercetării
+                             Centrul Național pentru Curriculum și Evaluare
+
+    Schreibt ein C/C++-Programm, das von der Tastatur drei natürliche Zahlen aus dem Intervall [0,25], einliest,
+
+    die in dieser Reihenfolge die Codes einer Chiffre darstellen, sowie anschließend einen Text des oben
+
+    beschriebenen Typs. Das Programm verändert den Text im Speicher, indem es ihn mit der gegebenen Chiffre
+
+    verschlüsselt, und gibt anschließend den erhaltenen Text auf dem Bildschirm aus.
+
+    Beispiel: Für die Chiffre mit den Codes 3, 1, 6 und den Text PIXEL BINE MAPAT erhält man den Text
+
+    SJDHMHLOKPBVDU (die ersten vier Paare sind P-3, I-1, X-6, E-3).                                                (10P.)
+
+3.  Die Datei bac.txt enthält natürliche Zahlen aus dem Intervall [1,109]: auf der ersten Zeile zwei Zahlen,
+    x und y (x<y), und auf der zweiten Zeile eine Folge von höchstens 106 Zahlen, steigend geordnet und
+
+    durch je ein Leerzeichen getrennt.
+
+    Es ist gefordert, die Anzahl der unterschiedlichen geraden Werte aus der Folge auf der zweiten Zeile der
+
+    Datei anzuschreiben, die sich im Intervall [x,y]befinden. Entwerft einen, in Bezug auf die Laufzeit und des
+
+    benutzten Speichers, effizienten Algorithmus.
+
+    Beispiel: wenn die Datei den 6 11
+
+    nebenstehenden Inhalt hat, wird auf 1 1 1 2 2 3 5 5 5 5 6 6 7 8 10 10 12 15 15 21 21
+
+    dem Bildschirm 3 angeschrieben.
+
+    a. Beschreibt in Umgangssprache den entworfenen Algorithmus und begründet seine Effizienz.                     (2P.)
+
+    b. Schreibt das C/C++ Programm entsprechend dem entworfenen Algorithmus.                                       (8P.)
+
+Probă scrisă la INFORMATICĂ                                                           Simulare
+
+Limbajul C/C++
+
+Filieră teoretică, profil real, specializare matematică-informatică / matematică-informatică intensiv informatică
+
+Filieră vocațională, profil militar, specializare matematică-informatică
+
+                                        Pagina 3 din 3
+

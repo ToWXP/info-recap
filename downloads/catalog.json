@@ -1,0 +1,1454 @@
+[
+ {
+  "year": 2009,
+  "summary": "",
+  "sessions": [
+   {
+    "session": "100 de variante BAC – 2009",
+    "details": "",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2009/100_variante_info_intensiv_c_2009.pdf",
+      "source": "https://subiectebac.ro/info/2009/100_variante_info_intensiv_c_2009.pdf"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "year": 2010,
+  "summary": "",
+  "sessions": [
+   {
+    "session": "Sesiunea de vară",
+    "details": "Iunie–iulie 2010",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2010/Proba_E_d_informatica_C_sp_MI_subiect_08.pdf",
+      "source": "https://subiectebac.ro/info/2010/Proba_E_d_informatica_C_sp_MI_subiect_08.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2010/Proba_E_d_informatica_sp_MI_barem_08.pdf",
+      "source": "https://subiectebac.ro/info/2010/Proba_E_d_informatica_sp_MI_barem_08.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Sesiunea de toamnă",
+    "details": "August 2010",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2010/Proba_E_d_Informatica_C_sp_MI_subiect_10.pdf",
+      "source": "https://subiectebac.ro/info/2010/Proba_E_d_Informatica_C_sp_MI_subiect_10.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2010/Proba_E_d_Informatica_sp_MI_barem_10.pdf",
+      "source": "https://subiectebac.ro/info/2010/Proba_E_d_Informatica_sp_MI_barem_10.pdf"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "year": 2011,
+  "summary": "",
+  "sessions": [
+   {
+    "session": "Sesiunea de vară",
+    "details": "Iunie–iulie 2011 · Varianta extrasă: 9",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2011/proba_e_d_informatica_c_sp_mi_var_09.pdf",
+      "source": "https://subiectebac.ro/info/2011/proba_e_d_informatica_c_sp_mi_var_09.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2011/proba_e_d_informatica_sp_mi_barem_09.pdf",
+      "source": "https://subiectebac.ro/info/2011/proba_e_d_informatica_sp_mi_barem_09.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Sesiunea de toamnă",
+    "details": "August 2011 · Varianta extrasă: 3",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2011/Proba_E_d_Informatica_C_sp_MI_var_03.pdf",
+      "source": "https://subiectebac.ro/info/2011/Proba_E_d_Informatica_C_sp_MI_var_03.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2011/Proba_E_d_Informatica_sp_MI_bar_03.pdf",
+      "source": "https://subiectebac.ro/info/2011/Proba_E_d_Informatica_sp_MI_bar_03.pdf"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "year": 2012,
+  "summary": "",
+  "sessions": [
+   {
+    "session": "Sesiunea de vară",
+    "details": "Iunie–iulie 2012 · Varianta extrasă: 1",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2012/E_d_Informatica_C_sp_MI_var_01_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2012/E_d_Informatica_C_sp_MI_var_01_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2012/E_d_Informatica_sp_MI_bar_01_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2012/E_d_Informatica_sp_MI_bar_01_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Sesiunea de toamnă",
+    "details": "August 2012 · Varianta extrasă: 4",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2012/E_d_Informatica_C_sp_MI_var_04_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2012/E_d_Informatica_C_sp_MI_var_04_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2012/E_d_Informatica_sp_MI_bar_04_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2012/E_d_Informatica_sp_MI_bar_04_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Sesiunea specială",
+    "details": "Pentru olimpici și sportivi de performanță",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2012/subiecte-mai-2012.pdf",
+      "source": "https://subiectebac.ro/info/2012/subiecte-mai-2012.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2012/barem-mai-2012.pdf",
+      "source": "https://subiectebac.ro/info/2012/barem-mai-2012.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Model",
+    "details": "Model oficial pentru BAC 2012",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2012/bac2012_informatica_c_sp_mi_model_subiect.pdf",
+      "source": "https://subiectebac.ro/info/2012/bac2012_informatica_c_sp_mi_model_subiect.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2012/bac2012_informatica_sp_mi_model_barem.pdf",
+      "source": "https://subiectebac.ro/info/2012/bac2012_informatica_sp_mi_model_barem.pdf"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "year": 2013,
+  "summary": "",
+  "sessions": [
+   {
+    "session": "Sesiunea de vară",
+    "details": "Iunie–iulie 2013 · Varianta extrasă: 2",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2013/E_d_Informatica_C_sp_MI_var_02_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2013/E_d_Informatica_C_sp_MI_var_02_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2013/E_d_Informatica_sp_MI_bar_02_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2013/E_d_Informatica_sp_MI_bar_02_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Sesiunea de toamnă",
+    "details": "August 2013 · Varianta extrasă: 6",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2013/E_d_Informatica_C_sp_MI_var_06_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2013/E_d_Informatica_C_sp_MI_var_06_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2013/E_d_Informatica_sp_MI_bar_06_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2013/E_d_Informatica_sp_MI_bar_06_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Sesiunea specială",
+    "details": "Pentru olimpici și sportivi de performanță",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2013/subiecte_mai_2013.pdf",
+      "source": "https://subiectebac.ro/info/2013/subiecte_mai_2013.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2013/barem_mai_2013.pdf",
+      "source": "https://subiectebac.ro/info/2013/barem_mai_2013.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Model",
+    "details": "Model oficial pentru BAC 2013",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2013/bac2013_informatica_c_sp_mi_model_subiect.pdf",
+      "source": "https://subiectebac.ro/info/2013/bac2013_informatica_c_sp_mi_model_subiect.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2013/bac2013_informatica_sp_mi_model_barem.pdf",
+      "source": "https://subiectebac.ro/info/2013/bac2013_informatica_sp_mi_model_barem.pdf"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "year": 2014,
+  "summary": "",
+  "sessions": [
+   {
+    "session": "Sesiunea de vară",
+    "details": "Iunie–iulie 2014 · Varianta extrasă: 4",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2014/E_d_Informatica_C_sp_MI_2014_var_04_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2014/E_d_Informatica_C_sp_MI_2014_var_04_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2014/E_d_Informatica_sp_MI_2014_bar_04_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2014/E_d_Informatica_sp_MI_2014_bar_04_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Sesiunea de toamnă",
+    "details": "August 2014 · Varianta extrasă: 10",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2014/E_d_Informatica_C_sp_MI_2014_var_10_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2014/E_d_Informatica_C_sp_MI_2014_var_10_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2014/E_d_Informatica_sp_MI_2014_bar_10_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2014/E_d_Informatica_sp_MI_2014_bar_10_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Sesiunea specială",
+    "details": "Pentru olimpici și sportivi de performanță · Varianta extrasă: 2",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2014/E_d_Informatica_C_sp_MI_2014_var_02_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2014/E_d_Informatica_C_sp_MI_2014_var_02_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2014/E_d_Informatica_sp_MI_2014_bar_02_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2014/E_d_Informatica_sp_MI_2014_bar_02_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Simulare clasa a XII-a",
+    "details": "Simulare națională 2014",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2014/e_d_xii_informatica_c_sp_mi_2014_var_simulare_lro.pdf",
+      "source": "https://subiectebac.ro/info/2014/e_d_xii_informatica_c_sp_mi_2014_var_simulare_lro.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2014/e_d_xii_informatica_sp_mi_2014_bar_simulare_lro.pdf",
+      "source": "https://subiectebac.ro/info/2014/e_d_xii_informatica_sp_mi_2014_bar_simulare_lro.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Model",
+    "details": "Model oficial pentru BAC 2014",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2014/e_d_informatica_c_sp_mi_model.pdf",
+      "source": "https://subiectebac.ro/info/2014/e_d_informatica_c_sp_mi_model.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2014/e_d_informatica_sp_mi_model_barem.pdf",
+      "source": "https://subiectebac.ro/info/2014/e_d_informatica_sp_mi_model_barem.pdf"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "year": 2015,
+  "summary": "",
+  "sessions": [
+   {
+    "session": "Sesiunea de vară",
+    "details": "Iunie–iulie 2015 · Varianta extrasă: 9",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2015/E_d_informatica_C_sp_MI_2015_var_09_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2015/E_d_informatica_C_sp_MI_2015_var_09_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2015/E_d_Informatica_sp_MI_2015_bar_09_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2015/E_d_Informatica_sp_MI_2015_bar_09_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Sesiunea de toamnă",
+    "details": "August 2015 · Varianta extrasă: 2",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2015/E_d_informatica_C_sp_MI_2015_var_02_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2015/E_d_informatica_C_sp_MI_2015_var_02_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2015/E_d_Informatica_sp_MI_2015_bar_02_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2015/E_d_Informatica_sp_MI_2015_bar_02_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Sesiunea specială",
+    "details": "Pentru olimpici și sportivi de performanță · Varianta extrasă: 5",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2015/E_d_informatica_C_sp_MI_2015_var_05_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2015/E_d_informatica_C_sp_MI_2015_var_05_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2015/E_d_Informatica_sp_MI_2015_bar_05_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2015/E_d_Informatica_sp_MI_2015_bar_05_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Simulare clasa a XII-a",
+    "details": "Simulare națională 2015",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2015/E_d_informatica_C_sp_MI_2015_var_simulare_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2015/E_d_informatica_C_sp_MI_2015_var_simulare_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2015/E_d_informatica_sp_MI_2015_bar_simulare_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2015/E_d_informatica_sp_MI_2015_bar_simulare_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Model",
+    "details": "Model oficial pentru BAC 2015",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2015/E_d_informatica_C_sp_MI_2015_var_model.pdf",
+      "source": "https://subiectebac.ro/info/2015/E_d_informatica_C_sp_MI_2015_var_model.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2015/E_d_informatica_sp_MI_2015_bar_model.pdf",
+      "source": "https://subiectebac.ro/info/2015/E_d_informatica_sp_MI_2015_bar_model.pdf"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "year": 2016,
+  "summary": "",
+  "sessions": [
+   {
+    "session": "Sesiunea de vară",
+    "details": "Iunie–iulie 2016 · Varianta extrasă: 10",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2016/E_d_informatica_C_sp_MI_2016_var_10_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2016/E_d_informatica_C_sp_MI_2016_var_10_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2016/E_d_informatica_sp_MI_2016_bar_10_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2016/E_d_informatica_sp_MI_2016_bar_10_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Sesiunea de toamnă",
+    "details": "August 2016 · Varianta extrasă: 9",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2016/E_d_informatica_C_sp_MI_2016_var_09_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2016/E_d_informatica_C_sp_MI_2016_var_09_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2016/E_d_informatica_sp_MI_2016_bar_09_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2016/E_d_informatica_sp_MI_2016_bar_09_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Sesiunea specială",
+    "details": "Pentru olimpici și sportivi de performanță · Varianta extrasă: 4",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2016/E_d_informatica_C_sp_MI_2016_var_04_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2016/E_d_informatica_C_sp_MI_2016_var_04_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2016/E_d_informatica_sp_MI_2016_bar_04_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2016/E_d_informatica_sp_MI_2016_bar_04_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Simulare clasa a XII-a",
+    "details": "Simulare națională 2016",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2016/e_d_informatica_c_sp_mi_2016_var_simulare_lro.pdf",
+      "source": "https://subiectebac.ro/info/2016/e_d_informatica_c_sp_mi_2016_var_simulare_lro.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2016/e_d_informatica_sp_mi_2016_bar_simulare_lro.pdf",
+      "source": "https://subiectebac.ro/info/2016/e_d_informatica_sp_mi_2016_bar_simulare_lro.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Model",
+    "details": "Model oficial pentru BAC 2016",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2016/e_d_informatica_c_sp_mi_2016_var_model_lro.pdf",
+      "source": "https://subiectebac.ro/info/2016/e_d_informatica_c_sp_mi_2016_var_model_lro.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2016/e_d_informatica_sp_mi_bar_model_lro.pdf",
+      "source": "https://subiectebac.ro/info/2016/e_d_informatica_sp_mi_bar_model_lro.pdf"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "year": 2017,
+  "summary": "",
+  "sessions": [
+   {
+    "session": "Sesiunea de vară",
+    "details": "Iunie–iulie 2017 · Varianta extrasă: 4",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2017/E_d_Informatica_C_sp_MI_2017_var_04_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2017/E_d_Informatica_C_sp_MI_2017_var_04_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2017/E_d_Informatica_sp_MI_2017_bar_04_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2017/E_d_Informatica_sp_MI_2017_bar_04_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Sesiunea de toamnă",
+    "details": "August 2017 · Varianta extrasă: 7",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2017/E_d_Informatica_C_sp_MI_2017_var_07_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2017/E_d_Informatica_C_sp_MI_2017_var_07_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2017/E_d_Informatica_sp_MI_2017_bar_07_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2017/E_d_Informatica_sp_MI_2017_bar_07_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Sesiunea specială",
+    "details": "Pentru olimpici și sportivi de performanță · Varianta extrasă: 3",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2017/E_d_Informatica_C_sp_MI_2017_var_03_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2017/E_d_Informatica_C_sp_MI_2017_var_03_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2017/E_d_Informatica_sp_MI_2017_bar_03_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2017/E_d_Informatica_sp_MI_2017_bar_03_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Simulare clasa a XII-a",
+    "details": "Simulare națională 2017",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2017/e_d_informatica_c_sp_mi_2017_var_simulare_lro.pdf",
+      "source": "https://subiectebac.ro/info/2017/e_d_informatica_c_sp_mi_2017_var_simulare_lro.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2017/e_d_informatica_sp_mi_2017_bar_simulare_lro.pdf",
+      "source": "https://subiectebac.ro/info/2017/e_d_informatica_sp_mi_2017_bar_simulare_lro.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Model",
+    "details": "Model oficial pentru BAC 2017",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2017/e_d_informatica_c_sp_mi_2017_var_model.pdf",
+      "source": "https://subiectebac.ro/info/2017/e_d_informatica_c_sp_mi_2017_var_model.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2017/e_d_informatica_sp_mi_2017_bar_model.pdf",
+      "source": "https://subiectebac.ro/info/2017/e_d_informatica_sp_mi_2017_bar_model.pdf"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "year": 2018,
+  "summary": "",
+  "sessions": [
+   {
+    "session": "Sesiunea de vară",
+    "details": "Iunie–iulie 2018 · Varianta extrasă: 2",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2018/E_d_Informatica_C_sp_MI_2018_var_02_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2018/E_d_Informatica_C_sp_MI_2018_var_02_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2018/E_d_Informatica_sp_MI_2018_bar_02_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2018/E_d_Informatica_sp_MI_2018_bar_02_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Sesiunea de toamnă",
+    "details": "August 2018 · Varianta extrasă: 1",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2018/E_d_Informatica_C_sp_MI_2018_var_01_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2018/E_d_Informatica_C_sp_MI_2018_var_01_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2018/E_d_Informatica_sp_MI_2018_bar_01_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2018/E_d_Informatica_sp_MI_2018_bar_01_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Sesiunea specială",
+    "details": "Pentru olimpici și sportivi de performanță · Varianta extrasă: 9",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2018/E_d_Informatica_C_sp_MI_2018_var_09_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2018/E_d_Informatica_C_sp_MI_2018_var_09_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2018/E_d_Informatica_sp_MI_2018_bar_09_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2018/E_d_Informatica_sp_MI_2018_bar_09_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Simulare clasa a XII-a",
+    "details": "Simulare națională 2018",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2018/E_d_Informatica_2018_C_sp_MI_var_simulare_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2018/E_d_Informatica_2018_C_sp_MI_var_simulare_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2018/E_d_Informatica_2018_sp_MI_bar_simulare_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2018/E_d_Informatica_2018_sp_MI_bar_simulare_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Model",
+    "details": "Model oficial pentru BAC 2018",
+    "docs": [
+     {
+      "label": "Subiect C/C++",
+      "file": "pdf/2018/E_d_Informatica_2018_C_sp_MI_var_model.pdf",
+      "source": "https://subiectebac.ro/info/2018/E_d_Informatica_2018_C_sp_MI_var_model.pdf"
+     },
+     {
+      "label": "Subiect Pascal",
+      "file": "pdf/2018/E_d_Informatica_2018_Pascal_sp_MI_var_model.pdf",
+      "source": "https://subiectebac.ro/info/2018/E_d_Informatica_2018_Pascal_sp_MI_var_model.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2018/E_d_Informatica_2018_sp_MI_bar_model.pdf",
+      "source": "https://subiectebac.ro/info/2018/E_d_Informatica_2018_sp_MI_bar_model.pdf"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "year": 2019,
+  "summary": "",
+  "sessions": [
+   {
+    "session": "Sesiunea de vară",
+    "details": "Iunie–iulie 2019 · Varianta extrasă: 4",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2019/E_d_Informatica_2019_sp_MI_C_var_04_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2019/E_d_Informatica_2019_sp_MI_C_var_04_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2019/E_d_Informatica_2019_sp_MI_bar_04_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2019/E_d_Informatica_2019_sp_MI_bar_04_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Sesiunea de toamnă",
+    "details": "August 2019 · Varianta extrasă: 2",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2019/E_d_Informatica_2019_sp_MI_C_var_02_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2019/E_d_Informatica_2019_sp_MI_C_var_02_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2019/E_d_Informatica_2019_sp_MI_bar_02_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2019/E_d_Informatica_2019_sp_MI_bar_02_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Sesiunea specială",
+    "details": "Pentru olimpici și sportivi de performanță · Varianta extrasă: 1",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2019/E_d_Informatica_2019_sp_MI_C_var_01_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2019/E_d_Informatica_2019_sp_MI_C_var_01_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2019/E_d_Informatica_2019_sp_MI_bar_01_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2019/E_d_Informatica_2019_sp_MI_bar_01_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Simulare clasa a XII-a",
+    "details": "Simulare națională 2019",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2019/E_d_Informatica_2019_sp_MI_C_var_simulare_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2019/E_d_Informatica_2019_sp_MI_C_var_simulare_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2019/E_d_Informatica_2019_sp_MI_bar_simulare_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2019/E_d_Informatica_2019_sp_MI_bar_simulare_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Model",
+    "details": "Model oficial pentru BAC 2019",
+    "docs": [
+     {
+      "label": "Subiect C/C++",
+      "file": "pdf/2019/E_d_Informatica_2019_sp_MI_C_var_model_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2019/E_d_Informatica_2019_sp_MI_C_var_model_LRO.pdf"
+     },
+     {
+      "label": "Subiect Pascal",
+      "file": "pdf/2019/E_d_Informatica_2019_sp_MI_Pascal_var_model_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2019/E_d_Informatica_2019_sp_MI_Pascal_var_model_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2019/E_d_Informatica_2019_sp_MI_bar_model_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2019/E_d_Informatica_2019_sp_MI_bar_model_LRO.pdf"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "year": 2020,
+  "summary": "",
+  "sessions": [
+   {
+    "session": "Sesiunea de vară",
+    "details": "Iunie–iulie 2020 · Varianta extrasă: 6",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2020/E_d_Informatica_2020_sp_MI_C_var_06_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2020/E_d_Informatica_2020_sp_MI_C_var_06_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2020/E_d_Informatica_2020_sp_MI_bar_06.pdf",
+      "source": "https://subiectebac.ro/info/2020/E_d_Informatica_2020_sp_MI_bar_06.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Sesiunea de toamnă",
+    "details": "August 2020 · Varianta extrasă: 5",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2020/E_d_Informatica_2020_sp_MI_C_var_05_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2020/E_d_Informatica_2020_sp_MI_C_var_05_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2020/E_d_Informatica_2020_sp_MI_bar_05.pdf",
+      "source": "https://subiectebac.ro/info/2020/E_d_Informatica_2020_sp_MI_bar_05.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Sesiunea specială",
+    "details": "Pentru olimpici și sportivi de performanță · Varianta extrasă: 2",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2020/E_d_Informatica_2020_sp_MI_C_var_02_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2020/E_d_Informatica_2020_sp_MI_C_var_02_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2020/E_d_Informatica_2020_sp_MI_bar_02_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2020/E_d_Informatica_2020_sp_MI_bar_02_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Model",
+    "details": "Model oficial pentru BAC 2020",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2020/E_d_Informatica_2020_sp_MI_C_var_model_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2020/E_d_Informatica_2020_sp_MI_C_var_model_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2020/E_d_Informatica_2020_sp_MI_bar_model_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2020/E_d_Informatica_2020_sp_MI_bar_model_LRO.pdf"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "year": 2021,
+  "summary": "",
+  "sessions": [
+   {
+    "session": "Sesiunea de vară",
+    "details": "Iunie–iulie 2021 · Varianta extrasă: 1",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2021/E_d_Informatica_2021_sp_MI_C_var_01_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2021/E_d_Informatica_2021_sp_MI_C_var_01_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2021/E_d_Informatica_2021_sp_MI_bar_01_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2021/E_d_Informatica_2021_sp_MI_bar_01_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Sesiunea de toamnă",
+    "details": "August 2021 · Varianta extrasă: 4",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2021/E_d_Informatica_2021_sp_MI_C_var_04_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2021/E_d_Informatica_2021_sp_MI_C_var_04_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2021/E_d_Informatica_2021_sp_MI_bar_04_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2021/E_d_Informatica_2021_sp_MI_bar_04_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Sesiunea specială",
+    "details": "Pentru olimpici și sportivi de performanță · Varianta extrasă: 7",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2021/E_d_Informatica_2021_sp_MI_C_var_07.pdf",
+      "source": "https://subiectebac.ro/info/2021/E_d_Informatica_2021_sp_MI_C_var_07.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2021/E_d_Informatica_2021_sp_MI_bar_07.pdf",
+      "source": "https://subiectebac.ro/info/2021/E_d_Informatica_2021_sp_MI_bar_07.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Simulare clasa a XII-a",
+    "details": "Simulare națională 2021",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2021/E_d_Informatica_2021_sp_MI_C_var_Simulare_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2021/E_d_Informatica_2021_sp_MI_C_var_Simulare_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2021/E_d_Informatica_2021_sp_MI_bar_Simulare_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2021/E_d_Informatica_2021_sp_MI_bar_Simulare_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Model",
+    "details": "Model oficial pentru BAC 2021",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2021/E_d_Informatica_2021_sp_MI_C_var_model.pdf",
+      "source": "https://subiectebac.ro/info/2021/E_d_Informatica_2021_sp_MI_C_var_model.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2021/E_d_Informatica_2021_sp_MI_bar_model.pdf",
+      "source": "https://subiectebac.ro/info/2021/E_d_Informatica_2021_sp_MI_bar_model.pdf"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "year": 2022,
+  "summary": "",
+  "sessions": [
+   {
+    "session": "Sesiunea de vară",
+    "details": "Iunie–iulie 2022 · Varianta extrasă: 1",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2022/E_d_informatica_2022_sp_MI_C_var_01_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2022/E_d_informatica_2022_sp_MI_C_var_01_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2022/E_d_Informatica_2022_sp_MI_bar_01_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2022/E_d_Informatica_2022_sp_MI_bar_01_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Sesiunea de toamnă",
+    "details": "August 2022 · Varianta extrasă: 5",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2022/E_d_informatica_2022_sp_MI_C_var_05_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2022/E_d_informatica_2022_sp_MI_C_var_05_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2022/E_d_Informatica_2022_sp_MI_bar_05_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2022/E_d_Informatica_2022_sp_MI_bar_05_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Sesiunea specială",
+    "details": "Pentru olimpici și sportivi de performanță · Varianta extrasă: 4",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2022/E_d_informatica_2022_sp_MI_C_var_04_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2022/E_d_informatica_2022_sp_MI_C_var_04_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2022/E_d_Informatica_2022_sp_MI_bar_04_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2022/E_d_Informatica_2022_sp_MI_bar_04_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Simulare clasa a XII-a",
+    "details": "Simulare națională 2022",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2022/E_d_informatica_2022_sp_MI_C_var_simulare_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2022/E_d_informatica_2022_sp_MI_C_var_simulare_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2022/E_d_informatica_2022_sp_MI_bar_simulare_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2022/E_d_informatica_2022_sp_MI_bar_simulare_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Model",
+    "details": "Model oficial pentru BAC 2022",
+    "docs": [
+     {
+      "label": "Subiect C/C++",
+      "file": "pdf/2022/E_d_informatica_2022_sp_MI_C_var_model.pdf",
+      "source": "https://subiectebac.ro/info/2022/E_d_informatica_2022_sp_MI_C_var_model.pdf"
+     },
+     {
+      "label": "Subiect Pascal",
+      "file": "pdf/2022/E_d_informatica_2022_sp_MI_Pascal_var_model.pdf",
+      "source": "https://subiectebac.ro/info/2022/E_d_informatica_2022_sp_MI_Pascal_var_model.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2022/E_d_Informatica_2022_sp_MI_bar_model.pdf",
+      "source": "https://subiectebac.ro/info/2022/E_d_Informatica_2022_sp_MI_bar_model.pdf"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "year": 2023,
+  "summary": "",
+  "sessions": [
+   {
+    "session": "Sesiunea de vară",
+    "details": "Iunie–iulie 2023 · Varianta extrasă: 5",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2023/E_d_Informatica_2023_sp_MI_C_var_05_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2023/E_d_Informatica_2023_sp_MI_C_var_05_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2023/E_d_Informatica_2023_sp_MI_bar_05_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2023/E_d_Informatica_2023_sp_MI_bar_05_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Sesiunea de toamnă",
+    "details": "August 2023 · Varianta extrasă: 7",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2023/E_d_Informatica_2023_sp_MI_C_var_07_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2023/E_d_Informatica_2023_sp_MI_C_var_07_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2023/E_d_Informatica_2023_sp_MI_bar_07_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2023/E_d_Informatica_2023_sp_MI_bar_07_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Sesiunea specială",
+    "details": "Pentru olimpici și sportivi de performanță · Varianta extrasă: 6",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2023/E_d_Informatica_2023_sp_MI_C_var_06_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2023/E_d_Informatica_2023_sp_MI_C_var_06_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2023/E_d_Informatica_2023_sp_MI_bar_06_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2023/E_d_Informatica_2023_sp_MI_bar_06_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Simulare clasa a XII-a",
+    "details": "Simulare națională 2023",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2023/E_d_Informatica_2023_sp_MI_C_var_simulare_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2023/E_d_Informatica_2023_sp_MI_C_var_simulare_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2023/E_d_Informatica_2023_sp_MI_bar_simulare_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2023/E_d_Informatica_2023_sp_MI_bar_simulare_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Model",
+    "details": "Model oficial pentru BAC 2023",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2023/E_D_Informatica_2023_sp_MI_C_var_model.pdf",
+      "source": "https://subiectebac.ro/info/2023/E_D_Informatica_2023_sp_MI_C_var_model.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2023/E_D_Informatica_2023_sp_MI_bar_model.pdf",
+      "source": "https://subiectebac.ro/info/2023/E_D_Informatica_2023_sp_MI_bar_model.pdf"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "year": 2024,
+  "summary": "La Informatică, în sesiunea de vară a BAC 2024 s-a dat varianta 3. La Mate-Info, Subiectul I a avut itemi cu răspuns unic despre o expresie C/C++, un subprogram dat, permutări generate prin metoda backtracking, o structură și un graf neorientat. La Subiectul al II-lea ai lucrat cu un algoritm în pseudocod, un arbore dat prin vectorul de „tați” și un tablou bidimensional. Subiectul al III-lea a cerut subprogramul majImp pentru numere „major impar”, prelucrarea unui text și o problemă despre marcajele unui traseu montan, cu date din fișierul bac.txt, rezolvată printr-un algoritm eficient. La Științe ale naturii ai avut căutarea binară, interclasarea a două tablouri, numărul major impar scris în pseudocod și aceeași problemă despre traseul montan.",
+  "sessions": [
+   {
+    "session": "Sesiunea de vară",
+    "details": "Iunie–iulie 2024 · Varianta extrasă: 3",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2024/E_d_Informatica_2024_sp_MI_C_var_03_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2024/E_d_Informatica_2024_sp_MI_C_var_03_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2024/E_d_Informatica_2024_sp_MI_bar_03_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2024/E_d_Informatica_2024_sp_MI_bar_03_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Sesiunea de toamnă",
+    "details": "August 2024 · Varianta extrasă: 8",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2024/E_d_Informatica_2024_sp_MI_C_var_08_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2024/E_d_Informatica_2024_sp_MI_C_var_08_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2024/E_d_Informatica_2024_sp_MI_bar_08_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2024/E_d_Informatica_2024_sp_MI_bar_08_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Sesiunea specială",
+    "details": "Pentru olimpici și sportivi de performanță · Varianta extrasă: 4",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2024/E_d_Informatica_2024_sp_MI_C_var_04_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2024/E_d_Informatica_2024_sp_MI_C_var_04_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2024/E_d_Informatica_2024_sp_MI_bar_04_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2024/E_d_Informatica_2024_sp_MI_bar_04_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Simulare clasa a XII-a",
+    "details": "Simulare națională 2024",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2024/E_d_Informatica_2024_MI_C_var_simulare_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2024/E_d_Informatica_2024_MI_C_var_simulare_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2024/E_d_Informatica_2024_MI_bar_simulare_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2024/E_d_Informatica_2024_MI_bar_simulare_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Model",
+    "details": "Model oficial pentru BAC 2024",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2024/E_D_Informatica_2024_sp_MI_C_var_model.pdf",
+      "source": "https://subiectebac.ro/info/2024/E_D_Informatica_2024_sp_MI_C_var_model.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2024/E_D_Informatica_2024_sp_MI_bar_model.pdf",
+      "source": "https://subiectebac.ro/info/2024/E_D_Informatica_2024_sp_MI_bar_model.pdf"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "year": 2025,
+  "summary": "La Informatică, în sesiunea de vară a BAC 2025 s-a dat varianta 1. La Mate-Info, Subiectul I a avut itemi cu răspuns unic despre o expresie C/C++, un subprogram dat, declararea unui tablou bidimensional, coduri generate prin metoda backtracking și un graf orientat fără circuite. La Subiectul al II-lea ai lucrat cu un algoritm în pseudocod, un graf neorientat și o variabilă care memorează date despre un tip de prăjitură. Subiectul al III-lea a cerut subprogramul ascendent, un cuvânt semioglindit și o problemă despre muzee virtuale, cu date din fișierul text bac.in, rezolvată printr-un algoritm eficient. La Științe ale naturii ai avut căutarea binară, interclasarea a două tablouri, numerele ascendente scrise în pseudocod, un șir semioglindit și aceeași problemă despre muzee virtuale.",
+  "sessions": [
+   {
+    "session": "Sesiunea de vară",
+    "details": "Iunie 2025 · Varianta extrasă: 1",
+    "docs": [
+     {
+      "label": "Subiect C/C++",
+      "file": "pdf/2025/E_d_Informatica_2025_sp_MI_C_var_01_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2025/E_d_Informatica_2025_sp_MI_C_var_01_LRO.pdf"
+     },
+     {
+      "label": "Subiect Pascal",
+      "file": "pdf/2025/E_d_Informatica_2025_sp_MI_Pascal_var_01_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2025/E_d_Informatica_2025_sp_MI_Pascal_var_01_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2025/E_d_informatica_2025_sp_MI_bar_01_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2025/E_d_informatica_2025_sp_MI_bar_01_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Sesiunea de vară – rezervă",
+    "details": "Subiect de rezervă al sesiunii din vară · Varianta extrasă: 7",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2025/E_d_Informatica_2025_sp_MI_C_var_07_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2025/E_d_Informatica_2025_sp_MI_C_var_07_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2025/E_d_informatica_2025_sp_MI_bar_07_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2025/E_d_informatica_2025_sp_MI_bar_07_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Sesiunea de toamnă",
+    "details": "August 2025 · Varianta extrasă: 4",
+    "docs": [
+     {
+      "label": "Subiect C/C++",
+      "file": "pdf/2025/E_d_Informatica_2025_sp_MI_C_var_04_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2025/E_d_Informatica_2025_sp_MI_C_var_04_LRO.pdf"
+     },
+     {
+      "label": "Subiect Pascal",
+      "file": "pdf/2025/E_d_Informatica_2025_sp_MI_Pascal_var_04_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2025/E_d_Informatica_2025_sp_MI_Pascal_var_04_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2025/E_d_informatica_2025_sp_MI_bar_04_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2025/E_d_informatica_2025_sp_MI_bar_04_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Sesiunea specială",
+    "details": "Pentru olimpici și sportivi de performanță · Varianta extrasă: 6",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2025/E_d_Informatica_2025_sp_MI_C_var_06_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2025/E_d_Informatica_2025_sp_MI_C_var_06_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2025/E_d_informatica_2025_sp_MI_bar_06_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2025/E_d_informatica_2025_sp_MI_bar_06_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Simulare",
+    "details": "Simulare națională 2025",
+    "docs": [
+     {
+      "label": "Subiect C/C++",
+      "file": "pdf/2025/E_d_Informatica_2025_sp_MI_C_var_Simulare_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2025/E_d_Informatica_2025_sp_MI_C_var_Simulare_LRO.pdf"
+     },
+     {
+      "label": "Subiect Pascal",
+      "file": "pdf/2025/E_d_Informatica_2025_sp_MI_Pascal_var_Simulare_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2025/E_d_Informatica_2025_sp_MI_Pascal_var_Simulare_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2025/E_d_Informatica_2025_sp_MI_bar_Simulare_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2025/E_d_Informatica_2025_sp_MI_bar_Simulare_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Model",
+    "details": "Model oficial pentru BAC 2025",
+    "docs": [
+     {
+      "label": "Subiect",
+      "file": "pdf/2025/E_d_informatica_2025_sp_MI_C_var_model.pdf",
+      "source": "https://subiectebac.ro/info/2025/E_d_informatica_2025_sp_MI_C_var_model.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2025/E_d_informatica_2025_sp_MI_bar_model.pdf",
+      "source": "https://subiectebac.ro/info/2025/E_d_informatica_2025_sp_MI_bar_model.pdf"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "year": 2026,
+  "summary": "La Informatică, în sesiunea de vară a BAC 2026 s-a dat varianta 3. La Mate-Info, Subiectul I a avut itemi cu răspuns unic despre o expresie C/C++, un subprogram incomplet definit, o structură pentru o progresie, un graf orientat și un graf neorientat. La Subiectul al II-lea ai lucrat cu un algoritm în pseudocod, seturi generate prin metoda backtracking și un tablou bidimensional. Subiectul al III-lea a cerut subprogramul ImparPar, legat de numărul uniform asociat unei valori, un program care prelucrează un cuvânt și o problemă despre rezultatele la concursuri de șah și de go, cu date din fișierul bac.txt. La Științe ale naturii ai avut interclasarea a două tablouri, căutarea binară, o progresie aritmetică, numărul uniform scris în pseudocod și aceeași problemă cu fișierul bac.txt.",
+  "sessions": [
+   {
+    "session": "Sesiunea de vară",
+    "details": "Iunie–iulie 2026 · Varianta extrasă: 3",
+    "docs": [
+     {
+      "label": "Subiect C/C++",
+      "file": "pdf/2026/E_d_Informatica_2026_sp_MI_C_var_03_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2026/E_d_Informatica_2026_sp_MI_C_var_03_LRO.pdf"
+     },
+     {
+      "label": "Subiect Pascal",
+      "file": "pdf/2026/E_d_Informatica_2026_sp_MI_Pascal_var_03_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2026/E_d_Informatica_2026_sp_MI_Pascal_var_03_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2026/E_d_Informatica_2026_sp_MI_bar_03_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2026/E_d_Informatica_2026_sp_MI_bar_03_LRO.pdf"
+     },
+     {
+      "label": "🌐 lb. maghiară (C/C++)",
+      "file": "pdf/2026/E_d_Informatica_2026_sp_MI_C_var_03_LMA.pdf",
+      "source": "https://subiectebac.ro/info/2026/E_d_Informatica_2026_sp_MI_C_var_03_LMA.pdf"
+     },
+     {
+      "label": "🌐 lb. germană (C/C++)",
+      "file": "pdf/2026/E_d_Informatica_2026_sp_MI_C_var_03_LGE.pdf",
+      "source": "https://subiectebac.ro/info/2026/E_d_Informatica_2026_sp_MI_C_var_03_LGE.pdf"
+     },
+     {
+      "label": "🌐 lb. maghiară (Pascal)",
+      "file": "pdf/2026/E_d_Informatica_2026_sp_MI_Pascal_var_03_LMA.pdf",
+      "source": "https://subiectebac.ro/info/2026/E_d_Informatica_2026_sp_MI_Pascal_var_03_LMA.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Sesiunea de vară – rezervă",
+    "details": "Subiect de rezervă al sesiunii din vară · Varianta extrasă: 5",
+    "docs": [
+     {
+      "label": "Subiect C/C++",
+      "file": "pdf/2026/E_d_Informatica_2026_sp_MI_C_var_05_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2026/E_d_Informatica_2026_sp_MI_C_var_05_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2026/E_d_Informatica_2026_sp_MI_bar_05_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2026/E_d_Informatica_2026_sp_MI_bar_05_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Sesiunea de toamnă",
+    "details": "August 2026 · Varianta extrasă: 1",
+    "docs": [
+     {
+      "label": "Subiect C/C++",
+      "file": "pdf/2026/E_d_Informatica_2026_sp_MI_C_var_01_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2026/E_d_Informatica_2026_sp_MI_C_var_01_LRO.pdf"
+     },
+     {
+      "label": "Subiect Pascal",
+      "file": "pdf/2026/E_d_Informatica_2026_sp_MI_Pascal_var_01_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2026/E_d_Informatica_2026_sp_MI_Pascal_var_01_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2026/E_d_Informatica_2026_sp_MI_bar_01_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2026/E_d_Informatica_2026_sp_MI_bar_01_LRO.pdf"
+     },
+     {
+      "label": "🌐 lb. maghiară (C/C++)",
+      "file": "pdf/2026/E_d_Informatica_2026_sp_MI_C_var_01_LMA.pdf",
+      "source": "https://subiectebac.ro/info/2026/E_d_Informatica_2026_sp_MI_C_var_01_LMA.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Sesiunea specială",
+    "details": "Pentru olimpici și sportivi de performanță · Varianta extrasă: 4",
+    "docs": [
+     {
+      "label": "Subiect C/C++",
+      "file": "pdf/2026/E_d_Informatica_2026_sp_MI_C_var_04_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2026/E_d_Informatica_2026_sp_MI_C_var_04_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2026/E_d_informatica_2026_sp_MI_bar_04_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2026/E_d_informatica_2026_sp_MI_bar_04_LRO.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Simulare",
+    "details": "Simulare națională 2026",
+    "docs": [
+     {
+      "label": "Subiect C/C++",
+      "file": "pdf/2026/E_d_Informatica_2026_sp_MI_C_var_simulare_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2026/E_d_Informatica_2026_sp_MI_C_var_simulare_LRO.pdf"
+     },
+     {
+      "label": "Subiect Pascal",
+      "file": "pdf/2026/E_d_Informatica_2026_sp_MI_Pascal_var_simulare_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2026/E_d_Informatica_2026_sp_MI_Pascal_var_simulare_LRO.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2026/E_d_Informatica_2026_sp_MI_bar_simulare_LRO.pdf",
+      "source": "https://subiectebac.ro/info/2026/E_d_Informatica_2026_sp_MI_bar_simulare_LRO.pdf"
+     },
+     {
+      "label": "🌐 lb. maghiară (C/C++)",
+      "file": "pdf/2026/E_d_Informatica_2026_sp_MI_C_var_simulare_LMA.pdf",
+      "source": "https://subiectebac.ro/info/2026/E_d_Informatica_2026_sp_MI_C_var_simulare_LMA.pdf"
+     },
+     {
+      "label": "🌐 lb. germană (C/C++)",
+      "file": "pdf/2026/E_d_Informatica_2026_sp_MI_C_var_simulare_LGE.pdf",
+      "source": "https://subiectebac.ro/info/2026/E_d_Informatica_2026_sp_MI_C_var_simulare_LGE.pdf"
+     },
+     {
+      "label": "🌐 lb. maghiară (Pascal)",
+      "file": "pdf/2026/E_d_Informatica_2026_sp_MI_Pascal_var_simulare_LMA.pdf",
+      "source": "https://subiectebac.ro/info/2026/E_d_Informatica_2026_sp_MI_Pascal_var_simulare_LMA.pdf"
+     }
+    ]
+   },
+   {
+    "session": "Model",
+    "details": "Model oficial pentru BAC 2026",
+    "docs": [
+     {
+      "label": "Subiect C/C++",
+      "file": "pdf/2026/E_d_informatica_2026_sp_MI_C_var_model.pdf",
+      "source": "https://subiectebac.ro/info/2026/E_d_informatica_2026_sp_MI_C_var_model.pdf"
+     },
+     {
+      "label": "Subiect Pascal",
+      "file": "pdf/2026/E_d_informatica_2026_sp_MI_Pascal_var_model.pdf",
+      "source": "https://subiectebac.ro/info/2026/E_d_informatica_2026_sp_MI_Pascal_var_model.pdf"
+     },
+     {
+      "label": "Barem",
+      "file": "pdf/2026/E_d_informatica_2026_sp_MI_bar_model.pdf",
+      "source": "https://subiectebac.ro/info/2026/E_d_informatica_2026_sp_MI_bar_model.pdf"
+     }
+    ]
+   }
+  ]
+ }
+]

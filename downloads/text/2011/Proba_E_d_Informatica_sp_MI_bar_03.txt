@@ -1,0 +1,185 @@
+                             Ministerul EducaŃiei, Cercetării, Tineretului şi Sportului
+                                    Centrul NaŃional de Evaluare şi Examinare
+
+                                Examenul de bacalaureat 2011
+                                             Proba E. d)
+
+                                Proba scrisă la INFORMATICĂ
+
+                              BAREM DE EVALUARE ŞI DE NOTARE
+                             (comun pentru limbajele C/C++ şi Pascal)
+
+                                                                                                                    Varianta 3
+
+Filiera teoretică, profilul real, specializările: matematică – informatică
+                                                                matematică – informatică intensiv informatică
+
+Filiera vocaŃională, profilul militar, specializarea matematică – informatică
+
+• Se punctează oricare alte modalităŃi de rezolvare corectă a cerinŃelor.
+• Nu se acordă punctaje intermediare, altele decât cele precizate explicit prin barem. Nu se
+acordă fracŃiuni de punct.
+• Se acordă 10 puncte din oficiu. Nota finală se calculează prin împărŃirea punctajului total
+acordat pentru lucrare la 10.
+
+• În programele cerute, datele de intrare se consideră corecte, validarea acestora nefiind
+necesară.
+• Utilizarea unui tip de date care depăşeşte domeniul de valori precizat în enunŃ este acceptată
+dacă acest lucru nu afectează corectitudinea în funcŃionarea programului.
+
+• Se vor lua în considerare atât implementările concepute pentru compilatoare pe 16 biŃi, cât şi
+cele pentru compilatoare pe 32 de biŃi.
+
+SUBIECTUL I                     (11,97),                                                   (30 de puncte)
+1. d                            (98,12),      4p.
+2. a. 200                                     6p.
+                                              6p. Se acordă
+    b. (10,96), (96,10),
+                                                     -numai 2p. dacă a fost menŃionată o singură
+         (97,11), (12,98),                           pereche corectă;
+                                                     -numai 3p. dacă au fost menŃionate doar
+         (13,99), (99,13)                            două sau trei perechi corecte;
+                                                     -numai 4p. dacă au fost menŃionate doar
+c. Pentru algoritm pseudocod corect                  patru sau cinci perechi corecte;
+    -echivalenŃa prelucrării realizate prin          -numai 5p. dacă au fost menŃionate doar şase
+    structura repetitivă, conform cerinŃei           sau şapte perechi corecte.
+    -corectitudine globală                    4p. Dintre soluŃiile posibile, propunem:
+                                                     citeşte n,m
+d. Pentru program corect                      3p. dacă n<m atunci n↔m
+                                              1p. scrie n-m
+-declararea corectă a tuturor                        sau
+                                                     citeşte n,m
+variabilelor                                         scrie |n-m|
+                                             10p.
+-citire corectă
+                                              1p.
+-scriere corectă                              1p.
+                                              1p.
+-instrucŃiune de decizie corectă              2p.
+
+-instrucŃiune repetitivă cu test iniŃial      2p.
+                                              2p.
+corectă
+                                              1p.
+-atribuiri corecte
+
+-corectitudinea                 globală  a
+programului1)
+
+Probă scrisă la Informatică                                                              Varianta 3
+
+Filiera teoretică, profilul real, specializările matematică – informatică, matematică – informatică intensiv informatică
+
+Filiera vocaŃională, profilul militar, specializarea matematică – informatică
+
+Barem de evaluare şi de notare
+
+                                             1
+                             Ministerul EducaŃiei, Cercetării, Tineretului şi Sportului
+                                    Centrul NaŃional de Evaluare şi Examinare
+
+SUBIECTUL al II-lea                                                                      (30 de puncte)
+
+1. c                                              4p.
+
+2. a                                              4p.
+
+3. Pentru răspuns corect                             6p. (*) Pentru limbajul C/C++ se acceptă definiŃii ca:
+    -definirea câmpurilor înregistrării           3x1p. struct CARTE {…};
+
+-definire principial corectă a tipului de date          sau
+cerut (*)                                         1p. typedef struct {…} CARTE;
+
+-declarare corectă a variabilei                   2p. etc.
+
+4. Răspuns corect: bAcAlAUrEAt                    6p. Se acordă doar 3p. pentru răspuns parŃial
+
+                                                         corect.
+
+5. Pentru program corect                          10p. (*) O soluŃie posibilă este transpunerea în
+
+-declararea corectă a tuturor variabilelor               limbaj de programare a secvenŃei:
+
+(tablou şi variabile simple)                      2x1p. ┌pentru i n,1,-1 execută
+
+-citirea corectă a datelor                        1p. │┌pentru j m,1,-1 execută
+
+-memorarea valorilor 1 pe ultima linie şi                ││┌dacă i=n sau j=m atunci Ai,j 1
+
+respectiv ultima coloană (*)                      2x1p. │││ altfel Ai,j (Ai,j+1+Ai+1,j)%10
+
+-memorarea valorilor calculate conform                   ││└■
+
+cerinŃei (*)                                      2p. │└■
+
+-afişarea matricei în formatul cerut              2p. └■
+-corectitudinea globală a programului1)           1p.
+
+SUBIECTUL al III-lea                                                                     (30 de puncte)
+
+1. b                                              4p.
+
+2. Răspuns corect: *12345*123*1**** 6p. Se acordă doar 3p. pentru un răspuns parŃial
+
+                                                         corect care începe cu secvenŃa
+
+                                                         *12345*123*1.
+
+3. Pentru subprogram corect                       10p.
+
+      -structură antet principial corectă         1p.
+
+      -declarare corectă a parametrilor (de
+
+      tip tablou şi date simple)                  2x1p.
+
+      -declarare variabile locale                 1p.
+
+      -algoritm principial corect de determinare
+
+      a unui element al intersecŃiei              2p.
+
+      -determinare a numărului cerut              2p.
+
+      -returnare rezultat                         1p.
+      -corectitudine globală a subprogramului1) 1p.
+
+4. a. Pentru răspuns corect                       4p. (*) Se acordă punctajul chiar dacă algoritmul
+
+      -coerenŃa explicării algoritmului (*)       2p. ales nu este eficient.
+
+      -explicarea unor elemente de eficienŃă din
+
+      punct de vedere al timpului de executare 2p.
+
+b. Pentru program corect                          6p. (*) Se acordă punctajul chiar dacă soluŃia
+
+      -operaŃii cu fişiere: declarare,                   propusă nu prezintă elemente de eficienŃă.
+
+      pregătire în vederea citirii, citire din           (**) Punctajul se acordă numai pentru un
+
+      fişier                                      1p. algoritm liniar.
+                                                         O soluŃie posibilă utilizează un tablou nr, cu 10
+      -determinarea numărului de apariŃii a              elemente, iniŃial nule, în care, pe  măsura citirii
+      unei cifre a zecilor conform cerinŃei       2p.    datelor din fişier, se contorizează   numărul de
+
+      -determinarea şi afişarea numărului                apariŃii ale fiecărei cifre a zecilor din numerele citite.
+                                                         Simultan, într-un tablou p, cu 10 elemente, se
+      de ordine cerut (*)                         2p.    memorează, pentru fiecare cifră menŃionată mai
+      -utilizarea unui algoritm eficient (**)     1p.    sus, numărul de ordine al numărului curent
+
+                                                                               corespunzător acesteia. Dacă nri este valoarea
+                                                                               maximă din tabloul nr, rezultatul cerut este pi.
+
+1) Corectitudinea globală vizează structura, sintaxa şi alte greşeli neprecizate în barem.
+
+Probă scrisă la Informatică                                                                   Varianta 3
+
+Filiera teoretică, profilul real, specializările matematică – informatică, matematică – informatică intensiv informatică
+
+Filiera vocaŃională, profilul militar, specializarea matematică – informatică
+
+Barem de evaluare şi de notare
+
+                                                  2
+

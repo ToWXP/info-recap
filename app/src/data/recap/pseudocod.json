@@ -1,0 +1,447 @@
+{
+ "id": "pseudocod",
+ "summary": "Subiectul II.1 dă un algoritm scris în pseudocod și cere patru lucruri: ce afișează pentru niște date (a), ce date dau un rezultat cerut (b), programul C/C++ (c) și un algoritm echivalent cu altă structură repetitivă (d). Itemul valorează 28 de puncte și apare în fiecare sesiune. Algoritmul lucrează aproape mereu pe cifrele unui număr, pe divizori sau pe numere prime (vezi capitolul Algoritmi pe numere).",
+ "whereInExam": "Unde apare: Subiectul II.1 a (6p), b (6p), c (10p), d (6p) în 2019–2026; în 2009–2018 la Subiectul I.2 (a, b, c = echivalent, d = program).",
+ "sections": [
+  {
+   "title": "Notația din pseudocod și traducerea în C/C++",
+   "blocks": [
+    {
+     "type": "table",
+     "headers": [
+      "Pseudocod",
+      "Înțeles",
+      "C/C++"
+     ],
+     "rows": [
+      [
+       "`x←e`",
+       "atribuire",
+       "`x = e;`"
+      ],
+      [
+       "`=`, `≠`, `≤`, `≥`",
+       "comparații",
+       "`==`, `!=`, `<=`, `>=`"
+      ],
+      [
+       "`și`, `sau`, `not`",
+       "operatori logici",
+       "`&&`, `||`, `!`"
+      ],
+      [
+       "`a%b`",
+       "restul împărțirii",
+       "`a % b`"
+      ],
+      [
+       "`[c]`",
+       "partea întreagă a lui c",
+       "`[x/10]` cu x întreg devine `x / 10`; pentru reali `(int)(c)`"
+      ],
+      [
+       "`√x`",
+       "radical",
+       "`sqrt(x)` (cu `#include <cmath>`)"
+      ],
+      [
+       "`citește a,b`",
+       "citire",
+       "`cin >> a >> b;`"
+      ],
+      [
+       "`scrie x,' '`",
+       "afișare (textul între ghilimele se afișează exact)",
+       "`cout << x << ' ';`"
+      ],
+      [
+       "`┌dacă C atunci … altfel … └■`",
+       "decizie",
+       "`if (C) { … } else { … }`"
+      ],
+      [
+       "`┌cât timp C execută … └■`",
+       "repetitivă cu test inițial",
+       "`while (C) { … }`"
+      ],
+      [
+       "`┌repetă … └până când C`",
+       "repetitivă cu test final; se oprește când C devine adevărată",
+       "`do { … } while (!(C));`"
+      ],
+      [
+       "`┌pentru i←a,b execută … └■`",
+       "i ia valorile a, a+1, …, b",
+       "`for (i = a; i <= b; i++) { … }`"
+      ],
+      [
+       "`┌pentru i←a,b,-1 execută … └■`",
+       "i ia valorile a, a-1, …, b",
+       "`for (i = a; i >= b; i--) { … }`"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "Liniile `│` arată ce instrucțiuni sunt în corpul unei structuri. `└■` închide structura. Numără barele ca să știi la ce nivel ești.",
+      "Mai multe atribuiri pe o linie, separate prin `;`, se execută de la stânga la dreapta.",
+      "Textul din paranteză de lângă `citește` (de exemplu „număr natural nenul”) îți spune ce tip alegi și ce valori sunt posibile.",
+      "`repetă … până când C` se oprește când C este **adevărată**. În C/C++ `do-while` continuă cât timp condiția e adevărată, deci scrii condiția **negată**: `până când p>n` devine `while (p <= n)`.",
+      "La `pentru` valoarea finală se calculează o singură dată, la început. Corpul nu trebuie să modifice contorul."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "II.1a: urmărirea algoritmului cu un tabel",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Faci un tabel cu o coloană pentru fiecare variabilă și o linie pentru fiecare pas important (de obicei fiecare trecere prin buclă). Scrii valorile **după** executarea instrucțiunilor din pas. La final citești ce s-a afișat."
+    },
+    {
+     "type": "code",
+     "lang": "text",
+     "code": "citește n (număr natural nenul)\np←1\n┌pentru i←1,n execută\n│ citește x (număr natural)\n│┌repetă\n││ x←[x/3]\n│└până când x≤3\n│┌dacă x≠0 atunci\n││ p←p*x\n│└■\n└■\nscrie p"
+    },
+    {
+     "type": "table",
+     "headers": [
+      "i",
+      "x citit",
+      "x după repetă",
+      "p"
+     ],
+     "rows": [
+      [
+       "–",
+       "–",
+       "–",
+       "1"
+      ],
+      [
+       "1",
+       "15",
+       "15 → 5 → 1",
+       "1"
+      ],
+      [
+       "2",
+       "27",
+       "27 → 9 → 3",
+       "3"
+      ],
+      [
+       "3",
+       "10",
+       "10 → 3",
+       "9"
+      ],
+      [
+       "4",
+       "1",
+       "1 → 0",
+       "9 (x=0, nu se înmulțește)"
+      ],
+      [
+       "5",
+       "17",
+       "17 → 5 → 1",
+       "9"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Pentru n=5 și numerele 15, 27, 10, 1, 17 se afișează **9** (barem 2024, sesiunea de vară)."
+    },
+    {
+     "type": "list",
+     "items": [
+      "După 2–3 pași încearcă să spui în cuvinte ce face algoritmul („numără cifrele pare”, „calculează cmmdc prin scăderi”). Te ajută la b și te ajută să verifici a.",
+      "Fii atent la `repetă`: corpul se execută cel puțin o dată, chiar dacă condiția e deja adevărată (aici x=1 devine 0).",
+      "Scrie exact ce se afișează, în ordine, cu separatorii ceruți. Valori în plus sau lipsă costă puncte."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "II.1b: date de intrare pentru un rezultat dat",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "**Pasul 1.** Află ce calculează algoritmul (din urmărirea de la a). Scrie o formulă sau o propoziție: „afișează primul pătrat perfect din [m,n]”.",
+      "**Pasul 2.** Pornește de la rezultat și mergi înapoi: ce trebuie să fie adevărat despre date ca să se obțină rezultatul?",
+      "**Pasul 3.** Respectă toate condițiile din enunț: intervalul cerut, valori distincte, numărul de cifre, valorile deja fixate (de exemplu „pentru n=25”).",
+      "**Pasul 4.** Urmărește algoritmul pe fiecare valoare aleasă. E rapid și prinde greșelile la capetele intervalului.",
+      "Când se cer „cea mai mică și cea mai mare valoare”, verifică și valorile vecine (cu 1 mai mică, cu 1 mai mare) ca să fii sigur că sunt capetele."
+     ]
+    },
+    {
+     "type": "note",
+     "text": "Baremul dă de obicei câte 3p pentru fiecare valoare corectă. Dacă nu găsești două valori, scrie măcar una sigură."
+    }
+   ]
+  },
+  {
+   "title": "II.1c: programul C/C++",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Se cere un **program complet**: `#include`, `using namespace std;`, `int main()`, declararea tuturor variabilelor, citirea, prelucrarea, afișarea. Traduci instrucțiune cu instrucțiune, fără să schimbi algoritmul."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Tipul variabilelor: `int` pentru numere naturale obișnuite; `long long` dacă un produs poate crește mult; `double` dacă apar împărțiri reale.",
+      "`[x/y]` cu x, y întregi devine `x / y`.",
+      "Cascada `altfel dacă` devine `else if`.",
+      "`repetă … până când C` devine `do { … } while (!(C));` sau cu condiția negată scrisă direct.",
+      "`pentru i←a,b` cu pas -1 devine `for (i = a; i >= b; i--)`.",
+      "Citirile din interiorul buclei rămân în buclă (`cin >> x;` la fiecare pas).",
+      "Afișarea: `scrie x,' '` devine `cout << x << ' ';`. Textul fix (de exemplu „DA”) se scrie între ghilimele."
+     ]
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Aspect punctat la II.1c",
+      "Puncte"
+     ],
+     "rows": [
+      [
+       "declararea variabilelor",
+       "1p"
+      ],
+      [
+       "citirea datelor",
+       "1p"
+      ],
+      [
+       "afișarea datelor",
+       "1p"
+      ],
+      [
+       "instrucțiunile de decizie",
+       "2p sau 3p"
+      ],
+      [
+       "instrucțiunile repetitive",
+       "2p sau 3p"
+      ],
+      [
+       "atribuirile",
+       "1p"
+      ],
+      [
+       "corectitudinea globală (structură, sintaxă)",
+       "1p"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "II.1d: transformarea structurilor repetitive (șabloane)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Cerința spune exact ce structură înlocuiești („prima structură cât timp”, „a doua structură repetă”) și cu ce tip. Restul algoritmului rămâne neschimbat. Folosește șabloanele de mai jos. S este corpul buclei."
+    },
+    {
+     "type": "p",
+     "text": "**1. pentru → cât timp** (cel mai frecvent). Inițializezi contorul înainte, îl crești la finalul corpului."
+    },
+    {
+     "type": "code",
+     "lang": "text",
+     "code": "┌pentru i←a,b execută        i←a\n│ S                    ⇒     ┌cât timp i≤b execută\n└■                           │ S\n                             │ i←i+1\n                             └■\n\n┌pentru i←a,b,-1 execută     i←a\n│ S                    ⇒     ┌cât timp i≥b execută\n└■                           │ S\n                             │ i←i-1\n                             └■"
+    },
+    {
+     "type": "p",
+     "text": "**2. cât timp → pentru.** Merge doar dacă bucla este una „cu contor”: contorul pornește de la o valoare, crește (sau scade) cu 1 la fiecare pas și condiția îl compară cu o limită care nu se schimbă în corp. Ștergi inițializarea și incrementarea."
+    },
+    {
+     "type": "code",
+     "lang": "text",
+     "code": "i←1                            ┌pentru i←1,n execută\n┌cât timp i≤n execută     ⇒    │ S\n│ S                            └■\n│ i←i+1\n└■"
+    },
+    {
+     "type": "p",
+     "text": "**3. cât timp → repetă (test final).** `repetă` execută corpul cel puțin o dată, `cât timp` poate să nu-l execute deloc. De aceea pui un `dacă` în față, cu aceeași condiție. Condiția de la `până când` este **negația** condiției de la `cât timp`."
+    },
+    {
+     "type": "code",
+     "lang": "text",
+     "code": "┌cât timp C execută            ┌dacă C atunci\n│ S                      ⇒     │┌repetă\n└■                             ││ S\n                               │└până când not C\n                               └■"
+    },
+    {
+     "type": "p",
+     "text": "**4. repetă → cât timp (test inițial).** Fie copiezi corpul o dată înaintea buclei, fie arăți că la intrare condiția de continuare e sigur adevărată și scrii direct `cât timp`."
+    },
+    {
+     "type": "code",
+     "lang": "text",
+     "code": "┌repetă                        S\n│ S                      ⇒     ┌cât timp not C execută\n└până când C                   │ S\n                               └■"
+    },
+    {
+     "type": "p",
+     "text": "**5. repetă → pentru.** Merge când `repetă` numără: `p←1; repetă … p←p+1 până când p>n`, iar n ≥ 1 (corpul se execută de n ori). Devine `pentru p←1,n execută`, fără `p←p+1` în corp."
+    },
+    {
+     "type": "p",
+     "text": "**6. pentru → repetă.** Contorul se inițializează înainte și crește în corp; `dacă` acoperă cazul a > b, când `pentru` nu execută nimic."
+    },
+    {
+     "type": "code",
+     "lang": "text",
+     "code": "                               i←a\n┌pentru i←a,b execută          ┌dacă i≤b atunci\n│ S                      ⇒     │┌repetă\n└■                             ││ S\n                               ││ i←i+1\n                               │└până când i>b\n                               └■"
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Condiție",
+      "Negația ei (pentru până când / cât timp)"
+     ],
+     "rows": [
+      [
+       "`x*x<i`",
+       "`x*x≥i`"
+      ],
+      [
+       "`p>n`",
+       "`p≤n`"
+      ],
+      [
+       "`n%d=0`",
+       "`n%d≠0`"
+      ],
+      [
+       "`i>n sau nr≠0`",
+       "`i≤n și nr=0`"
+      ],
+      [
+       "`x≠0 și y≠0`",
+       "`x=0 sau y=0`"
+      ]
+     ]
+    },
+    {
+     "type": "note",
+     "text": "Baremul la II.1d: 2p pentru structura de tipul cerut (chiar dacă algoritmul nu e echivalent), 3p pentru aspectele specifice (câte 1p: inițializarea contorului, condiția, actualizarea contorului; la test final: tratarea cazului în care bucla nu se execută deloc și condiția de oprire), 1p pentru algoritmul complet. Scrie **tot** algoritmul, nu doar bucla înlocuită."
+    }
+   ]
+  },
+  {
+   "title": "Exemple rezolvate din subiectele recente",
+   "blocks": [
+    {
+     "type": "code",
+     "lang": "text",
+     "code": "citește n (număr natural nenul)\ns←0; x←0; p←1\n┌repetă\n│ citește y (număr natural nenul)\n│┌dacă y>x atunci\n││ s←s+y; x←y\n││altfel\n││┌dacă x=y atunci s←s-y\n││└■\n│└■\n│ p←p+1\n└până când p>n\nscrie s"
+    },
+    {
+     "type": "example",
+     "sessionId": "2026-sesiunea-de-vara",
+     "variant2009": null,
+     "subiect": "II",
+     "item": "1",
+     "statement": "Algoritmul de mai sus. a. Ce se afișează pentru 8, 3, 1, 5, 2, 4, 5, 5, 7? b. Pentru n=3, un set de date pentru care se afișează 0. c. Programul C/C++. d. Algoritm echivalent cu structura repetitivă înlocuită cu pentru...execută.",
+     "solution": "Algoritmul adună fiecare nou maxim (x este maximul curent) și scade valorile egale cu maximul curent.\n\na. n=8. y=3: s=3, x=3. y=1: nimic. y=5: s=8, x=5. y=2, y=4: nimic. y=5: egal cu x, s=3. y=5: s=-2. y=7: s=5, x=7. Se afișează **5**.\n\nb. Cu trei numere, s=0 dacă primul e adunat și apoi scăzut o dată: x, x, y sau x, y, x cu y<x. De exemplu **5, 5, 1** (s=5, apoi 0, apoi 1<5 nu schimbă nimic).\n\nd. Bucla cu contorul p de la 1 la n (n ≥ 1, deci repetă se execută tot de n ori): `pentru p←1,n execută` cu același corp, fără `p←p+1`. Restul rămâne: `s←0; x←0` înainte, `scrie s` după."
+    },
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "#include <iostream>\nusing namespace std;\n\nint main()\n{\n    int n, y, s, x, p;\n    cin >> n;\n    s = 0; x = 0; p = 1;\n    do {\n        cin >> y;\n        if (y > x) {\n            s = s + y;\n            x = y;\n        }\n        else if (x == y)\n            s = s - y;\n        p = p + 1;\n    } while (p <= n);\n    cout << s;\n    return 0;\n}"
+    },
+    {
+     "type": "code",
+     "lang": "text",
+     "code": "citește m,n (numere naturale nenule, m≤n)\nnr←0; i←m\n┌repetă\n│ x←1\n│┌cât timp x*x<i execută\n││ x←x+1\n│└■\n│┌dacă x*x=i atunci nr←i\n││altfel i←i+1\n│└■\n└până când i>n sau nr≠0\nscrie nr"
+    },
+    {
+     "type": "example",
+     "sessionId": "2025-sesiunea-de-vara",
+     "variant2009": null,
+     "subiect": "II",
+     "item": "1",
+     "statement": "Algoritmul de mai sus. a. Ce se afișează pentru 7 și 17? b. Pentru n=25, două valori ale lui m pentru care se afișează 25. d. Algoritm echivalent cu cât timp...execută înlocuită cu o structură repetitivă cu test final.",
+     "solution": "Pentru fiecare i de la m în sus, x devine cel mai mic număr cu x·x ≥ i. Dacă x·x = i, i este pătrat perfect și algoritmul se oprește. Se afișează primul pătrat perfect din [m,n], sau 0.\n\na. i=7, 8: nu sunt pătrate. i=9 = 3·3, nr=9. Se afișează **9**.\n\nb. Primul pătrat perfect din [m,25] trebuie să fie 25. Pătratul dinainte este 16, deci m ∈ [17,25]. De exemplu **17 și 20** (barem: orice două numere din [17,25]).\n\nd. Pentru i=1, x=1 și condiția `x*x<i` e falsă de la început, deci bucla nu se execută. Pui un `dacă`:\n`x←1`\n`dacă x*x<i atunci repetă x←x+1 până când x*x≥i`.\nRestul algoritmului rămâne la fel."
+    },
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "#include <iostream>\nusing namespace std;\n\nint main()\n{\n    int m, n, nr, i, x;\n    cin >> m >> n;\n    nr = 0; i = m;\n    do {\n        x = 1;\n        while (x * x < i)\n            x = x + 1;\n        if (x * x == i) nr = i;\n        else i = i + 1;\n    } while (i <= n && nr == 0);\n    cout << nr;\n    return 0;\n}"
+    },
+    {
+     "type": "example",
+     "sessionId": "2024-sesiunea-de-vara",
+     "variant2009": null,
+     "subiect": "II",
+     "item": "1",
+     "statement": "Algoritmul din secțiunea „II.1a” (împărțiri repetate la 3). b. Pentru n=2, două numere distincte din [0,10^3] pentru care se afișează 4. d. Algoritm echivalent cu pentru...execută înlocuită cu cât timp...execută.",
+     "solution": "a. Vezi tabelul de mai sus: se afișează **9**.\n\nb. După `repetă`, x ajunge în {0, 1, 2, 3}. Produsul a două asemenea valori nenule este 4 doar ca 2·2, deci ambele numere trebuie să ajungă la 2. Cu cel puțin o împărțire: x ∈ [6,8] (6/3 = 2), sau x ∈ [18,26], [54,80] etc., adică [2·3^k, 3^(k+1)) cu k ≥ 1. De exemplu **6 și 7**. Capcană: x=2 dă 0, pentru că `repetă` face o împărțire chiar dacă x ≤ 3 de la început.\n\nd. `i←1`, apoi `cât timp i≤n execută` cu corpul vechi urmat de `i←i+1`. Baremul punctează inițializarea, condiția și actualizarea contorului."
+    },
+    {
+     "type": "code",
+     "lang": "text",
+     "code": "citește m,n (numere naturale, 1<m<n)\n┌repetă\n│ x←m; y←n; n←n-1\n│┌repetă\n││┌dacă x>y atunci x←x-y\n│││altfel y←y-x\n││└■\n│└până când y=0\n└până când x≠1\nscrie n+1"
+    },
+    {
+     "type": "example",
+     "sessionId": "2026-model",
+     "variant2009": null,
+     "subiect": "II",
+     "item": "1",
+     "statement": "Algoritmul de mai sus. a. Ce se afișează pentru 27 și 38? b. Pentru m=5, două valori ale lui n pentru care se afișează 10. d. Algoritm echivalent cu a doua structură repetă...până când înlocuită cu o structură repetitivă cu test inițial.",
+     "solution": "Bucla interioară este algoritmul lui Euclid prin scăderi: la final x = cmmdc(m, y), y = 0. Bucla exterioară încearcă n, n-1, n-2, … până găsește un număr care nu e prim cu m. Se afișează cel mai mare număr ≤ n care are un divizor comun (>1) cu m.\n\na. cmmdc(27,38) = 1, cmmdc(27,37) = 1, cmmdc(27,36) = 9 ≠ 1. Se afișează **36**.\n\nb. Cel mai mare număr ≤ n care nu e prim cu 5 trebuie să fie 10, adică un multiplu de 5. Deci n ∈ [10,14]. De exemplu **10 și 14**.\n\nd. La intrarea în bucla interioară y = n > m > 1, deci y ≠ 0 și testul inițial `cât timp y≠0 execută` face și primul pas. Corpul rămâne `dacă x>y atunci x←x-y altfel y←y-x`. Baremul punctează separat expresia logică a testului inițial (`y≠0`)."
+    },
+    {
+     "type": "code",
+     "lang": "text",
+     "code": "citește m,n (numere naturale nenule, m≤n)\n┌pentru i←n,m,-1 execută\n│ x←i\n│ c←x%10\n│┌repetă\n││ x←[x/10]\n│└până când x%10≠c\n│┌dacă x=0 atunci\n││ scrie i,' '\n│└■\n└■"
+    },
+    {
+     "type": "example",
+     "sessionId": "2025-sesiunea-speciala",
+     "variant2009": null,
+     "subiect": "II",
+     "item": "1",
+     "statement": "Algoritmul de mai sus. a. Ce se afișează pentru 75 și 90? b. Pentru m=2025, două valori ale lui n pentru care se afișează o singură valoare. d. Algoritm echivalent cu pentru...execută înlocuită cu cât timp...execută.",
+     "solution": "Pentru fiecare i, de la n în jos până la m, se taie cifrele de la dreapta cât timp sunt egale cu ultima cifră. Dacă nu rămâne nimic (x=0), toate cifrele lui i sunt egale și i se afișează.\n\na. Numerele cu toate cifrele egale din [75,90], în ordine descrescătoare: **88 77**.\n\nb. Numerele cu cifre egale de la 2025 în sus: 2222, 3333, … Pentru o singură valoare afișată trebuie 2222 ≤ n < 3333, adică n ∈ [2222,3332]. De exemplu **2222 și 3000**.\n\nd. Contorul scade:\n`i←n`\n`cât timp i≥m execută` corpul vechi, urmat de `i←i-1`."
+    }
+   ]
+  }
+ ],
+ "checklist": [
+  "Știu ce înseamnă `←`, `[x]`, `%`, `┌ │ └■` și cum se citește un algoritm pe niveluri.",
+  "Știu să urmăresc un algoritm cu un tabel de variabile și să scriu exact ce se afișează.",
+  "Știu să spun în cuvinte ce calculează un algoritm după câțiva pași.",
+  "Știu să găsesc date de intrare pentru un rezultat dat, lucrând înapoi de la rezultat, și să le verific.",
+  "Știu să traduc orice structură din pseudocod în C/C++, inclusiv `repetă … până când` cu condiția negată.",
+  "Știu să scriu un program complet: `#include`, `main`, declarări, citire, afișare.",
+  "Știu să transform `pentru` în `cât timp` și invers.",
+  "Știu să transform `cât timp` în `repetă` (cu `dacă` în față) și `repetă` în `cât timp`.",
+  "Știu să neg corect o condiție compusă (`și` ↔ `sau`)."
+ ],
+ "mistakes": [
+  "Traduci `până când p>n` prin `while (p > n)`. Corect: `while (p <= n)` sau `while (!(p > n))`.",
+  "La `repetă` uiți că primul pas se execută mereu, chiar dacă condiția de oprire e deja adevărată.",
+  "La cât timp → repetă nu pui `dacă` în față și algoritmul nou execută corpul o dată în plus când condiția e falsă de la început.",
+  "La pentru → cât timp uiți `i←i+1` la sfârșitul corpului (buclă infinită) sau inițializarea `i←a`.",
+  "La cât timp → pentru lași `i←i+1` în corp. Baremul cere „doar actualizarea automată a contorului”.",
+  "La II.1d scrii doar bucla nouă, fără restul algoritmului. Pierzi punctul de algoritm complet.",
+  "La II.1c uiți să declari o variabilă sau uiți `cin` pentru valorile citite în buclă.",
+  "La II.1b dai valori în afara intervalului cerut sau valori egale când se cer distincte."
+ ],
+ "examTips": [
+  "Începe examenul cu II.1: 28 de puncte, cerințe previzibile, fără teorie nouă.",
+  "La a, după răspuns, verifică urmărirea încă o dată pe ciornă; 6p se pierd dintr-o singură greșeală de calcul.",
+  "La b baremul dă câte 3p pentru fiecare valoare corectă. Verifică fiecare valoare prin urmărire înainte să o scrii.",
+  "La c baremul punctează separat declarări, citire, afișare, decizii, repetitive, atribuiri. Chiar dacă nu ești sigur de o parte, scrie programul întreg.",
+  "La d 2p se dau pentru simplul fapt că ai folosit structura cerută, chiar dacă algoritmul nu e echivalent. Nu lăsa niciodată d necompletat.",
+  "La d baremul acceptă orice formă a structurii cerute (de exemplu `cât timp...execută` sau `while...do`), dar tipul trebuie să fie cel cerut: test inițial, test final sau pentru."
+ ]
+}

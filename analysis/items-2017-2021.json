@@ -1,0 +1,4175 @@
+[
+ {
+  "sessionId": "2017-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "1",
+  "points": 4,
+  "chapters": [
+   "c-baza",
+   "algoritmi-numere"
+  ],
+  "topic": "Expresie cu valoarea 1 dacă și numai dacă x are exact o cifră",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2017-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2a",
+  "points": 6,
+  "chapters": [
+   "pseudocod"
+  ],
+  "topic": "Ce se afișează pentru n=3: două structuri pentru imbricate, # pe cele două diagonale, altfel j",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2017-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2b",
+  "points": 4,
+  "chapters": [
+   "pseudocod",
+   "tablouri-2d"
+  ],
+  "topic": "Valoare a lui n pentru care se afișează exact 100 de simboluri #",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2017-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2c",
+  "points": 6,
+  "chapters": [
+   "pseudocod"
+  ],
+  "topic": "Algoritm echivalent: prima structură pentru înlocuită cu o structură repetitivă cu test inițial",
+  "task": "pseudocod"
+ },
+ {
+  "sessionId": "2017-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2d",
+  "points": 10,
+  "chapters": [
+   "pseudocod",
+   "c-baza"
+  ],
+  "topic": "Programul C/C++ corespunzător algoritmului cu două structuri pentru imbricate",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2017-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1",
+  "points": 4,
+  "chapters": [
+   "siruri-caractere"
+  ],
+  "topic": "Șirul afișat de strstr(\"veni,vidi,vici\",\"vi\")",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2017-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "2",
+  "points": 4,
+  "chapters": [
+   "grafuri-neorientate"
+  ],
+  "topic": "Număr minim de muchii eliminate din graful complet cu 7 noduri pentru a obține 2 componente conexe cu cel puțin 2 noduri",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2017-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "3",
+  "points": 6,
+  "chapters": [
+   "structuri",
+   "siruri-caractere"
+  ],
+  "topic": "Secvență care afișează prima literă a numelui și media anuală (din două medii) pentru o structură elev",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2017-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "4",
+  "points": 6,
+  "chapters": [
+   "grafuri-orientate"
+  ],
+  "topic": "Matricea de adiacență a unui graf orientat cu 5 vârfuri și 6 arce care are două circuite elementare distincte",
+  "task": "desen-calcul"
+ },
+ {
+  "sessionId": "2017-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "5",
+  "points": 10,
+  "chapters": [
+   "tablouri-2d"
+  ],
+  "topic": "Program: elementele de pe conturul matricei primesc valoarea elementului de pe ultima linie și ultima coloană",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2017-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "1",
+  "points": 4,
+  "chapters": [
+   "backtracking"
+  ],
+  "topic": "Al optulea număr de 3 cifre din {1,2,5,7,8}, generat crescător, cu cel mult două cifre impare",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2017-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "2",
+  "points": 6,
+  "chapters": [
+   "recursivitate"
+  ],
+  "topic": "Valorile f(3,9) și f(1,1000) pentru funcția recursivă f(x*5,y/5) cu oprire la x*5>y/5",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2017-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "3",
+  "points": 10,
+  "chapters": [
+   "subprograme",
+   "algoritmi-numere"
+  ],
+  "topic": "Subprogram duplicare: inserează după fiecare cifră pară a lui n jumătatea ei, rezultat prin același parametru",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2017-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "4",
+  "points": 10,
+  "chapters": [
+   "fisiere-eficienta",
+   "tablouri-1d"
+  ],
+  "topic": "Numărul de secvențe pare de lungime maximă dintr-un șir citit din fișier (eficient ca memorie și timp)",
+  "task": "descriere-eficienta"
+ },
+ {
+  "sessionId": "2017-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "1",
+  "points": 4,
+  "chapters": [
+   "c-baza"
+  ],
+  "topic": "Valoarea expresiei 3+7/4+3 (împărțire întreagă)",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2017-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2a",
+  "points": 6,
+  "chapters": [
+   "pseudocod",
+   "algoritmi-numere"
+  ],
+  "topic": "Ce se afișează pentru 4,5,24,3,45: maximul lui [x/y], y fiind cel mai mic divizor >1 al lui x",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2017-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2b",
+  "points": 4,
+  "chapters": [
+   "pseudocod",
+   "algoritmi-numere"
+  ],
+  "topic": "Set de 3 numere distincte pentru care se afișează 1 (toate numerele prime)",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2017-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2c",
+  "points": 6,
+  "chapters": [
+   "pseudocod"
+  ],
+  "topic": "Algoritm echivalent: prima structură cât timp înlocuită cu pentru",
+  "task": "pseudocod"
+ },
+ {
+  "sessionId": "2017-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2d",
+  "points": 10,
+  "chapters": [
+   "pseudocod",
+   "c-baza"
+  ],
+  "topic": "Programul C/C++ corespunzător algoritmului (cel mai mic divizor și maximul câturilor)",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2017-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1",
+  "points": 4,
+  "chapters": [
+   "structuri"
+  ],
+  "topic": "Expresia pentru extremitatea stângă a primului interval dintr-un tablou de structuri interval",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2017-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "2",
+  "points": 4,
+  "chapters": [
+   "arbori"
+  ],
+  "topic": "Lungimea lanțului dintre nodurile 14 și 47 într-un arbore în care tatăl nodului i este [i/2]",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2017-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "3",
+  "points": 6,
+  "chapters": [
+   "grafuri-neorientate"
+  ],
+  "topic": "Subgraf (diferit de graful dat prin matrice de adiacență) cu un nod de grad 1 și un nod de grad 2",
+  "task": "desen-calcul"
+ },
+ {
+  "sessionId": "2017-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "4",
+  "points": 6,
+  "chapters": [
+   "siruri-caractere"
+  ],
+  "topic": "Completarea unei secvențe: numără cuvintele citite care se termină cu \"are\" și nu îl mai conțin în altă parte",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2017-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "5",
+  "points": 10,
+  "chapters": [
+   "tablouri-2d"
+  ],
+  "topic": "Program: inserează la mijlocul matricei n×n o linie cu mediile aritmetice ale coloanelor",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2017-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "1",
+  "points": 4,
+  "chapters": [
+   "recursivitate",
+   "algoritmi-numere"
+  ],
+  "topic": "Valoarea f(1234) pentru funcția recursivă care adună cifrele impare ((n%2)*(n%10)+f(n/10))",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2017-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "2",
+  "points": 6,
+  "chapters": [
+   "backtracking"
+  ],
+  "topic": "A patra și a cincea soluție la generarea șirurilor sortate topologic ale mulțimii {1,...,6} cu perechi date",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2017-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "3",
+  "points": 10,
+  "chapters": [
+   "subprograme"
+  ],
+  "topic": "Subprogram triplete: afișează tripletele a≤x≤y≤z≤b cu x+y+z=c sau mesajul nu exista",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2017-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "4",
+  "points": 10,
+  "chapters": [
+   "fisiere-eficienta",
+   "tablouri-1d"
+  ],
+  "topic": "Verifică dacă numerele distincte din fișier pot forma o progresie aritmetică și afișează rația sau NU",
+  "task": "descriere-eficienta"
+ },
+ {
+  "sessionId": "2017-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "1",
+  "points": 4,
+  "chapters": [
+   "c-baza",
+   "algoritmi-numere"
+  ],
+  "topic": "Expresie cu valoarea 1 dacă și numai dacă x are exact trei cifre",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2017-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2a",
+  "points": 6,
+  "chapters": [
+   "pseudocod",
+   "algoritmi-numere"
+  ],
+  "topic": "Valoarea afișată pentru 7, 4: suma celor mai mici divizori >1 ai numerelor din [a,b]",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2017-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2b",
+  "points": 4,
+  "chapters": [
+   "pseudocod",
+   "algoritmi-numere"
+  ],
+  "topic": "Patru seturi de date din [2,9] pentru care se afișează 7",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2017-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2c",
+  "points": 6,
+  "chapters": [
+   "pseudocod"
+  ],
+  "topic": "Algoritm echivalent: structura cât timp înlocuită cu o structură repetitivă cu test final",
+  "task": "pseudocod"
+ },
+ {
+  "sessionId": "2017-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2d",
+  "points": 10,
+  "chapters": [
+   "pseudocod",
+   "c-baza"
+  ],
+  "topic": "Programul C/C++ corespunzător algoritmului (suma celor mai mici divizori)",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2017-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1",
+  "points": 4,
+  "chapters": [
+   "arbori"
+  ],
+  "topic": "Rădăcina unui arbore cu 9 noduri dat prin vectorul de tați",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2017-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "2",
+  "points": 4,
+  "chapters": [
+   "grafuri-neorientate"
+  ],
+  "topic": "Numărul maxim de cicluri elementare disjuncte într-un graf neorientat cu 9 noduri dat prin desen",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2017-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "3",
+  "points": 6,
+  "chapters": [
+   "structuri"
+  ],
+  "topic": "Definirea structurii poligon (număr de vârfuri, tablou de vârfuri cu x și y) și declararea variabilei p",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2017-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "4",
+  "points": 6,
+  "chapters": [
+   "tablouri-2d"
+  ],
+  "topic": "Completarea a două for-uri imbricate pentru o matrice 9×9 cu 'a' într-un triunghi de sus și 'b' în rest",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2017-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "5",
+  "points": 10,
+  "chapters": [
+   "siruri-caractere"
+  ],
+  "topic": "Program: afișează cuvintele unui text care conțin cel puțin o notă muzicală (DO, RE, MI, FA, SOL, LA, SI)",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2017-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "1",
+  "points": 4,
+  "chapters": [
+   "backtracking"
+  ],
+  "topic": "Al șaselea număr par de 3 cifre cu suma cifrelor 10 și fără cifre egale alăturate",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2017-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "2",
+  "points": 6,
+  "chapters": [
+   "recursivitate"
+  ],
+  "topic": "Ce afișează f(4): afișează 1..n, apoi apel f(n-1)",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2017-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "3",
+  "points": 10,
+  "chapters": [
+   "subprograme",
+   "algoritmi-numere"
+  ],
+  "topic": "Subprogram identice: afișează numerele din [a,b] care au toate cifrele identice",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2017-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "4",
+  "points": 10,
+  "chapters": [
+   "fisiere-eficienta",
+   "tablouri-1d"
+  ],
+  "topic": "Poziția din al doilea șir crescător în care poate fi inserat primul șir astfel încât rezultatul să fie strict crescător",
+  "task": "descriere-eficienta"
+ },
+ {
+  "sessionId": "2017-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "1",
+  "points": 4,
+  "chapters": [
+   "c-baza"
+  ],
+  "topic": "Valoarea expresiei 17/3/2%17",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2017-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2a",
+  "points": 6,
+  "chapters": [
+   "pseudocod",
+   "algoritmi-numere"
+  ],
+  "topic": "Ce se afișează pentru 15, 3, 4: numerele x≤n divizibile cu exact unul dintre a și b",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2017-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2b",
+  "points": 4,
+  "chapters": [
+   "pseudocod",
+   "algoritmi-numere"
+  ],
+  "topic": "Două seturi distincte de date pentru care se afișează 0",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2017-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2c",
+  "points": 6,
+  "chapters": [
+   "pseudocod"
+  ],
+  "topic": "Algoritm echivalent: structura cât timp înlocuită cu pentru",
+  "task": "pseudocod"
+ },
+ {
+  "sessionId": "2017-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2d",
+  "points": 10,
+  "chapters": [
+   "pseudocod",
+   "c-baza"
+  ],
+  "topic": "Programul C/C++ corespunzător algoritmului (divizibilitate cu exact unul dintre a și b)",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2017-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1",
+  "points": 4,
+  "chapters": [
+   "siruri-caractere"
+  ],
+  "topic": "Ce afișează strstr(s,\"za\") pentru s=\"tezauriza\"",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2017-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "2",
+  "points": 4,
+  "chapters": [
+   "grafuri-neorientate"
+  ],
+  "topic": "Numărul maxim de componente conexe ale unui graf cu 7 noduri a cărui matrice de adiacență are 10 elemente nenule",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2017-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "3",
+  "points": 6,
+  "chapters": [
+   "arbori"
+  ],
+  "topic": "Fiii nodului 7 într-un arbore cu rădăcina 5 dat prin lista muchiilor",
+  "task": "desen-calcul"
+ },
+ {
+  "sessionId": "2017-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "4",
+  "points": 6,
+  "chapters": [
+   "structuri"
+  ],
+  "topic": "Definirea structurii masina (an, carburant) și declararea tabloului m de 20 de mașini",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2017-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "5",
+  "points": 10,
+  "chapters": [
+   "tablouri-2d"
+  ],
+  "topic": "Program: construiește matricea n×n cu prima linie n, ultima coloană n..1, restul suma vecinilor din dreapta și de sus",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2017-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "1",
+  "points": 4,
+  "chapters": [
+   "recursivitate"
+  ],
+  "topic": "Ce afișează f(6) pentru o funcție recursivă cu afișare înainte și după apelul f(x-2)",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2017-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "2",
+  "points": 6,
+  "chapters": [
+   "backtracking"
+  ],
+  "topic": "A cincea și a șasea soluție: buchete de 3 flori din 5 (combinări), fără iasomie și liliac împreună",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2017-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "3",
+  "points": 10,
+  "chapters": [
+   "subprograme",
+   "algoritmi-numere"
+  ],
+  "topic": "Subprogram ranguri: numărul de cifre ale lui n egale cu poziția lor (de la dreapta, din 0)",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2017-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "4",
+  "points": 10,
+  "chapters": [
+   "fisiere-eficienta",
+   "tablouri-1d"
+  ],
+  "topic": "Afișarea descrescătoare a numerelor pare din două șiruri crescătoare din fișier (interclasare)",
+  "task": "descriere-eficienta"
+ },
+ {
+  "sessionId": "2017-model",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "1",
+  "points": 4,
+  "chapters": [
+   "c-baza"
+  ],
+  "topic": "Valoarea expresiei 5+7/2",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2017-model",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2a",
+  "points": 6,
+  "chapters": [
+   "pseudocod",
+   "algoritmi-numere"
+  ],
+  "topic": "Valorile afișate pentru 65 și 80: numerele din [p,q] cu toate cifrele egale",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2017-model",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2b",
+  "points": 4,
+  "chapters": [
+   "pseudocod",
+   "algoritmi-numere"
+  ],
+  "topic": "Cel mai mare q de 4 cifre pentru p=1234 astfel încât să se afișeze 5 numere",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2017-model",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2c",
+  "points": 6,
+  "chapters": [
+   "pseudocod"
+  ],
+  "topic": "Algoritm echivalent: structura cât timp exterioară înlocuită cu pentru",
+  "task": "pseudocod"
+ },
+ {
+  "sessionId": "2017-model",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2d",
+  "points": 10,
+  "chapters": [
+   "pseudocod",
+   "c-baza"
+  ],
+  "topic": "Programul C/C++ corespunzător algoritmului (numere cu toate cifrele egale)",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2017-model",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1",
+  "points": 4,
+  "chapters": [
+   "arbori"
+  ],
+  "topic": "Un frate al nodului 4 într-un arbore dat prin vectorul de tați",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2017-model",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "2",
+  "points": 4,
+  "chapters": [
+   "grafuri-orientate"
+  ],
+  "topic": "Numărul minim de vârfuri ale unui graf orientat fără circuite cu 15 arce",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2017-model",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "3",
+  "points": 6,
+  "chapters": [
+   "structuri",
+   "algoritmi-numere"
+  ],
+  "topic": "Secvență care memorează în fd fracția f-1/2017 (structură fractie cu numărător și numitor)",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2017-model",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "4",
+  "points": 6,
+  "chapters": [
+   "grafuri-neorientate"
+  ],
+  "topic": "Desen și matrice de adiacență pentru un graf conex cu 5 noduri, dintre care 3 au gradul 1",
+  "task": "desen-calcul"
+ },
+ {
+  "sessionId": "2017-model",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "5",
+  "points": 10,
+  "chapters": [
+   "siruri-caractere"
+  ],
+  "topic": "Program: înlocuiește fiecare cuvânt cu număr par de litere cu # sau afișează nu exista",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2017-model",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "1",
+  "points": 4,
+  "chapters": [
+   "backtracking"
+  ],
+  "topic": "A opta soluție la generarea submulțimilor cu cel mult 4 instrumente din 5",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2017-model",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "2",
+  "points": 6,
+  "chapters": [
+   "recursivitate",
+   "algoritmi-numere"
+  ],
+  "topic": "Ce afișează f(12): afișează divizorii i și apelează f(n/i)",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2017-model",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "3",
+  "points": 10,
+  "chapters": [
+   "subprograme",
+   "algoritmi-numere"
+  ],
+  "topic": "Subprogram nrDiv: câte numere din [a,b] sunt produs de două numere naturale consecutive",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2017-model",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "4",
+  "points": 10,
+  "chapters": [
+   "fisiere-eficienta",
+   "algoritmi-numere"
+  ],
+  "topic": "Termenii ≤ y ai unui șir recurent (n par: 1+f(n-1), altfel 1+2f(n-2)), scriși descrescător în fișier",
+  "task": "descriere-eficienta"
+ },
+ {
+  "sessionId": "2018-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "1",
+  "points": 4,
+  "chapters": [
+   "c-baza"
+  ],
+  "topic": "Expresie echivalentă cu !(x%y!=0 || y<2) (legile lui De Morgan, divizibilitate)",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2018-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2a",
+  "points": 6,
+  "chapters": [
+   "pseudocod",
+   "algoritmi-numere"
+  ],
+  "topic": "Numărul afișat pentru 2018: suma pătratelor cifrelor (calculată prin adunări repetate)",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2018-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2b",
+  "points": 4,
+  "chapters": [
+   "pseudocod",
+   "algoritmi-numere"
+  ],
+  "topic": "Patru numere distincte din [10,1000] pentru care suma pătratelor cifrelor este 100",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2018-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2c",
+  "points": 6,
+  "chapters": [
+   "pseudocod"
+  ],
+  "topic": "Algoritm echivalent: structura pentru înlocuită cu o atribuire (s←s+x*x)",
+  "task": "pseudocod"
+ },
+ {
+  "sessionId": "2018-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2d",
+  "points": 10,
+  "chapters": [
+   "pseudocod",
+   "c-baza"
+  ],
+  "topic": "Programul C/C++ corespunzător algoritmului (repetă, pentru, cifrele lui n)",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2018-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1",
+  "points": 4,
+  "chapters": [
+   "structuri"
+  ],
+  "topic": "Expresie pentru câmpul cod al structurii imbricate substanta din primul element al tabloului m",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2018-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "2",
+  "points": 4,
+  "chapters": [
+   "grafuri-orientate"
+  ],
+  "topic": "Numărul minim de vârfuri ale unui graf orientat cu vârfuri de grad intern 2, grad intern 3 și grad extern 3",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2018-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "3",
+  "points": 6,
+  "chapters": [
+   "arbori"
+  ],
+  "topic": "Trei noduri care pot fi alese rădăcină astfel încât nodul 2 să aibă număr minim de descendenți",
+  "task": "desen-calcul"
+ },
+ {
+  "sessionId": "2018-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "4",
+  "points": 6,
+  "chapters": [
+   "tablouri-2d"
+  ],
+  "topic": "Completarea for-urilor imbricate pentru o matrice 9×9 cu 0 pe diagonale și valori (i+j)%8 în rest",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2018-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "5",
+  "points": 10,
+  "chapters": [
+   "siruri-caractere"
+  ],
+  "topic": "Program: codificarea unui cuvânt s pe baza unui cod de cifre (literă la început dacă cifra e pară, altfel la final)",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2018-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "1",
+  "points": 4,
+  "chapters": [
+   "backtracking"
+  ],
+  "topic": "Soluția de după (Java, PHP, SQL, C#): aranjamente cu număr par de limbaje, fără Java și Python împreună",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2018-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "2",
+  "points": 6,
+  "chapters": [
+   "recursivitate"
+  ],
+  "topic": "Trei valori ale lui x pentru care apelul recursiv f('e',x) nu afișează niciun *",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2018-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "3",
+  "points": 10,
+  "chapters": [
+   "subprograme",
+   "algoritmi-numere"
+  ],
+  "topic": "Subprogram resturi: câte numere din [1,n] dau restul r atât la împărțirea la x, cât și la y",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2018-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "4",
+  "points": 10,
+  "chapters": [
+   "fisiere-eficienta",
+   "tablouri-1d"
+  ],
+  "topic": "Lungimea maximă a unei secvențe în care oricare trei termeni consecutivi sunt diferiți (șir din fișier)",
+  "task": "descriere-eficienta"
+ },
+ {
+  "sessionId": "2018-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "1",
+  "points": 4,
+  "chapters": [
+   "c-baza"
+  ],
+  "topic": "Ordinea crescătoare a lui x, y, z știind că z<x && 2*z==3*y are valoarea 1",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2018-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2a",
+  "points": 6,
+  "chapters": [
+   "pseudocod",
+   "algoritmi-numere"
+  ],
+  "topic": "Numărul afișat pentru 10523: fiecare cifră înlocuită cu maximul cifrelor de la dreapta ei",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2018-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2b",
+  "points": 4,
+  "chapters": [
+   "pseudocod",
+   "algoritmi-numere"
+  ],
+  "topic": "Patru numere întregi pentru care se afișează 722",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2018-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2c",
+  "points": 6,
+  "chapters": [
+   "pseudocod"
+  ],
+  "topic": "Algoritm echivalent: repetă...până când înlocuită cu o structură repetitivă cu test inițial",
+  "task": "pseudocod"
+ },
+ {
+  "sessionId": "2018-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2d",
+  "points": 10,
+  "chapters": [
+   "pseudocod",
+   "c-baza"
+  ],
+  "topic": "Programul C/C++ corespunzător algoritmului (construirea unui număr din maximele cifrelor)",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2018-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1",
+  "points": 4,
+  "chapters": [
+   "siruri-caractere"
+  ],
+  "topic": "Valoarea expresiei strlen(\"2018\")",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2018-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "2",
+  "points": 4,
+  "chapters": [
+   "grafuri-orientate"
+  ],
+  "topic": "Minim de arce eliminate din graful cu 5 vârfuri și 20 de arce pentru două componente tare conexe complete (3 și 2 vârfuri)",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2018-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "3",
+  "points": 6,
+  "chapters": [
+   "structuri"
+  ],
+  "topic": "Secvență care memorează câtul și restul lui 2018 la x într-o structură impartire sau afișează impartire nepermisa",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2018-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "4",
+  "points": 6,
+  "chapters": [
+   "arbori"
+  ],
+  "topic": "Trei noduri care pot fi rădăcină astfel încât fiecare nod să aibă cel mult doi fii (arbore dat prin matrice de adiacență)",
+  "task": "desen-calcul"
+ },
+ {
+  "sessionId": "2018-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "5",
+  "points": 10,
+  "chapters": [
+   "tablouri-2d"
+  ],
+  "topic": "Program: matrice n×n în care coloanele pare citite de jos în sus și cele impare de sus în jos dau șirul citit",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2018-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "1",
+  "points": 4,
+  "chapters": [
+   "recursivitate"
+  ],
+  "topic": "Ce afișează f(7): afișează n%2 și apelează f(n-3)",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2018-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "2",
+  "points": 6,
+  "chapters": [
+   "backtracking"
+  ],
+  "topic": "A șasea și a șaptea soluție: permutări de 5 instrumente de scris în care creionul precede stiloul și pana",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2018-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "3",
+  "points": 10,
+  "chapters": [
+   "subprograme",
+   "algoritmi-numere"
+  ],
+  "topic": "Subprogram interval: cel mai mic x>n neprim astfel încât în [n,x] să existe un singur număr prim",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2018-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "4",
+  "points": 10,
+  "chapters": [
+   "fisiere-eficienta",
+   "algoritmi-numere"
+  ],
+  "topic": "Termenii ≤ y ai șirului f(n)=2f(n-1)-f(n-2)+2, scriși descrescător în fișier pornind de la doi termeni consecutivi",
+  "task": "descriere-eficienta"
+ },
+ {
+  "sessionId": "2018-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "1",
+  "points": 4,
+  "chapters": [
+   "c-baza"
+  ],
+  "topic": "Expresie echivalentă cu x<=3 || x>10 (negații logice)",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2018-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2a",
+  "points": 6,
+  "chapters": [
+   "pseudocod",
+   "algoritmi-numere"
+  ],
+  "topic": "Valoarea afișată pentru 5,3,9,206,200,80,24: câte numere au exponentul lui 2 egal cu a",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2018-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2b",
+  "points": 4,
+  "chapters": [
+   "pseudocod",
+   "algoritmi-numere"
+  ],
+  "topic": "Set de 4 numere distincte din [10,99] pentru care, cu a=2, se afișează 4",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2018-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2c",
+  "points": 6,
+  "chapters": [
+   "pseudocod"
+  ],
+  "topic": "Algoritm echivalent: prima structură cât timp înlocuită cu pentru",
+  "task": "pseudocod"
+ },
+ {
+  "sessionId": "2018-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2d",
+  "points": 10,
+  "chapters": [
+   "pseudocod",
+   "c-baza"
+  ],
+  "topic": "Programul C/C++ corespunzător algoritmului (exponentul lui 2 în descompunere)",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2018-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1",
+  "points": 4,
+  "chapters": [
+   "arbori"
+  ],
+  "topic": "Fiii nodului 5 într-un arbore dat prin vectorul de tați",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2018-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "2",
+  "points": 4,
+  "chapters": [
+   "grafuri-neorientate",
+   "arbori"
+  ],
+  "topic": "Numărul de noduri ale unui graf fără cicluri cu 26 de muchii și 12 componente conexe",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2018-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "3",
+  "points": 6,
+  "chapters": [
+   "structuri",
+   "algoritmi-numere"
+  ],
+  "topic": "Secvență cu structura divizor: afișează prim, patrat (pătrat de prim) sau cel mai mic și cel mai mare divizor propriu",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2018-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "4",
+  "points": 6,
+  "chapters": [
+   "tablouri-2d"
+  ],
+  "topic": "Completarea for-urilor imbricate pentru matricea 9×9 cu a[i][j]=min(i,j)",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2018-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "5",
+  "points": 10,
+  "chapters": [
+   "siruri-caractere"
+  ],
+  "topic": "Program: afișează numărul din text care începe cu cea mai mare cifră sau nu exista",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2018-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "1",
+  "points": 4,
+  "chapters": [
+   "recursivitate",
+   "algoritmi-numere"
+  ],
+  "topic": "Ce apel calculează cmmdc(30,50): f1 (puteri ale lui 2 comune) sau f2 (scăderi repetate)",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2018-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "2",
+  "points": 6,
+  "chapters": [
+   "backtracking"
+  ],
+  "topic": "A cincea și a șasea soluție: submulțimi de cel puțin 2 tipuri de bomboane, fără dropsuri și acadele împreună",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2018-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "3",
+  "points": 10,
+  "chapters": [
+   "subprograme",
+   "algoritmi-numere"
+  ],
+  "topic": "Subprogram echilibrat: suma cifrelor de pe poziții pare este pară și cea de pe poziții impare este impară",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2018-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "4",
+  "points": 10,
+  "chapters": [
+   "fisiere-eficienta",
+   "tablouri-1d"
+  ],
+  "topic": "Lungimea maximă a unei secvențe care începe și se termină cu aceeași valoare și valorile de început ale acestora",
+  "task": "descriere-eficienta"
+ },
+ {
+  "sessionId": "2018-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "1",
+  "points": 4,
+  "chapters": [
+   "c-baza"
+  ],
+  "topic": "Valoarea expresiei 2018/3/22",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2018-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2a",
+  "points": 6,
+  "chapters": [
+   "pseudocod",
+   "algoritmi-numere"
+  ],
+  "topic": "Ce se afișează pentru n=9: tripletele x<y≤[n/3], z=n-x-y, cu z și x de aceeași paritate",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2018-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2b",
+  "points": 4,
+  "chapters": [
+   "pseudocod"
+  ],
+  "topic": "Cel mai mic număr pentru care simbolul * se afișează o singură dată",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2018-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2c",
+  "points": 6,
+  "chapters": [
+   "pseudocod"
+  ],
+  "topic": "Algoritm echivalent: prima structură cât timp înlocuită cu pentru",
+  "task": "pseudocod"
+ },
+ {
+  "sessionId": "2018-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2d",
+  "points": 10,
+  "chapters": [
+   "pseudocod",
+   "c-baza"
+  ],
+  "topic": "Programul C/C++ corespunzător algoritmului (două cât timp imbricate, triplete)",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2018-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1",
+  "points": 4,
+  "chapters": [
+   "grafuri-orientate"
+  ],
+  "topic": "Matricea de adiacență a unui graf orientat căruia îi poate aparține drumul 1,3,4,3,2",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2018-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "2",
+  "points": 4,
+  "chapters": [
+   "arbori"
+  ],
+  "topic": "Numărul maxim de noduri de grad 4 într-un arbore cu cel mult 3 fii pe nod și 10 noduri de grad 1",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2018-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "3",
+  "points": 6,
+  "chapters": [
+   "structuri"
+  ],
+  "topic": "Definirea structurii meteo (luna, an, tablou de 15 temperaturi reale) și declararea variabilei m",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2018-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "4",
+  "points": 6,
+  "chapters": [
+   "tablouri-2d"
+  ],
+  "topic": "Completarea for-urilor imbricate pentru o matrice 9×9 cu o bandă de 8 lângă diagonala secundară și 1 în rest",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2018-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "5",
+  "points": 10,
+  "chapters": [
+   "siruri-caractere"
+  ],
+  "topic": "Program: verifică dacă un text conține o pereche descentrată (cuvânt obținut prin dublarea caracterului din mijloc)",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2018-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "1",
+  "points": 4,
+  "chapters": [
+   "recursivitate",
+   "algoritmi-numere"
+  ],
+  "topic": "Valoarea f(2203,2018): număr cu 1 unde cifrele de pe aceeași poziție au aceeași paritate",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2018-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "2",
+  "points": 6,
+  "chapters": [
+   "backtracking"
+  ],
+  "topic": "A șasea și a șaptea soluție: aranjamente de 4 mărgele din 5 culori, fără roșu lângă albastru",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2018-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "3",
+  "points": 10,
+  "chapters": [
+   "subprograme",
+   "algoritmi-numere"
+  ],
+  "topic": "Subprogram radical: scrie √n ca x·√y cu x maxim, rezultate prin parametri",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2018-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "4",
+  "points": 10,
+  "chapters": [
+   "fisiere-eficienta",
+   "tablouri-1d"
+  ],
+  "topic": "Inserarea cifrelor x și y într-un șir de cifre din fișier astfel încât numărul asociat să fie minim",
+  "task": "descriere-eficienta"
+ },
+ {
+  "sessionId": "2018-model",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "1",
+  "points": 4,
+  "chapters": [
+   "c-baza"
+  ],
+  "topic": "Ordinea crescătoare a lui x, y, z știind că !(x>=y) && z>y are valoarea 1",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2018-model",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2a",
+  "points": 6,
+  "chapters": [
+   "pseudocod",
+   "algoritmi-numere"
+  ],
+  "topic": "Valorile afișate pentru 3 și 10: termenii șirului lui Fibonacci din [x,y]",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2018-model",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2b",
+  "points": 4,
+  "chapters": [
+   "pseudocod",
+   "algoritmi-numere"
+  ],
+  "topic": "Cel mai mic și cel mai mare y pentru x=18 astfel încât să se afișeze o singură valoare",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2018-model",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2c",
+  "points": 6,
+  "chapters": [
+   "pseudocod"
+  ],
+  "topic": "Algoritm echivalent: structura cât timp înlocuită cu o structură repetitivă cu test final",
+  "task": "pseudocod"
+ },
+ {
+  "sessionId": "2018-model",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2d",
+  "points": 10,
+  "chapters": [
+   "pseudocod",
+   "c-baza"
+  ],
+  "topic": "Programul C/C++ corespunzător algoritmului (termeni Fibonacci dintr-un interval)",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2018-model",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1",
+  "points": 4,
+  "chapters": [
+   "grafuri-orientate"
+  ],
+  "topic": "Numărul vârfurilor cu grad extern nul într-un graf orientat dat prin lista arcelor",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2018-model",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "2",
+  "points": 4,
+  "chapters": [
+   "grafuri-neorientate"
+  ],
+  "topic": "Număr maxim de muchii eliminate din graful complet cu 21 de noduri pentru două componente conexe complete",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2018-model",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "3",
+  "points": 6,
+  "chapters": [
+   "structuri"
+  ],
+  "topic": "Definirea structurii masina cu structură imbricată data (luna, an) și marca; declararea variabilei m",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2018-model",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "4",
+  "points": 6,
+  "chapters": [
+   "siruri-caractere"
+  ],
+  "topic": "Secvență: x primește s dacă are lungime pară, altfel s fără caracterul din mijloc",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2018-model",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "5",
+  "points": 10,
+  "chapters": [
+   "tablouri-2d"
+  ],
+  "topic": "Program: matrice n×n cu 1 pe diagonala secundară și pe vecinii ei din stânga și dreapta, 2 în rest",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2018-model",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "1",
+  "points": 4,
+  "chapters": [
+   "recursivitate"
+  ],
+  "topic": "Valoarea f(20,18) pentru funcția recursivă care înjumătățește cel mai mare argument",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2018-model",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "2",
+  "points": 6,
+  "chapters": [
+   "backtracking"
+  ],
+  "topic": "Ultimele două soluții dinaintea (trova, fado, romanță, baladă, doină): permutări cu fado înaintea romanței",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2018-model",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "3",
+  "points": 10,
+  "chapters": [
+   "subprograme",
+   "algoritmi-numere"
+  ],
+  "topic": "Subprogram divizori: trei divizori x<y<z ai lui n cu x+y+z=n, prin parametri, sau 0",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2018-model",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "4",
+  "points": 10,
+  "chapters": [
+   "fisiere-eficienta",
+   "algoritmi-numere"
+  ],
+  "topic": "Sub-numerele de două cifre care apar o singură dată în numerele din fișier (vector de frecvență)",
+  "task": "descriere-eficienta"
+ },
+ {
+  "sessionId": "2019-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "1",
+  "points": 4,
+  "chapters": [
+   "c-baza"
+  ],
+  "topic": "Valorile lui x și y pentru care x/2+x%y-x/y==0 are valoarea 1",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2019-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2",
+  "points": 4,
+  "chapters": [
+   "recursivitate"
+  ],
+  "topic": "Valoarea f(6) pentru o funcție recursivă cu f(n-1) și f(n-2) în funcție de paritatea lui n",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2019-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "3",
+  "points": 4,
+  "chapters": [
+   "siruri-caractere"
+  ],
+  "topic": "Expresie nenulă dacă și numai dacă litera x este vocală (strchr(\"aeiou\",x))",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2019-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "4",
+  "points": 4,
+  "chapters": [
+   "backtracking"
+  ],
+  "topic": "Al șaptelea număr de 4 cifre distincte din {0,...,5}, generat descrescător",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2019-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "5",
+  "points": 4,
+  "chapters": [
+   "grafuri-neorientate"
+  ],
+  "topic": "Numărul maxim de componente conexe ale unui graf cu 20 de noduri și 10 muchii",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2019-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1a",
+  "points": 6,
+  "chapters": [
+   "pseudocod",
+   "algoritmi-numere"
+  ],
+  "topic": "Valoarea afișată pentru 4,3,11,25: câte numere din [p,q] sunt divizibile cu exact unul dintre m și n",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2019-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1b",
+  "points": 6,
+  "chapters": [
+   "pseudocod",
+   "algoritmi-numere"
+  ],
+  "topic": "Două valori ale lui q pentru m=3, n=5, p=1 astfel încât să se afișeze 10",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2019-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1c",
+  "points": 10,
+  "chapters": [
+   "pseudocod",
+   "c-baza"
+  ],
+  "topic": "Programul C/C++ corespunzător algoritmului (numărare multipli ai lui m sau n)",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2019-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1d",
+  "points": 6,
+  "chapters": [
+   "pseudocod"
+  ],
+  "topic": "Algoritm echivalent: structura cât timp înlocuită cu pentru",
+  "task": "pseudocod"
+ },
+ {
+  "sessionId": "2019-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "2",
+  "points": 6,
+  "chapters": [
+   "grafuri-orientate"
+  ],
+  "topic": "Un drum elementar de lungime maximă într-un graf orientat cu 6 vârfuri dat prin arce",
+  "task": "desen-calcul"
+ },
+ {
+  "sessionId": "2019-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "3",
+  "points": 6,
+  "chapters": [
+   "structuri"
+  ],
+  "topic": "Inițializarea structurii cerc (centru de tip punct, raza) cu raza 1 și centrul în origine",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2019-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "1",
+  "points": 10,
+  "chapters": [
+   "subprograme",
+   "algoritmi-numere"
+  ],
+  "topic": "Subprogram Impare: înlocuiește fiecare cifră impară a lui n cu cifra pară mai mică cu 1 (prin referință)",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2019-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "2",
+  "points": 10,
+  "chapters": [
+   "tablouri-2d"
+  ],
+  "topic": "Program: verifică dacă o matrice m×n (n impar) este simetrică față de coloana din mijloc",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2019-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "3",
+  "points": 10,
+  "chapters": [
+   "fisiere-eficienta",
+   "tablouri-1d"
+  ],
+  "topic": "Afișarea vârfurilor locale (maxime de prefix, inclusiv egalele consecutive) dintr-un șir din fișier",
+  "task": "descriere-eficienta"
+ },
+ {
+  "sessionId": "2019-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "1",
+  "points": 4,
+  "chapters": [
+   "c-baza"
+  ],
+  "topic": "Expresia cu valoarea 0 dintre comparații de caractere (coduri ASCII ale literelor mari și mici)",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2019-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2",
+  "points": 4,
+  "chapters": [
+   "recursivitate",
+   "algoritmi-numere"
+  ],
+  "topic": "Ce afișează f(75,30): algoritmul lui Euclid prin scăderi, recursiv, cu interschimbare",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2019-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "3",
+  "points": 4,
+  "chapters": [
+   "backtracking"
+  ],
+  "topic": "A cincea soluție: torturi cu 3 straturi distincte, ultimul de frișcă sau vanilie (aranjamente cu restricții)",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2019-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "4",
+  "points": 4,
+  "chapters": [
+   "arbori"
+  ],
+  "topic": "Numărul de noduri ale unui arbore cu 4 muchii",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2019-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "5",
+  "points": 4,
+  "chapters": [
+   "grafuri-neorientate"
+  ],
+  "topic": "Ce șir de valori poate reprezenta gradele nodurilor unui graf neorientat cu 6 noduri",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2019-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1a",
+  "points": 6,
+  "chapters": [
+   "pseudocod",
+   "algoritmi-numere"
+  ],
+  "topic": "Valoarea afișată pentru 27102: cifrele nenule ale lui n în ordine crescătoare",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2019-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1b",
+  "points": 6,
+  "chapters": [
+   "pseudocod",
+   "algoritmi-numere"
+  ],
+  "topic": "Trei numere distincte din [10,9999] pentru care se afișează 11",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2019-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1c",
+  "points": 10,
+  "chapters": [
+   "pseudocod",
+   "c-baza"
+  ],
+  "topic": "Programul C/C++ corespunzător algoritmului (ordonarea cifrelor prin parcurgere pentru fiecare x)",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2019-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1d",
+  "points": 6,
+  "chapters": [
+   "pseudocod"
+  ],
+  "topic": "Algoritm echivalent: prima structură cât timp înlocuită cu pentru",
+  "task": "pseudocod"
+ },
+ {
+  "sessionId": "2019-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "2",
+  "points": 6,
+  "chapters": [
+   "siruri-caractere"
+  ],
+  "topic": "Secvență: a memorează sufixul de 3 caractere al lui b sau șirul nedeterminat",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2019-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "3",
+  "points": 6,
+  "chapters": [
+   "structuri"
+  ],
+  "topic": "Expresie care verifică dacă punctul p coincide cu centrul cercului c (structuri imbricate)",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2019-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "1",
+  "points": 10,
+  "chapters": [
+   "subprograme",
+   "algoritmi-numere"
+  ],
+  "topic": "Subprogram MaxImp: cel mai mare număr din [a,b] pentru care produsul divizorilor impari îl depășește",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2019-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "2",
+  "points": 10,
+  "chapters": [
+   "tablouri-2d"
+  ],
+  "topic": "Program: dimensiunea maximă a unui pătrat din colțul stânga-sus al matricei cu toate elementele egale",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2019-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "3",
+  "points": 10,
+  "chapters": [
+   "fisiere-eficienta",
+   "tablouri-1d"
+  ],
+  "topic": "Afișarea termenilor din fișier: întâi cei impari crescător, apoi cei pari crescător (vector de frecvență)",
+  "task": "descriere-eficienta"
+ },
+ {
+  "sessionId": "2019-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "1",
+  "points": 4,
+  "chapters": [
+   "c-baza"
+  ],
+  "topic": "Expresie echivalentă cu (x<3)&&(y>=5) (negații, De Morgan)",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2019-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2",
+  "points": 4,
+  "chapters": [
+   "recursivitate",
+   "algoritmi-numere"
+  ],
+  "topic": "Completarea apelului recursiv f(m,n,d-1) pentru afișarea cmmdc pornind de la d=x",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2019-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "3",
+  "points": 4,
+  "chapters": [
+   "backtracking"
+  ],
+  "topic": "A șasea soluție: submulțimi de cel puțin două fructe din 5 (băuturi amestecate)",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2019-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "4",
+  "points": 4,
+  "chapters": [
+   "grafuri-neorientate"
+  ],
+  "topic": "Un lanț elementar într-un graf neorientat cu 5 noduri dat prin desen",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2019-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "5",
+  "points": 4,
+  "chapters": [
+   "arbori"
+  ],
+  "topic": "Ce valori pot reprezenta numărul de fii ai celor 6 noduri ale unui arbore cu rădăcină",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2019-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1a",
+  "points": 6,
+  "chapters": [
+   "pseudocod",
+   "algoritmi-numere"
+  ],
+  "topic": "Valoarea afișată pentru 10 și 3: exponentul lui k în descompunerea lui n! (suma exponenților lui k în 1..n)",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2019-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1b",
+  "points": 6,
+  "chapters": [
+   "pseudocod",
+   "algoritmi-numere"
+  ],
+  "topic": "Trei valori ale lui n pentru k=5 astfel încât să se afișeze 10",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2019-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1c",
+  "points": 10,
+  "chapters": [
+   "pseudocod",
+   "c-baza"
+  ],
+  "topic": "Programul C/C++ corespunzător algoritmului (exponentul lui k în produsul 1·2·...·n)",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2019-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1d",
+  "points": 6,
+  "chapters": [
+   "pseudocod"
+  ],
+  "topic": "Algoritm echivalent: prima structură cât timp înlocuită cu pentru",
+  "task": "pseudocod"
+ },
+ {
+  "sessionId": "2019-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "2",
+  "points": 6,
+  "chapters": [
+   "structuri"
+  ],
+  "topic": "Expresie care verifică dacă data d (zi, lună) este anterioară datei evenimentului e (structuri imbricate)",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2019-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "3",
+  "points": 6,
+  "chapters": [
+   "tablouri-2d"
+  ],
+  "topic": "Completarea for-urilor imbricate pentru matricea 5×5 cu a[i][j]=5-min(i,j)",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2019-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "1",
+  "points": 10,
+  "chapters": [
+   "subprograme",
+   "algoritmi-numere"
+  ],
+  "topic": "Subprogram Egal: returnează 1 dacă toate cifrele impare ale lui n sunt egale",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2019-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "2",
+  "points": 10,
+  "chapters": [
+   "siruri-caractere"
+  ],
+  "topic": "Program: afișează cuvintele dintr-un text care au exact n litere sau nu exista",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2019-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "3",
+  "points": 10,
+  "chapters": [
+   "fisiere-eficienta",
+   "algoritmi-numere"
+  ],
+  "topic": "Primii n termeni ai șirului f(i)=f(i-1)+f(i-2)-f(i-3), scriși în ordine inversă în fișier",
+  "task": "descriere-eficienta"
+ },
+ {
+  "sessionId": "2019-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "1",
+  "points": 4,
+  "chapters": [
+   "c-baza"
+  ],
+  "topic": "Expresia cu valoarea 1 dintre egalități cu împărțiri și înmulțiri întregi (21, 19, 3)",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2019-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2",
+  "points": 4,
+  "chapters": [
+   "backtracking"
+  ],
+  "topic": "Soluția generată imediat înainte de (galben, verde, alb): aranjamente de 3 culori din 5 (drapele)",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2019-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "3",
+  "points": 4,
+  "chapters": [
+   "recursivitate",
+   "algoritmi-numere"
+  ],
+  "topic": "Condiția de oprire pentru care f(2019,1) returnează numărul divizorilor lui 2019 (divizori în perechi până la √n)",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2019-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "4",
+  "points": 4,
+  "chapters": [
+   "grafuri-neorientate"
+  ],
+  "topic": "Trei noduri care nu aparțin niciunui ciclu într-un graf cu 8 noduri dat prin muchii",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2019-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "5",
+  "points": 4,
+  "chapters": [
+   "arbori"
+  ],
+  "topic": "Numărul maxim de frunze ale unui arbore cu 19 noduri în care fiii lui i sunt în [i+1,2i-1]",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2019-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1a",
+  "points": 6,
+  "chapters": [
+   "pseudocod",
+   "algoritmi-numere"
+  ],
+  "topic": "Valoarea afișată pentru 5,19,4: cel mai mic număr din [a,b] cu exponent minim nenul al lui k",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2019-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1b",
+  "points": 6,
+  "chapters": [
+   "pseudocod",
+   "algoritmi-numere"
+  ],
+  "topic": "Cea mai mică și cea mai mare valoare a lui a pentru b=2019, k=5 astfel încât să se afișeze 0",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2019-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1c",
+  "points": 10,
+  "chapters": [
+   "pseudocod",
+   "c-baza"
+  ],
+  "topic": "Programul C/C++ corespunzător algoritmului (exponentul lui k pentru fiecare număr din interval)",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2019-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1d",
+  "points": 6,
+  "chapters": [
+   "pseudocod"
+  ],
+  "topic": "Algoritm echivalent: prima structură cât timp înlocuită cu pentru",
+  "task": "pseudocod"
+ },
+ {
+  "sessionId": "2019-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "2",
+  "points": 6,
+  "chapters": [
+   "structuri"
+  ],
+  "topic": "Definirea structurii eveniment cu structură imbricată data (zi, luna) și id; declararea variabilei e",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2019-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "3",
+  "points": 6,
+  "chapters": [
+   "tablouri-2d"
+  ],
+  "topic": "Completarea for-urilor imbricate pentru matricea 5×5 cu a[i][j]=2*i+j",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2019-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "1",
+  "points": 10,
+  "chapters": [
+   "subprograme",
+   "algoritmi-numere"
+  ],
+  "topic": "Subprogram inserare: inserează între oricare două cifre alăturate valoarea absolută a diferenței lor",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2019-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "2",
+  "points": 10,
+  "chapters": [
+   "siruri-caractere"
+  ],
+  "topic": "Program: scrie numele unei instituții fără prescurtări (COLEG., NAT., LIC., TEOR. → cuvinte complete)",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2019-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "3",
+  "points": 10,
+  "chapters": [
+   "fisiere-eficienta",
+   "tablouri-1d"
+  ],
+  "topic": "Verifică dacă un șir de 2n numere este paritar (comparații de paritate între cele două jumătăți)",
+  "task": "descriere-eficienta"
+ },
+ {
+  "sessionId": "2019-model",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "1",
+  "points": 4,
+  "chapters": [
+   "c-baza",
+   "algoritmi-numere"
+  ],
+  "topic": "Expresie adevărată dacă și numai dacă n este divizibil cu 20, dar nu cu 19",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2019-model",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2",
+  "points": 4,
+  "chapters": [
+   "recursivitate",
+   "algoritmi-numere"
+  ],
+  "topic": "Apelul care afișează descrescător divizorii proprii ai lui 1000 (afișare după apelul recursiv)",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2019-model",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "3",
+  "points": 4,
+  "chapters": [
+   "backtracking"
+  ],
+  "topic": "Soluția dinaintea (geranium, iasomie, paciuli): combinări de 3 esențe din 5",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2019-model",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "4",
+  "points": 4,
+  "chapters": [
+   "arbori"
+  ],
+  "topic": "Numărul de frunze ale unui arbore cu 10 noduri dat prin vectorul de tați",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2019-model",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "5",
+  "points": 4,
+  "chapters": [
+   "grafuri-neorientate",
+   "arbori"
+  ],
+  "topic": "Numărul maxim de noduri ale unui graf conex cu 10 muchii",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2019-model",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1a",
+  "points": 6,
+  "chapters": [
+   "pseudocod"
+  ],
+  "topic": "Valorile afișate pentru n=7: 1, 2 2, 3 3 3, ... până se consumă n",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2019-model",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1b",
+  "points": 6,
+  "chapters": [
+   "pseudocod",
+   "algoritmi-numere"
+  ],
+  "topic": "Cel mai mic și cel mai mare n pentru care ultima valoare afișată este 10",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2019-model",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1c",
+  "points": 10,
+  "chapters": [
+   "pseudocod",
+   "c-baza"
+  ],
+  "topic": "Programul C/C++ corespunzător algoritmului (afișarea lui k de k ori)",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2019-model",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1d",
+  "points": 6,
+  "chapters": [
+   "pseudocod"
+  ],
+  "topic": "Algoritm echivalent: o structură cât timp înlocuită cu o structură repetitivă de alt tip",
+  "task": "pseudocod"
+ },
+ {
+  "sessionId": "2019-model",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "2",
+  "points": 6,
+  "chapters": [
+   "structuri"
+  ],
+  "topic": "Definirea structurii complex (pre, pim) și declararea tabloului z de 20 de numere complexe",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2019-model",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "3",
+  "points": 6,
+  "chapters": [
+   "tablouri-2d"
+  ],
+  "topic": "Completarea for-urilor imbricate pentru matricea 5×5 cu valorile 1..25 pe linii (a[i][j]=(i-1)*5+j)",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2019-model",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "1",
+  "points": 10,
+  "chapters": [
+   "subprograme",
+   "algoritmi-numere"
+  ],
+  "topic": "Subprogram CifrePrime: returnează suma cifrelor prime ale lui n",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2019-model",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "2",
+  "points": 10,
+  "chapters": [
+   "siruri-caractere"
+  ],
+  "topic": "Program: șir din prima consoană a primului cuvânt, prima vocală a celui de-al doilea și ultima literă a ultimului",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2019-model",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "3",
+  "points": 10,
+  "chapters": [
+   "fisiere-eficienta",
+   "tablouri-1d"
+  ],
+  "topic": "Gradul maxim al unui interval prieten (valori consecutive toate prezente) pentru un șir din fișier (vector de frecvență)",
+  "task": "descriere-eficienta"
+ },
+ {
+  "sessionId": "2020-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "1",
+  "points": 4,
+  "chapters": [
+   "c-baza"
+  ],
+  "topic": "Valoarea expresiei 3+5.0/2+2 (împărțire reală)",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2020-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2",
+  "points": 4,
+  "chapters": [
+   "recursivitate",
+   "tablouri-1d"
+  ],
+  "topic": "Elementele inițiale ale tabloului v pentru care apelul recursiv f(0,v) afișează 2020",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2020-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "3",
+  "points": 4,
+  "chapters": [
+   "backtracking"
+  ],
+  "topic": "A șasea soluție: 4 sume distincte descrescătoare, multipli de 10, cu suma 200",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2020-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "4",
+  "points": 4,
+  "chapters": [
+   "arbori"
+  ],
+  "topic": "Numărul de frunze ale unui arbore cu 10 noduri dat prin vectorul de tați",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2020-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "5",
+  "points": 4,
+  "chapters": [
+   "grafuri-neorientate"
+  ],
+  "topic": "Numărul grafurilor parțiale conexe, diferite de graful dat prin matrice de adiacență (5 noduri)",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2020-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1a",
+  "points": 6,
+  "chapters": [
+   "pseudocod",
+   "algoritmi-numere"
+  ],
+  "topic": "Valorile afișate pentru 240107: pentru fiecare cifră pară 0,2,...,8 se afișează 1 dacă apare în număr, altfel 0",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2020-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1b",
+  "points": 6,
+  "chapters": [
+   "pseudocod",
+   "algoritmi-numere"
+  ],
+  "topic": "Cel mai mic și cel mai mare număr de 6 cifre distincte care conțin toate cifrele pare",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2020-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1c",
+  "points": 10,
+  "chapters": [
+   "pseudocod",
+   "c-baza"
+  ],
+  "topic": "Programul C/C++ corespunzător algoritmului (două structuri repetă imbricate, căutarea unei cifre)",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2020-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1d",
+  "points": 6,
+  "chapters": [
+   "pseudocod"
+  ],
+  "topic": "Algoritm echivalent: a doua structură repetă...până când înlocuită cu o structură repetitivă de alt tip",
+  "task": "pseudocod"
+ },
+ {
+  "sessionId": "2020-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "2",
+  "points": 6,
+  "chapters": [
+   "structuri"
+  ],
+  "topic": "Definirea structurii calculator (monitor, structură imbricată memorie cu interna și externa) și declararea lui c",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2020-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "3",
+  "points": 6,
+  "chapters": [
+   "tablouri-2d"
+  ],
+  "topic": "Completarea for-urilor imbricate pentru o matrice 9×9 cu '<' într-un triunghi de jos și '>' în rest",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2020-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "1",
+  "points": 10,
+  "chapters": [
+   "subprograme",
+   "algoritmi-numere"
+  ],
+  "topic": "Subprogram suma: returnează suma divizorilor comuni ai lui a și b",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2020-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "2",
+  "points": 10,
+  "chapters": [
+   "siruri-caractere"
+  ],
+  "topic": "Program: rotește spre stânga fiecare cuvânt de cel puțin trei litere dintr-un text",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2020-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "3",
+  "points": 10,
+  "chapters": [
+   "fisiere-eficienta",
+   "tablouri-1d"
+  ],
+  "topic": "Verifică dacă numerele din fișier pot fi rearanjate într-un șir palindromic (vector de frecvență)",
+  "task": "descriere-eficienta"
+ },
+ {
+  "sessionId": "2020-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "1",
+  "points": 4,
+  "chapters": [
+   "c-baza"
+  ],
+  "topic": "Valoarea maximă a expresiei x%2020",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2020-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2",
+  "points": 4,
+  "chapters": [
+   "recursivitate"
+  ],
+  "topic": "Apelul pentru care f (afișează * și apelează f((x+1)/2) cât timp x>5) afișează * de trei ori",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2020-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "3",
+  "points": 4,
+  "chapters": [
+   "backtracking"
+  ],
+  "topic": "A șasea soluție: submulțimi de 3 sau 4 fructe din 5 (combinări)",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2020-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "4",
+  "points": 4,
+  "chapters": [
+   "arbori"
+  ],
+  "topic": "Un frate al nodului 4 într-un arbore dat prin vectorul de tați",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2020-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "5",
+  "points": 4,
+  "chapters": [
+   "grafuri-neorientate"
+  ],
+  "topic": "Numărul minim de muchii ale unui graf eulerian cu 5 noduri care are un nod de grad 4",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2020-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1a",
+  "points": 6,
+  "chapters": [
+   "pseudocod",
+   "algoritmi-numere"
+  ],
+  "topic": "Ce se afișează pentru 247388: m scade 2·c pentru cifrele <5 și crește cu c pentru celelalte",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2020-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1b",
+  "points": 6,
+  "chapters": [
+   "pseudocod",
+   "algoritmi-numere"
+  ],
+  "topic": "Două numere de 3 cifre distincte pentru care se afișează DA (m=0)",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2020-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1c",
+  "points": 10,
+  "chapters": [
+   "pseudocod",
+   "c-baza"
+  ],
+  "topic": "Programul C/C++ corespunzător algoritmului (parcurgerea cifrelor cu repetă)",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2020-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1d",
+  "points": 6,
+  "chapters": [
+   "pseudocod"
+  ],
+  "topic": "Algoritm echivalent: repetă...până când înlocuită cu o structură repetitivă cu test inițial",
+  "task": "pseudocod"
+ },
+ {
+  "sessionId": "2020-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "2",
+  "points": 6,
+  "chapters": [
+   "structuri"
+  ],
+  "topic": "Definirea structurii procesor (producator, frecventa, pret) și declararea tabloului p de 20 de elemente",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2020-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "3",
+  "points": 6,
+  "chapters": [
+   "tablouri-2d",
+   "tablouri-1d"
+  ],
+  "topic": "Secvență: ordonează crescător elementele pare de pe coloana a 3-a, celelalte rămân pe loc",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2020-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "1",
+  "points": 10,
+  "chapters": [
+   "subprograme",
+   "algoritmi-numere"
+  ],
+  "topic": "Subprogram kpn: al k-lea p-număr din [a,b] (aceeași paritate cu suma divizorilor) sau -1",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2020-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "2",
+  "points": 10,
+  "chapters": [
+   "siruri-caractere"
+  ],
+  "topic": "Program: înlocuiește fiecare cuvânt cu număr impar de litere cu cuvântul din text aflat în oglindă cu el",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2020-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "3",
+  "points": 10,
+  "chapters": [
+   "fisiere-eficienta"
+  ],
+  "topic": "Intervalul (a,b) de lungime minimă care conține toți termenii de două cifre din fișier (minim și maxim)",
+  "task": "descriere-eficienta"
+ },
+ {
+  "sessionId": "2020-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "1",
+  "points": 4,
+  "chapters": [
+   "c-baza"
+  ],
+  "topic": "Valoarea minimă a expresiei (x-999)%1000 pentru x din [1000,2000]",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2020-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2",
+  "points": 4,
+  "chapters": [
+   "recursivitate",
+   "algoritmi-numere"
+  ],
+  "topic": "Ce afișează f(9): afișări înainte și după apelul f(x/2), în funcție de paritate",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2020-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "3",
+  "points": 4,
+  "chapters": [
+   "backtracking"
+  ],
+  "topic": "Al șaselea meniu generat: aranjamente de 4 feluri din 6 cu condiții de ordine și excludere",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2020-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "4",
+  "points": 4,
+  "chapters": [
+   "grafuri-orientate"
+  ],
+  "topic": "Numărul de componente tare conexe ale unui graf orientat cu 5 vârfuri dat prin desen",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2020-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "5",
+  "points": 4,
+  "chapters": [
+   "arbori"
+  ],
+  "topic": "Numărul maxim de noduri cu același tată într-un arbore cu 20 de noduri, dintre care 10 frunze",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2020-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1a",
+  "points": 6,
+  "chapters": [
+   "pseudocod",
+   "algoritmi-numere"
+  ],
+  "topic": "Ce se afișează pentru 5,127,2019,1005,7,1900: suma numerelor obținute prin tăierea cifrelor finale cât timp cresc",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2020-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1b",
+  "points": 6,
+  "chapters": [
+   "pseudocod",
+   "algoritmi-numere"
+  ],
+  "topic": "Set de numere distincte de 4 cifre pentru care se afișează niciunul",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2020-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1c",
+  "points": 10,
+  "chapters": [
+   "pseudocod",
+   "c-baza"
+  ],
+  "topic": "Programul C/C++ corespunzător algoritmului (pentru cu cât timp pe cifre)",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2020-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1d",
+  "points": 6,
+  "chapters": [
+   "pseudocod"
+  ],
+  "topic": "Algoritm echivalent: structura pentru înlocuită cu o structură repetitivă de alt tip",
+  "task": "pseudocod"
+ },
+ {
+  "sessionId": "2020-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "2",
+  "points": 6,
+  "chapters": [
+   "structuri"
+  ],
+  "topic": "Definirea structurii figura (centru cu x și y, raza) și declararea variabilei c",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2020-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "3",
+  "points": 6,
+  "chapters": [
+   "tablouri-2d"
+  ],
+  "topic": "Completarea for-urilor imbricate: '+' sub diagonala principală, litere 'a'+(j-i) pe și deasupra ei",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2020-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "1",
+  "points": 10,
+  "chapters": [
+   "subprograme",
+   "algoritmi-numere"
+  ],
+  "topic": "Subprogram multiplu: cel mai mic multiplu nenul al lui n care este pătrat perfect",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2020-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "2",
+  "points": 10,
+  "chapters": [
+   "siruri-caractere"
+  ],
+  "topic": "Program: transformă în majuscule literele din interiorul citatelor delimitate de < și >",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2020-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "3",
+  "points": 10,
+  "chapters": [
+   "fisiere-eficienta"
+  ],
+  "topic": "Vârful din șir (mai mare decât vecinii) cu diferența minimă între vecini, cel mai mare la egalitate",
+  "task": "descriere-eficienta"
+ },
+ {
+  "sessionId": "2020-model",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "1",
+  "points": 4,
+  "chapters": [
+   "c-baza"
+  ],
+  "topic": "Expresie adevărată dacă și numai dacă x este strict mai mic decât y și decât z (forme cu sume)",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2020-model",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2",
+  "points": 4,
+  "chapters": [
+   "recursivitate",
+   "subprograme"
+  ],
+  "topic": "Care dintre f1 (factorial recursiv), f2 (pas de 2) și f3 (iterativ) dau aceeași valoare pentru n=12",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2020-model",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "3",
+  "points": 4,
+  "chapters": [
+   "backtracking"
+  ],
+  "topic": "A șasea soluție: platouri de 3 prăjituri din 5 (combinări), fără căpșune și piersici împreună",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2020-model",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "4",
+  "points": 4,
+  "chapters": [
+   "arbori"
+  ],
+  "topic": "Numărul de fii ai nodului 7 într-un arbore cu rădăcina 5 dat prin muchii",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2020-model",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "5",
+  "points": 4,
+  "chapters": [
+   "grafuri-orientate"
+  ],
+  "topic": "Numărul minim de vârfuri ale unui graf orientat cu 10 arce, 3 componente tare conexe și grade nenule",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2020-model",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1a",
+  "points": 6,
+  "chapters": [
+   "pseudocod",
+   "algoritmi-numere"
+  ],
+  "topic": "Valoarea afișată pentru 21, 38, 4: suma multiplilor lui x parcurși din ambele capete ale intervalului",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2020-model",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1b",
+  "points": 6,
+  "chapters": [
+   "pseudocod",
+   "algoritmi-numere"
+  ],
+  "topic": "Cea mai mică și cea mai mare valoare a lui n pentru m=20, x=2020 astfel încât să se afișeze 2020",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2020-model",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1c",
+  "points": 10,
+  "chapters": [
+   "pseudocod",
+   "c-baza"
+  ],
+  "topic": "Programul C/C++ corespunzător algoritmului (repetă cu doi indici m și n)",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2020-model",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1d",
+  "points": 6,
+  "chapters": [
+   "pseudocod"
+  ],
+  "topic": "Algoritm echivalent: repetă...până când înlocuită cu o structură de alt tip",
+  "task": "pseudocod"
+ },
+ {
+  "sessionId": "2020-model",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "2",
+  "points": 6,
+  "chapters": [
+   "structuri"
+  ],
+  "topic": "Definirea structurii parcare (id, numar, pret) și declararea tabloului p de 20 de zone",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2020-model",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "3",
+  "points": 6,
+  "chapters": [
+   "tablouri-2d"
+  ],
+  "topic": "Secvență care afișează indicii liniilor matricei 5×7 al căror prim sau ultim element este 2020",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2020-model",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "1",
+  "points": 10,
+  "chapters": [
+   "subprograme",
+   "algoritmi-numere"
+  ],
+  "topic": "Subprogram duplicare: dublează fiecare cifră impară a lui n, rezultat prin parametrul d sau -1",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2020-model",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "2",
+  "points": 10,
+  "chapters": [
+   "siruri-caractere"
+  ],
+  "topic": "Program: afișează întâi cuvintele cu cel puțin n litere, apoi pe celelalte, sau nu exista",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2020-model",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "3",
+  "points": 10,
+  "chapters": [
+   "fisiere-eficienta"
+  ],
+  "topic": "Câte valori din [1,n] lipsesc dintr-un șir descrescător din fișier (n până la 10^9, fără vector)",
+  "task": "descriere-eficienta"
+ },
+ {
+  "sessionId": "2021-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "1",
+  "points": 4,
+  "chapters": [
+   "c-baza"
+  ],
+  "topic": "Expresie cu valoarea 1 dacă și numai dacă x și y sunt ambele pare",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2021-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2",
+  "points": 4,
+  "chapters": [
+   "recursivitate",
+   "algoritmi-numere"
+  ],
+  "topic": "Valori n și c pentru care f(n,c) (elimină cifrele egale cu c) returnează 2021",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2021-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "3",
+  "points": 4,
+  "chapters": [
+   "tablouri-2d"
+  ],
+  "topic": "Expresia care accesează un element de pe diagonala secundară a unei matrice 100×100 (m[42][57])",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2021-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "4",
+  "points": 4,
+  "chapters": [
+   "grafuri-neorientate"
+  ],
+  "topic": "Un ciclu elementar într-un graf cu 6 noduri dat prin muchii",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2021-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "5",
+  "points": 4,
+  "chapters": [
+   "arbori"
+  ],
+  "topic": "Numărul minim de noduri pe nivelul 3 al unui arbore cu număr egal de fii pe nivel și niveluri de mărimi distincte",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2021-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1a",
+  "points": 6,
+  "chapters": [
+   "pseudocod",
+   "algoritmi-numere"
+  ],
+  "topic": "Ce se afișează pentru 8 și 5: pentru i de la y la x se afișează 1, 2 dacă nr≥x, 1, iar nr se triplează",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2021-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1b",
+  "points": 6,
+  "chapters": [
+   "pseudocod",
+   "algoritmi-numere"
+  ],
+  "topic": "Două valori ale lui y pentru x=10 astfel încât cifra 2 să fie afișată de exact trei ori",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2021-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1c",
+  "points": 10,
+  "chapters": [
+   "pseudocod",
+   "c-baza"
+  ],
+  "topic": "Programul C/C++ corespunzător algoritmului, cu interschimbare fără funcții predefinite",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2021-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1d",
+  "points": 6,
+  "chapters": [
+   "pseudocod"
+  ],
+  "topic": "Algoritm echivalent: structura pentru (pas -1) înlocuită cu o structură repetitivă cu test inițial",
+  "task": "pseudocod"
+ },
+ {
+  "sessionId": "2021-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "2",
+  "points": 6,
+  "chapters": [
+   "backtracking"
+  ],
+  "topic": "Cele două soluții de după (ciocârlie, privighetoare, scatiu): grupuri de cel puțin 2 păsări, fără mierlă cu privighetoare",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2021-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "3",
+  "points": 6,
+  "chapters": [
+   "structuri",
+   "algoritmi-numere"
+  ],
+  "topic": "Secvență care memorează în fs fracția 2020/2021 - f (structură fractie), fără alte variabile",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2021-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "1",
+  "points": 10,
+  "chapters": [
+   "subprograme",
+   "algoritmi-numere"
+  ],
+  "topic": "Subprogram divPrim: suma divizorilor primi ai lui n care apar la putere impară, prin parametrul s",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2021-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "2",
+  "points": 10,
+  "chapters": [
+   "siruri-caractere"
+  ],
+  "topic": "Program: afișează primele k cuvinte citite care se termină cu vocală sau nu exista",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2021-sesiunea-de-vara",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "3",
+  "points": 10,
+  "chapters": [
+   "fisiere-eficienta",
+   "algoritmi-numere"
+  ],
+  "topic": "Ultimii doi termeni consecutivi din șir care au ca sufix numărul de 3 cifre x",
+  "task": "descriere-eficienta"
+ },
+ {
+  "sessionId": "2021-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "1",
+  "points": 4,
+  "chapters": [
+   "c-baza"
+  ],
+  "topic": "Expresia C/C++ corespunzătoare unei expresii aritmetice cu fracții ((x+y)/5+(x-y)/2)/(x+2)",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2021-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2",
+  "points": 4,
+  "chapters": [
+   "recursivitate",
+   "algoritmi-numere"
+  ],
+  "topic": "Valoarea f(1234) pentru funcția recursivă care adună cifrele impare ((n%2)*(n%10)+f(n/10))",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2021-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "3",
+  "points": 4,
+  "chapters": [
+   "backtracking"
+  ],
+  "topic": "A șasea soluție: numere cu cifre distincte având suma cifrelor 6",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2021-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "4",
+  "points": 4,
+  "chapters": [
+   "arbori",
+   "grafuri-neorientate"
+  ],
+  "topic": "Numărul de cicluri elementare după adăugarea unei muchii la un arbore cu 10 noduri",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2021-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "5",
+  "points": 4,
+  "chapters": [
+   "grafuri-neorientate"
+  ],
+  "topic": "Numărul valorilor nule din matricea de adiacență a unui graf cu 21 de noduri (muchie dacă au aceeași ultimă cifră)",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2021-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1a",
+  "points": 6,
+  "chapters": [
+   "pseudocod",
+   "algoritmi-numere"
+  ],
+  "topic": "Ce se afișează pentru 15, 3, 4: numerele i≤n divizibile cu exact unul dintre x și y",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2021-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1b",
+  "points": 6,
+  "chapters": [
+   "pseudocod",
+   "algoritmi-numere"
+  ],
+  "topic": "Două seturi distincte de date pentru care se afișează 0",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2021-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1c",
+  "points": 10,
+  "chapters": [
+   "pseudocod",
+   "c-baza"
+  ],
+  "topic": "Programul C/C++ corespunzător algoritmului (divizibilitate cu exact unul dintre x și y)",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2021-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1d",
+  "points": 6,
+  "chapters": [
+   "pseudocod"
+  ],
+  "topic": "Algoritm echivalent: structura pentru înlocuită cu o structură repetitivă cu test inițial",
+  "task": "pseudocod"
+ },
+ {
+  "sessionId": "2021-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "2",
+  "points": 6,
+  "chapters": [
+   "siruri-caractere"
+  ],
+  "topic": "Șirul obținut din \"ROMANIA\" după interschimbări s[i] cu s[i-j] pentru j=3..0",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2021-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "3",
+  "points": 6,
+  "chapters": [
+   "structuri"
+  ],
+  "topic": "Inițializarea anului nașterii (în structura imbricată dp) și a venitului primului angajat din tabloul a",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2021-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "1",
+  "points": 10,
+  "chapters": [
+   "subprograme",
+   "algoritmi-numere"
+  ],
+  "topic": "Subprogram cuburi: afișează descrescător primele n cuburi perfecte nenule",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2021-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "2",
+  "points": 10,
+  "chapters": [
+   "tablouri-2d"
+  ],
+  "topic": "Program: matrice n×n cu multiplii lui k pe diagonala principală și numere consecutive pe fiecare linie",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2021-sesiunea-de-toamna",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "3",
+  "points": 10,
+  "chapters": [
+   "fisiere-eficienta",
+   "algoritmi-numere"
+  ],
+  "topic": "Numărul de perechi (x din A, y din B) cu ultimele două cifre egale, eventual inversate (vectori de frecvență)",
+  "task": "descriere-eficienta"
+ },
+ {
+  "sessionId": "2021-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "1",
+  "points": 4,
+  "chapters": [
+   "c-baza",
+   "algoritmi-numere"
+  ],
+  "topic": "Expresia cu valoarea 1 dacă 2021 divide x (x%(x/2021)==0 și variante)",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2021-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2",
+  "points": 4,
+  "chapters": [
+   "backtracking"
+  ],
+  "topic": "Două soluții consecutive la generarea numerelor formate cu cifrele lui 2021, mai mici decât acesta",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2021-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "3",
+  "points": 4,
+  "chapters": [
+   "structuri"
+  ],
+  "topic": "Instrucțiunea de atribuire corectă sintactic pentru un tablou de structuri masina (x[1]=y)",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2021-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "4",
+  "points": 4,
+  "chapters": [
+   "arbori"
+  ],
+  "topic": "Numărul de fii ai nodului 4 într-un arbore dat prin vectorul de tați",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2021-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "5",
+  "points": 4,
+  "chapters": [
+   "grafuri-neorientate"
+  ],
+  "topic": "Numărul de noduri ale unui graf complet cu 210 muchii",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2021-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1a",
+  "points": 6,
+  "chapters": [
+   "pseudocod"
+  ],
+  "topic": "Caracterele afișate pentru 2 și 9: câte * pentru numerele impare din [m,n] (după interschimbare)",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2021-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1b",
+  "points": 6,
+  "chapters": [
+   "pseudocod",
+   "algoritmi-numere"
+  ],
+  "topic": "Două valori ale lui m pentru n=79 astfel încât să se afișeze de 40 de ori *",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2021-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1c",
+  "points": 10,
+  "chapters": [
+   "pseudocod",
+   "c-baza"
+  ],
+  "topic": "Programul C/C++ corespunzător algoritmului, cu interschimbare fără funcții predefinite",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2021-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1d",
+  "points": 6,
+  "chapters": [
+   "pseudocod"
+  ],
+  "topic": "Algoritm echivalent: structura cât timp înlocuită cu o structură repetitivă cu test final",
+  "task": "pseudocod"
+ },
+ {
+  "sessionId": "2021-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "2",
+  "points": 6,
+  "chapters": [
+   "recursivitate"
+  ],
+  "topic": "Valorile f(2) și f(21) pentru f(x)=x-f(x-2), cu oprire la x≤4",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2021-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "3",
+  "points": 6,
+  "chapters": [
+   "siruri-caractere"
+  ],
+  "topic": "Ce afișează x+3 pentru \"bac2021\" și caracterele care nu sunt cifre (strchr)",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2021-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "1",
+  "points": 10,
+  "chapters": [
+   "subprograme",
+   "algoritmi-numere"
+  ],
+  "topic": "Subprogram imog: verifică dacă x și y sunt impar-oglindite (după eliminarea cifrelor pare), prin parametrul rez",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2021-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "2",
+  "points": 10,
+  "chapters": [
+   "tablouri-2d"
+  ],
+  "topic": "Program: interschimbă elementele de pe linia k din stânga diagonalei principale cu cele de pe coloana k de deasupra ei",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2021-sesiunea-speciala",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "3",
+  "points": 10,
+  "chapters": [
+   "fisiere-eficienta",
+   "algoritmi-numere"
+  ],
+  "topic": "Termenii ≤ y ai șirului f(n)=f(n-1)+2n, scriși în ordine inversă în fișier, pornind de la doi termeni consecutivi",
+  "task": "descriere-eficienta"
+ },
+ {
+  "sessionId": "2021-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "1",
+  "points": 4,
+  "chapters": [
+   "c-baza"
+  ],
+  "topic": "Intervalul pentru care !(x<2001) && !(x<2002 || x>2020) && !(x>2021) are valoarea 1",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2021-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2",
+  "points": 4,
+  "chapters": [
+   "backtracking"
+  ],
+  "topic": "Al câtelea număr generat este 8, la generarea numerelor formate cu cifrele lui 289, mai mici decât acesta",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2021-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "3",
+  "points": 4,
+  "chapters": [
+   "structuri"
+  ],
+  "topic": "Atribuirea corectă sintactic pentru o structură site cu structură imbricată vizite",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2021-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "4",
+  "points": 4,
+  "chapters": [
+   "recursivitate",
+   "algoritmi-numere"
+  ],
+  "topic": "Condiția care completează funcția recursivă pentru cmmdc(50,2020) prin scăderi repetate",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2021-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "5",
+  "points": 4,
+  "chapters": [
+   "arbori",
+   "grafuri-neorientate"
+  ],
+  "topic": "Numărul de muchii ale unei păduri cu 40 de noduri și 5 componente conexe (arbori)",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2021-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1a",
+  "points": 6,
+  "chapters": [
+   "pseudocod",
+   "algoritmi-numere"
+  ],
+  "topic": "Valoarea afișată pentru 35210579: număr din cifrele nenule, puse la stânga sau la dreapta după cifra următoare",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2021-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1b",
+  "points": 6,
+  "chapters": [
+   "pseudocod",
+   "algoritmi-numere"
+  ],
+  "topic": "Două numere de 4 cifre pentru care se afișează 212",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2021-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1c",
+  "points": 10,
+  "chapters": [
+   "pseudocod",
+   "c-baza"
+  ],
+  "topic": "Programul C/C++ corespunzător algoritmului (prelucrarea cifrelor cu repetă)",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2021-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1d",
+  "points": 6,
+  "chapters": [
+   "pseudocod"
+  ],
+  "topic": "Algoritm echivalent: repetă...până când înlocuită cu o structură repetitivă cu test inițial",
+  "task": "pseudocod"
+ },
+ {
+  "sessionId": "2021-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "2",
+  "points": 6,
+  "chapters": [
+   "grafuri-neorientate"
+  ],
+  "topic": "Un lanț neelementar și un ciclu elementar într-un graf cu 6 noduri dat prin liste de adiacență",
+  "task": "desen-calcul"
+ },
+ {
+  "sessionId": "2021-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "3",
+  "points": 6,
+  "chapters": [
+   "siruri-caractere"
+  ],
+  "topic": "Șirul obținut din \"ELITIST\" după atribuiri de caractere s[i] (cod ASCII s[1]+i/2)",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2021-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "1",
+  "points": 10,
+  "chapters": [
+   "subprograme",
+   "algoritmi-numere"
+  ],
+  "topic": "Subprogram putere: factorul prim cu exponentul cel mai mic din descompunerea lui n (cel mai mic la egalitate)",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2021-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "2",
+  "points": 10,
+  "chapters": [
+   "tablouri-2d"
+  ],
+  "topic": "Program: deplasare circulară spre dreapta a elementelor de pe linia k aflate în stânga diagonalei principale",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2021-simulare-clasa-a-xii-a",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "3",
+  "points": 10,
+  "chapters": [
+   "fisiere-eficienta",
+   "tablouri-1d"
+  ],
+  "topic": "Suma totală plătită: 10 lei pe fiecare latură distinctă plus aria fiecărui element (vector de frecvență)",
+  "task": "descriere-eficienta"
+ },
+ {
+  "sessionId": "2021-model",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "1",
+  "points": 4,
+  "chapters": [
+   "c-baza"
+  ],
+  "topic": "Valoarea expresiei 21/2*2-5",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2021-model",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "2",
+  "points": 4,
+  "chapters": [
+   "structuri"
+  ],
+  "topic": "Secvența corectă care afișează câmpurile zi, luna, an ale structurii data",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2021-model",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "3",
+  "points": 4,
+  "chapters": [
+   "recursivitate"
+  ],
+  "topic": "Valoarea f(3,1) pentru o funcție recursivă cu parametru transmis prin valoare (f(n-1,x)-x)",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2021-model",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "4",
+  "points": 4,
+  "chapters": [
+   "arbori"
+  ],
+  "topic": "Numărul maxim de frunze ale unui arbore cu 8 noduri, în funcție de rădăcina aleasă",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2021-model",
+  "variant2009": null,
+  "subiect": "I",
+  "item": "5",
+  "points": 4,
+  "chapters": [
+   "grafuri-neorientate",
+   "arbori"
+  ],
+  "topic": "Câte muchii se elimină din graful complet cu 21 de noduri pentru a obține un graf parțial conex fără cicluri",
+  "task": "alegere"
+ },
+ {
+  "sessionId": "2021-model",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1a",
+  "points": 6,
+  "chapters": [
+   "pseudocod",
+   "algoritmi-numere"
+  ],
+  "topic": "Numărul afișat pentru 3845267 și k=3: se adună cifra de după fiecare cifră impară, până la k cifre pare",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2021-model",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1b",
+  "points": 6,
+  "chapters": [
+   "pseudocod",
+   "algoritmi-numere"
+  ],
+  "topic": "Trei numere de 4 cifre pentru care, cu k=2, se afișează 20",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2021-model",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1c",
+  "points": 10,
+  "chapters": [
+   "pseudocod",
+   "c-baza"
+  ],
+  "topic": "Programul C/C++ corespunzător algoritmului (repetă cu condiție dublă de oprire)",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2021-model",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "1d",
+  "points": 6,
+  "chapters": [
+   "pseudocod"
+  ],
+  "topic": "Algoritm echivalent: repetă...până când înlocuită cu o structură repetitivă cu test inițial",
+  "task": "pseudocod"
+ },
+ {
+  "sessionId": "2021-model",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "2",
+  "points": 6,
+  "chapters": [
+   "backtracking"
+  ],
+  "topic": "Ultimele trei numere de 5 cifre strict crescătoare generate care au prima cifră 4",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2021-model",
+  "variant2009": null,
+  "subiect": "II",
+  "item": "3",
+  "points": 6,
+  "chapters": [
+   "siruri-caractere"
+  ],
+  "topic": "Ce se afișează: vocalele din \"A realizat tot\" parcurse de la dreapta, transformate în majuscule",
+  "task": "urmarire"
+ },
+ {
+  "sessionId": "2021-model",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "1",
+  "points": 10,
+  "chapters": [
+   "subprograme",
+   "algoritmi-numere"
+  ],
+  "topic": "Subprogram prime: cele mai mari două numere prime mai mici decât n, prin parametrii x și y",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2021-model",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "2",
+  "points": 10,
+  "chapters": [
+   "tablouri-2d",
+   "algoritmi-numere"
+  ],
+  "topic": "Program: matrice m×n completată descrescător, linie cu linie, cu primele m·n pătrate perfecte pare",
+  "task": "scriere-cod"
+ },
+ {
+  "sessionId": "2021-model",
+  "variant2009": null,
+  "subiect": "III",
+  "item": "3",
+  "points": 10,
+  "chapters": [
+   "fisiere-eficienta",
+   "tablouri-1d"
+  ],
+  "topic": "Suma maximă cheltuită pe un tip de produs și câte tipuri o ating (însumare pe tip în vector)",
+  "task": "descriere-eficienta"
+ }
+]

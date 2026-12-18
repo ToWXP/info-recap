@@ -1,0 +1,217 @@
+{
+  "id": "grafuri-neorientate",
+  "summary": "Un graf neorientat este o mulțime de noduri legate prin muchii fără sens. La examen nu scrii programe cu grafuri: rezolvi pe hârtie o întrebare de număr (câte muchii, câte componente, câte noduri) sau scrii un exemplu (un lanț, un ciclu, un subgraf, o matrice). Aproape totul se rezolvă cu câteva definiții exacte și 6–7 formule.",
+  "whereInExam": "Unde apare: Subiectul I, itemul 4 sau 5 (grilă, 4p) în aproape fiecare sesiune 2019–2026; uneori Subiectul II.2 (6p, răspuns scris). În 2010–2018: Subiectul II.1–II.2 (grilă) și II.3–II.4 (răspuns scris). În 2009: Subiectul II, în aproape fiecare variantă.",
+  "sections": [
+    {
+      "title": "Definiții de bază",
+      "blocks": [
+        { "type": "p", "text": "Un **graf neorientat** G = (V, E) are o mulțime finită de **noduri** (vârfuri) V = {1, 2, …, n} și o mulțime de **muchii** E. O muchie este o pereche neordonată de noduri, scrisă `[x,y]`; `[x,y]` și `[y,x]` sunt aceeași muchie. Notăm cu n numărul de noduri și cu m numărul de muchii." },
+        { "type": "note", "text": "Pe prima pagină a subiectului scrie mereu: „oricare arc/muchie are extremități distincte și oricare două arce/muchii diferă prin cel puțin una dintre extremități”. Deci nu există muchie de la un nod la el însuși și nici două muchii între aceleași două noduri." },
+        { "type": "table", "headers": ["Termen", "Ce înseamnă"], "rows": [
+          ["noduri **adiacente**", "x și y sunt adiacente dacă există muchia `[x,y]`"],
+          ["muchie **incidentă** cu un nod", "muchia `[x,y]` este incidentă cu x și cu y (extremitățile ei)"],
+          ["**gradul** unui nod, d(x)", "numărul de muchii incidente cu x = numărul de vecini ai lui x"],
+          ["nod **izolat**", "nod cu gradul 0"],
+          ["nod **terminal**", "nod cu gradul 1"],
+          ["**graf complet**", "oricare două noduri distincte sunt adiacente; are n(n-1)/2 muchii, fiecare nod are gradul n-1"]
+        ] },
+        { "type": "p", "text": "**Formula gradelor:** suma gradelor tuturor nodurilor este `2m`, pentru că fiecare muchie se numără la ambele extremități. Consecință: numărul nodurilor cu grad impar este mereu **par**." },
+        { "type": "list", "items": [
+          "Gradul unui nod este cel mult n-1.",
+          "Dacă un nod are gradul n-1, nu poate exista niciun nod izolat (nodul de grad n-1 e legat de toți).",
+          "Un șir de numere poate fi șirul gradelor unui graf doar dacă: suma e pară, fiecare valoare e cel mult n-1 și nu apar simultan gradul 0 și gradul n-1. La grilă verifică aceste trei lucruri; de obicei rămâne o singură variantă.",
+          "Exemplu (2023, toamna, I.5): gradele 2, x, 3, 3, y la 5 noduri. Varianta x=y=3 dă suma 14 (pară) și e posibilă; x=0, y=4 e imposibilă (nodul de grad 4 ar fi legat și de nodul izolat); 5 depășește n-1=4; 2 și 3 dau sumă impară."
+        ] },
+        { "type": "p", "text": "**Probleme „număr maxim de noduri” cu grade date** (2024, vara, I.5: 10 muchii, 2 noduri de grad 0, 6 noduri de grad impar, restul de grad par nenul): suma gradelor e 20. Ca să ai cât mai multe noduri, dai fiecărui nod gradul cel mai mic permis: cele 6 noduri impare primesc gradul 1 (total 6), restul de 14 se împarte în noduri de grad 2, adică 7 noduri. Total: 2 + 6 + 7 = **15** noduri." }
+      ]
+    },
+    {
+      "title": "Reprezentarea grafurilor",
+      "blocks": [
+        { "type": "p", "text": "**Matricea de adiacență** este o matrice pătratică `a` cu n linii și n coloane: `a[i][j] = 1` dacă există muchia `[i,j]`, altfel `a[i][j] = 0`. La graful neorientat matricea este **simetrică** față de diagonala principală, iar pe diagonală sunt doar zerouri." },
+        { "type": "list", "items": [
+          "Gradul nodului i = suma elementelor de pe linia i (sau de pe coloana i).",
+          "Numărul de valori 1 din matrice = `2m`.",
+          "Numărul de valori 0 din matrice = `n*n - 2m`.",
+          "Dacă enunțul spune „matricea de adiacență are 10 elemente nenule”, graful are 10/2 = 5 muchii."
+        ] },
+        { "type": "p", "text": "**Listele de adiacență**: pentru fiecare nod scrii lista vecinilor săi (de obicei în ordine crescătoare). Fiecare muchie `[x,y]` apare de două ori: y în lista lui x și x în lista lui y. Lungimea listei lui x este gradul lui x." },
+        { "type": "code", "lang": "text", "code": "Muchii: [1,2] [1,3] [2,3] [4,6]   (n = 6)\n\nMatrice de adiacență      Liste de adiacență\n   1 2 3 4 5 6\n1  0 1 1 0 0 0             1: 2, 3\n2  1 0 1 0 0 0             2: 1, 3\n3  1 1 0 0 0 0             3: 1, 2\n4  0 0 0 0 0 1             4: 6\n5  0 0 0 0 0 0             5: (vidă) - nod izolat\n6  0 0 0 1 0 0             6: 4" },
+        { "type": "p", "text": "Programul de mai jos citește n, m și cele m muchii, construiește matricea și afișează gradele. Nu se cere la examen în forma aceasta, dar te ajută să înțelegi reprezentarea." },
+        { "type": "code", "lang": "cpp", "code": "#include <iostream>\nusing namespace std;\n\nint a[101][101], n, m;\n\nint main()\n{\n    cin >> n >> m;\n    for (int k = 1; k <= m; k++) {\n        int x, y;\n        cin >> x >> y;\n        a[x][y] = a[y][x] = 1;      // neorientat: matrice simetrică\n    }\n    for (int i = 1; i <= n; i++) {\n        int grad = 0;\n        for (int j = 1; j <= n; j++)\n            grad += a[i][j];        // gradul = suma pe linia i\n        cout << \"nodul \" << i << \" are gradul \" << grad << \"\\n\";\n    }\n    return 0;\n}" },
+        { "type": "example", "sessionId": "2026-sesiunea-de-toamna", "variant2009": null, "subiect": "II", "item": "2",
+          "statement": "Un graf neorientat are 8 noduri și 10 muchii. Scrieți numărul de valori nenule și numărul de valori nule din matricea de adiacență a grafului. (6p)",
+          "solution": "Matricea are 8 × 8 = 64 de elemente.\n\nFiecare muchie `[x,y]` pune 1 în două locuri: `a[x][y]` și `a[y][x]`. Deci valori nenule: 2 · 10 = **20**.\n\nValori nule: 64 − 20 = **44**.\n\nBaremul dă 3p pentru fiecare dintre cele două valori." }
+      ]
+    },
+    {
+      "title": "Lanțuri și cicluri",
+      "blocks": [
+        { "type": "table", "headers": ["Termen", "Definiție"], "rows": [
+          ["**lanț**", "o succesiune de noduri x1, x2, …, xk în care oricare două noduri consecutive sunt adiacente"],
+          ["**lungimea** unui lanț", "numărul de muchii din lanț (k noduri → k-1 muchii)"],
+          ["lanț **elementar**", "lanț în care nodurile sunt distincte două câte două"],
+          ["lanț **neelementar**", "lanț în care un nod se repetă (de exemplu 1, 2, 4, 2, 6)"],
+          ["**ciclu**", "lanț în care primul nod este egal cu ultimul și muchiile sunt distincte două câte două"],
+          ["ciclu **elementar**", "ciclu în care, în afară de primul și ultimul, nodurile sunt distincte"]
+        ] },
+        { "type": "note", "text": "Un ciclu se scrie cu primul nod repetat la final: `1,2,3,1`. La 2021 (vara, I.4) varianta `1,2,3` era greșită (nu se închide), `1,2,3,4,5,3,1` era greșită (nodul 3 se repetă, deci ciclul nu e elementar), iar `1,2,3,4,5,6,1` era greșită pentru că nu exista muchia `[6,1]`. Răspuns corect: `1,2,3,1`." },
+        { "type": "list", "items": [
+          "Ca să verifici un lanț: ia pe rând fiecare pereche de noduri consecutive și caută muchia în listă. O singură muchie lipsă anulează varianta.",
+          "Ca să verifici că e elementar: niciun nod nu apare de două ori (la ciclu, doar primul = ultimul).",
+          "Un ciclu are cel puțin 3 muchii. `1,2,1` nu este ciclu (aceeași muchie de două ori).",
+          "Lanț elementar de lungime maximă: lungimea cel mult n-1 (trece prin toate nodurile). Nodurile de grad 1 pot fi doar la capetele lanțului; dacă două noduri de grad 1 au același unic vecin, nu pot fi ambele în același lanț elementar.",
+          "„Noduri care nu aparțin niciunui ciclu” (2019, simulare; 2015, vara): găsește întâi ciclurile (triunghiuri, apoi cicluri mai lungi) și marchează nodurile lor. Ajută să ștergi mental nodurile de grad 1, apoi pe cele rămase cu grad 1, și tot așa: nodurile șterse sigur nu sunt pe niciun ciclu. Atenție: și un nod care doar leagă două cicluri poate să nu fie pe niciun ciclu."
+        ] },
+        { "type": "example", "sessionId": "2026-model", "variant2009": null, "subiect": "I", "item": "5",
+          "statement": "Un graf neorientat are 7 noduri și 8 muchii; șase dintre ele sunt [1,2], [2,5], [2,6], [2,7], [3,7], [4,7]. Unul dintre lanțurile elementare de lungime maximă este 3, 7, 4, 5, 2, 1. Care pot fi celelalte două muchii? a. [1,6] și [4,5]; b. [2,3] și [2,4]; c. [2,3] și [4,5]; d. [2,4] și [5,7].",
+          "solution": "Lanțul dat folosește muchiile [3,7], [7,4], [4,5], [5,2], [2,1]. Dintre ele lipsește din listă doar **[4,5]**, deci ea trebuie să fie una dintre cele două muchii. Rămân a și c.\n\nLanțul dat are lungimea 5 și trebuie să fie de lungime **maximă**, deci nu are voie să existe un lanț elementar de lungime 6 (prin toate cele 7 noduri).\n\na: cu [1,6] există lanțul 6, 1, 2, 5, 4, 7, 3, de lungime 6. Contrazice enunțul.\n\nc: cu [2,3], nodurile 1 și 6 au fiecare un singur vecin, nodul 2. Un lanț prin toate nodurile ar trebui să aibă capetele 1 și 6 și să treacă de două ori prin 2, imposibil. Deci lungimea maximă rămâne 5. Răspuns: **c**." }
+      ]
+    },
+    {
+      "title": "Graf parțial și subgraf",
+      "blocks": [
+        { "type": "p", "text": "**Graf parțial** al lui G: păstrezi **toate nodurile** și elimini zero sau mai multe muchii. **Subgraf** al lui G: elimini zero sau mai multe noduri **împreună cu toate muchiile incidente cu ele**; între nodurile rămase păstrezi toate muchiile care existau." },
+        { "type": "table", "headers": ["Ce numeri", "Formula", "Explicație"], "rows": [
+          ["grafuri parțiale", "2^m", "fiecare muchie e păstrată sau nu (include graful însuși și graful fără muchii)"],
+          ["grafuri parțiale diferite de G", "2^m − 1", "scazi graful însuși"],
+          ["subgrafuri", "2^n − 1", "orice submulțime nevidă de noduri (include graful însuși)"],
+          ["grafuri neorientate distincte cu n noduri", "2^(n(n-1)/2)", "fiecare dintre cele n(n-1)/2 perechi e muchie sau nu (apare în 2009)"]
+        ] },
+        { "type": "note", "text": "Capcana preferată: la subgraf **nu** poți alege ce muchii păstrezi. Dacă păstrezi nodurile 1, 2, 3, păstrezi toate muchiile dintre ele. De aceea un subgraf al grafului complet cu 4 noduri are 0, 1, 3 sau 6 muchii, dar niciodată 2 (2022, simulare, I.5)." },
+        { "type": "list", "items": [
+          "„Subgraf complet cu număr maxim de noduri” (2022, speciala, II.2): cauți cel mai mare grup de noduri legate fiecare cu fiecare. Pornește de la nodurile cu grad mare și verifică toate perechile. Acolo răspunsul era {1,2,3,5}, cu muchiile [1,2], [1,3], [1,5], [2,3], [2,5], [3,5].",
+          "„Grafuri parțiale conexe diferite de G” (2020, vara, I.5): graful avea un ciclu de 4 muchii și o muchie pendantă. Muchia pendantă nu se poate elimina, iar din ciclu se poate elimina o singură muchie (4 moduri). Răspuns: 4.",
+          "Arbore parțial = graf parțial care este arbore (conex, fără cicluri, n-1 muchii). Elimini câte o muchie din fiecare ciclu până rămân n-1 muchii."
+        ] }
+      ]
+    },
+    {
+      "title": "Conexitate și componente conexe",
+      "blocks": [
+        { "type": "p", "text": "Un graf este **conex** dacă între oricare două noduri există un lanț. O **componentă conexă** este un subgraf conex maximal: un grup de noduri legate între ele, fără nicio muchie spre restul. Un nod izolat este singur o componentă conexă." },
+        { "type": "p", "text": "Ca să numeri componentele pe hârtie: ia cel mai mic nod nevizitat, marchează-l și toți vecinii lui, apoi vecinii vecinilor, până nu mai apar noduri noi. Asta e o componentă. Repetă cu următorul nod nemarcat. Nu uita nodurile izolate (cele care nu apar în nicio muchie)." },
+        { "type": "table", "headers": ["Întrebare (n noduri, m muchii)", "Răspuns", "De ce"], "rows": [
+          ["număr minim de muchii ca graful să fie conex", "n − 1", "un arbore"],
+          ["număr maxim de noduri al unui graf conex cu m muchii", "m + 1", "un arbore (2019, model: 10 muchii → 11 noduri)"],
+          ["număr minim de componente conexe", "max(1, n − m)", "fiecare muchie poate uni cel mult două componente"],
+          ["număr maxim de componente conexe", "n − p + 1, unde p e cel mai mic număr cu p(p-1)/2 ≥ m", "pui toate muchiile într-un grup cât mai mic de p noduri, restul rămân izolate"],
+          ["număr maxim de noduri izolate", "n − p (același p)", "la fel"],
+          ["număr maxim de muchii cu k componente", "(n−k+1)(n−k)/2", "o componentă completă cu n−k+1 noduri și k−1 noduri izolate"],
+          ["număr maxim de muchii pentru un graf neconex", "(n−1)(n−2)/2", "cazul k = 2"],
+          ["muchii de adăugat ca un graf cu k componente să devină conex", "k − 1", "o muchie leagă două componente"]
+        ] },
+        { "type": "p", "text": "Exemple rapide: 20 de noduri și 10 muchii (2019, vara): p = 5 (5·4/2 = 10), deci maxim 20 − 5 + 1 = **16** componente. 7 noduri, matrice cu 10 elemente nenule = 5 muchii (2016, toamna): p = 4 (4·3/2 = 6 ≥ 5), deci maxim 7 − 4 + 1 = **4** componente." },
+        { "type": "p", "text": "**Ruperea în componente prin eliminare de muchii.** Ca să obții componente cu un anumit număr de noduri, alegi grupurile de noduri și numeri muchiile care leagă grupuri diferite; acelea se elimină. Alege grupurile astfel încât să tai cât mai puține muchii (taie pe la „gâtuiri”, nodurile prin care trec puține muchii). Dacă graful inițial e complet cu n noduri și îl rupi în două componente cu a și n−a noduri, elimini exact a·(n−a) muchii." },
+        { "type": "example", "sessionId": "2025-sesiunea-speciala", "variant2009": null, "subiect": "I", "item": "5",
+          "statement": "Un graf neorientat are 7 noduri și 21 de muchii. Care este numărul minim de muchii care pot fi eliminate astfel încât graful parțial obținut să aibă două componente conexe, fiecare cu cel puțin două noduri? a. 6; b. 8; c. 10; d. 12.",
+          "solution": "7 · 6 / 2 = 21, deci graful este **complet**.\n\nDacă rupi nodurile în grupurile A (a noduri) și B (7 − a noduri), trebuie eliminate toate muchiile dintre A și B: a·(7 − a) muchii. În interiorul grupurilor nu elimini nimic.\n\nCondiția „cel puțin două noduri” impune a ≥ 2. a = 2 dă 2 · 5 = 10; a = 3 dă 3 · 4 = 12. Minimul este **10**, varianta **c**.\n\nCapcană: a = 1 ar da 6 (varianta a), dar atunci o componentă ar avea un singur nod. Aceeași întrebare a apărut și în 2017, vara." },
+        { "type": "p", "text": "Aceeași idee cu un graf dat prin muchii (2026, speciala, I.5): 12 noduri, trei triunghiuri legate prin „poduri”; ca să rămână trei componente de câte 4 noduri, grupul {9,10,11,12} e obligatoriu (nodul 10 are vecinii 9, 11, 12), iar restul se împarte în {1,2,3,4} și {5,6,7,8}. Muchiile tăiate: [3,5], [4,5], [4,6], [7,9], [8,9], adică **5**." }
+      ]
+    },
+    {
+      "title": "Graful complet",
+      "blocks": [
+        { "type": "list", "items": [
+          "Are n(n−1)/2 muchii; fiecare nod are gradul n−1.",
+          "Dacă știi numărul de muchii, rezolvi n(n−1) = 2m: 210 muchii → n(n−1) = 420 = 21·20 → **21** noduri (2021, speciala); 300 muchii → 600 = 25·24 → **25** noduri (2025, model).",
+          "Muchii de adăugat ca graful să devină complet: n(n−1)/2 − m (2010, vara: 6 noduri, 9 muchii → 15 − 9 = 6).",
+          "Muchii de eliminat din graful complet ca să rămână un arbore: n(n−1)/2 − (n−1) (2021, model: 21 de noduri → 210 − 20 = **190**).",
+          "Ruperea grafului complet în două componente complete cu a și n−a noduri: se elimină a·(n−a) muchii. Maximul este pentru grupuri cât mai egale (9 noduri: 4·5 = 20; 21 de noduri: 10·11 = 110), minimul pentru grupuri cât mai inegale permise."
+        ] }
+      ]
+    },
+    {
+      "title": "Arbori și păduri văzute ca grafuri",
+      "blocks": [
+        { "type": "p", "text": "Un **arbore** este un graf neorientat **conex și fără cicluri**. O **pădure** este un graf fără cicluri; fiecare componentă conexă a ei este un arbore. Terminologia cu rădăcină (tată, fiu, frunză, vector de tați) este în capitolul Arbori." },
+        { "type": "table", "headers": ["Fapt", "Formula"], "rows": [
+          ["muchiile unui arbore cu n noduri", "m = n − 1"],
+          ["muchiile unei păduri cu n noduri și k componente", "m = n − k, deci n = m + k"],
+          ["muchii de eliminat dintr-un graf conex ca să rămână un arbore parțial", "m − (n − 1) = m − n + 1"],
+          ["muchii de eliminat ca un graf cu k componente să nu aibă cicluri", "m − n + k"],
+          ["cicluri elementare după ce adaugi o muchie la un arbore", "exact 1"]
+        ] },
+        { "type": "list", "items": [
+          "Între oricare două noduri ale unui arbore există un **singur** lanț elementar.",
+          "Orice graf cu n noduri și cel puțin n muchii are cel puțin un ciclu.",
+          "Exemple: 25 de noduri, 5 componente fără cicluri → 25 − 5 = **20** muchii (2025, simulare). 22 de muchii și 2 componente fără cicluri → 22 + 2 = **24** noduri (2022, model). Graf conex cu 50 de noduri și 52 de muchii → elimini 52 − 49 = **3** muchii (2013, toamna).",
+          "Combinat cu ciclurile (2023, model, I.5): un ciclu eulerian de lungime 11 înseamnă 11 muchii (ciclul trece o dată prin fiecare muchie); un ciclu hamiltonian de lungime 7 înseamnă 7 noduri. Arborele parțial are 6 muchii, deci elimini 11 − 6 = **5**."
+        ] },
+        { "type": "example", "sessionId": "2026-simulare", "variant2009": null, "subiect": "II", "item": "2",
+          "statement": "Un graf neorientat fără cicluri are 26 de muchii și două componente conexe. Pentru fiecare componentă, scrieți un exemplu de număr de noduri și de număr de muchii. (6p)",
+          "solution": "Graful e o pădure cu 2 arbori, deci n = m + k = 26 + 2 = 28 de noduri.\n\nFiecare componentă e un arbore: dacă are n1 noduri, are n1 − 1 muchii. Alegi de exemplu n1 = 10 → m1 = 9; atunci n2 = 28 − 10 = 18 → m2 = 17. Verificare: 9 + 17 = 26.\n\nBaremul acceptă orice n1 din [1, 27] cu m1 = n1 − 1, n2 = 28 − n1, m2 = n2 − 1 și dă câte 2p pentru: nodurile primei componente, muchiile ei, datele celei de-a doua." }
+      ]
+    },
+    {
+      "title": "Grafuri euleriene și hamiltoniene",
+      "blocks": [
+        { "type": "table", "headers": ["Termen", "Definiție"], "rows": [
+          ["ciclu **hamiltonian**", "ciclu elementar care trece prin **toate nodurile** grafului"],
+          ["graf **hamiltonian**", "graf care conține un ciclu hamiltonian"],
+          ["lanț hamiltonian", "lanț elementar care trece prin toate nodurile"],
+          ["ciclu **eulerian**", "ciclu care trece **o singură dată prin fiecare muchie** a grafului"],
+          ["graf **eulerian**", "graf care conține un ciclu eulerian"]
+        ] },
+        { "type": "p", "text": "**Teorema lui Euler:** un graf fără noduri izolate este eulerian dacă și numai dacă este **conex** și **toate nodurile au grad par**. Pentru grafurile hamiltoniene nu există o regulă la fel de simplă; acolo cauți efectiv ciclul." },
+        { "type": "list", "items": [
+          "Lungimea unui ciclu eulerian = numărul de muchii m. Lungimea unui ciclu hamiltonian = numărul de noduri n.",
+          "Graful complet cu n noduri este eulerian dacă și numai dacă n este impar (gradul n−1 e par).",
+          "**Număr minim de muchii adăugate ca să devină eulerian:** numeri nodurile de grad impar (sunt în număr par) și le legi două câte două prin muchii noi, alegând perechi care **nu sunt deja adiacente**. Fiecare muchie nouă repară două noduri, deci de obicei răspunsul este (număr noduri impare)/2. Verifică la final că graful e conex.",
+          "Stea cu 5 noduri (2024, model, I.5): centrul are gradul 4, cele 4 frunze gradul 1. Legi frunzele două câte două: **2** muchii.",
+          "Graf eulerian cu 5 noduri și un nod de grad 4 (2020, toamna, I.5): nodul de grad 4 dă 4 muchii; ceilalți 4 vecini au gradul 1 și au nevoie de încă o muchie fiecare: 2 muchii în plus. Minim **6**.",
+          "**Număr maxim de muchii pentru un graf eulerian cu n noduri:** fiecare grad trebuie să fie par și cel mult n−1. Pentru n impar: graful complet. Pentru n par: fiecare nod are gradul n−2, adică n(n−2)/2 muchii (graful complet fără o mulțime de n/2 muchii disjuncte)."
+        ] },
+        { "type": "example", "sessionId": "2026-sesiunea-de-vara", "variant2009": null, "subiect": "I", "item": "5",
+          "statement": "Graful din desen are 6 noduri și muchiile [1,2], [1,3], [1,5], [2,3], [3,6], [5,6]; nodul 4 este izolat. Care este numărul maxim de muchii care pot fi adăugate astfel încât graful obținut să fie eulerian? a. 9; b. 6; c. 3; d. 2.",
+          "solution": "Ca graful să fie eulerian, toate gradele trebuie să fie pare. Cu 6 noduri gradul maxim este 5 (impar), deci fiecare nod are cel mult gradul 4.\n\nSuma maximă a gradelor: 6 · 4 = 24, adică cel mult 12 muchii în total. Graful are deja 6 muchii, deci se pot adăuga cel mult 12 − 6 = 6.\n\nSe poate atinge: graful complet are 15 muchii; scoți 3 muchii disjuncte care nu sunt în graful dat, de exemplu [1,6], [2,4], [3,5]. Rămân 12 muchii, toate nodurile au gradul 4, graful e conex, deci e eulerian. Răspuns: **b** (6)." },
+        { "type": "example", "sessionId": "2025-sesiunea-de-vara", "variant2009": null, "subiect": "II", "item": "2",
+          "statement": "Un graf neorientat cu 6 noduri are listele de adiacență 1: 2,3,4,6; 2: 1,3,5; 3: 1,2,5; 4: 1,5,6; 5: 2,3,4,6; 6: 1,4,5. Scrieți mulțimea nodurilor și mulțimea muchiilor unui subgraf fără noduri izolate care să fie eulerian. (6p)",
+          "solution": "Fiind **subgraf**, alegi nodurile și păstrezi toate muchiile dintre ele. Cel mai simplu subgraf eulerian este un triunghi: trei noduri legate fiecare cu fiecare, toate de grad 2.\n\nNodurile 1, 2, 3: 1–2, 1–3, 2–3 există, iar între ele nu mai e nimic. Răspuns: noduri {1, 2, 3}, muchii {[1,2], [1,3], [2,3]}. (La fel de bun: {4, 5, 6} cu [4,5], [4,6], [5,6].)\n\nBaremul dă câte 2p pentru: mulțimea nodurilor fără noduri izolate, mulțimea muchiilor corespunzătoare nodurilor alese (adică toate muchiile dintre ele), graful eulerian. Dacă scrii nodurile 1, 2, 3, 5 și doar o parte din muchiile dintre ele, nu mai e subgraf." }
+      ]
+    },
+    {
+      "title": "Ce mai apărea în 2009–2018",
+      "blocks": [
+        { "type": "list", "items": [
+          "Numărul de grafuri neorientate distincte cu n noduri: 2^(n(n−1)/2) (4 noduri → 2^6 = 64).",
+          "Număr de lanțuri elementare de lungime 3 între două noduri fixate ale grafului complet cu n noduri: (n−2)(n−3) (alegi în ordine cele două noduri din mijloc).",
+          "**Graf bipartit** (doar 2009): nodurile se împart în două mulțimi A și B astfel încât fiecare muchie are o extremitate în A și una în B. Bipartitul complet cu |A| = p și |B| = q are p·q muchii.",
+          "Toate ciclurile elementare distincte ale unui graf mic (2013, 2014): listezi ciclurile pe rând, pornind de la triunghiuri, apoi ciclurile de 4, 5 noduri; un ciclu scris în alt sens sau de la alt nod este același ciclu.",
+          "„Muchii de adăugat ca între oricare două noduri să existe un lanț de lungime 2” și alte întrebări pe desen: lucrezi direct pe figură, nod cu nod."
+        ] }
+      ]
+    }
+  ],
+  "checklist": [
+    "Știu definițiile exacte: adiacent, incident, grad, nod izolat, nod terminal, graf complet.",
+    "Știu că suma gradelor este 2m și verific rapid dacă un șir poate fi șirul gradelor unui graf.",
+    "Știu să scriu matricea de adiacență și listele de adiacență și să număr valorile 1 și 0 din matrice.",
+    "Știu să verific dacă o succesiune de noduri este lanț, lanț elementar, ciclu sau ciclu elementar.",
+    "Știu diferența dintre graf parțial (elimin muchii) și subgraf (elimin noduri cu muchiile lor) și formulele 2^m și 2^n − 1.",
+    "Știu să număr componentele conexe și formulele pentru numărul minim și maxim de componente.",
+    "Știu formulele grafului complet: n(n−1)/2 muchii, a·(n−a) muchii tăiate la ruperea în două.",
+    "Știu că un arbore are n−1 muchii, o pădure cu k componente are n−k muchii și din graful conex elimin m−n+1 muchii ca să obțin un arbore parțial.",
+    "Știu teorema lui Euler și cum adaug numărul minim sau maxim de muchii ca graful să devină eulerian.",
+    "Știu ce este un ciclu hamiltonian și că lungimea lui este n."
+  ],
+  "mistakes": [
+    "Scrii un ciclu fără să repeți primul nod la final (`1,2,3` în loc de `1,2,3,1`).",
+    "Alegi un „subgraf” în care ai păstrat doar o parte din muchiile dintre nodurile alese; acela e graf parțial al unui subgraf, nu subgraf.",
+    "Uiți nodurile izolate când numeri componentele conexe sau nodurile grafului.",
+    "Confunzi numărul de valori 1 din matricea de adiacență (2m) cu numărul de muchii (m).",
+    "Confunzi lungimea unui lanț (număr de muchii) cu numărul de noduri din lanț.",
+    "La „număr minim de muchii eliminate ca să obții componente cu cel puțin două noduri” alegi o componentă cu un singur nod, pentru că dă un număr mai mic.",
+    "La muchiile adăugate pentru eulerian legi două noduri de grad impar care sunt deja adiacente (muchia ar fi dublă, ceea ce enunțul interzice).",
+    "Accepți un lanț din grilă fără să verifici fiecare muchie; de obicei variantele greșite au o singură muchie inexistentă."
+  ],
+  "examTips": [
+    "La grilă (4p) nu se dau puncte parțiale: verifică răspunsul cu definiția sau cu un mic desen înainte să alegi litera.",
+    "Desenează graful pe ciornă din lista de muchii, cu nodurile așezate în cerc; aproape toate întrebările devin evidente pe desen.",
+    "La II.2 baremul împarte cele 6p pe bucăți (de exemplu 3p + 3p sau 2p + 2p + 2p); scrie clar fiecare cerință separat: nodurile, apoi muchiile, apoi numărul cerut.",
+    "Când se cere „un exemplu” (un lanț, un subgraf, componentele), orice exemplu corect primește tot punctajul; alege cel mai simplu (un triunghi, un arbore stea, numere mici).",
+    "Scrie muchiile cu paranteze drepte `[x,y]` și arcele cu paranteze rotunde `(x,y)`, ca în subiect.",
+    "La întrebările cu „minim/maxim”, gândește întâi la cazul extrem (totul într-o componentă completă, tot restul izolat) și verifică apoi că se poate construi."
+  ]
+}

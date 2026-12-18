@@ -1,0 +1,282 @@
+                             Ministerul EducaŃiei, Cercetării, Tineretului şi Sportului
+                                    Centrul NaŃional de Evaluare şi Examinare
+
+                                Examenul de bacalaureat 2011
+                                             Proba E. d)
+
+                                Proba scrisă la INFORMATICĂ
+
+                              BAREM DE EVALUARE ŞI DE NOTARE
+                             (comun pentru limbajele C/C++ şi Pascal)
+
+                                                                                                                    Varianta 9
+
+Filiera teoretică, profilul real, specializările: matematică – informatică
+                                                                matematică – informatică intensiv informatică
+
+Filiera vocaŃională, profilul militar, specializarea matematică – informatică
+
+     • Se punctează oricare alte modalităŃi de rezolvare corectă a cerinŃelor.
+     • Nu se acordă punctaje intermediare, altele decât cele precizate explicit prin barem. Nu se
+     acordă fracŃiuni de punct.
+     • Se acordă 10 puncte din oficiu. Nota finală se calculează prin împărŃirea punctajului total
+     acordat pentru lucrare la 10.
+
+• În programele cerute, datele de intrare se consideră corecte, validarea acestora nefiind
+necesară.
+• Utilizarea unui tip de date care depăşeşte domeniul de valori precizat în enunŃ este acceptată
+dacă acest lucru nu afectează corectitudinea în funcŃionarea programului.
+
+• Se vor lua în considerare atât implementările concepute pentru compilatoare pe 16 biŃi, cât şi
+cele pentru compilatoare pe 32 de biŃi.
+
+SUBIECTUL I                                                                              (30 de puncte)
+1. b
+2. a. 1 1 2 2 3                                  4p.
+
+    b. Pentru răspuns corect                     6p. Se acordă numai 3p. pentru un răspuns
+
+    c. Pentru algoritm pseudocod corect               parŃial corect care să includă menŃionarea
+         -echivalenŃa prelucrării realizate,
+         conform cerinŃei (*) (**)                    secvenŃei formată din cel puŃin primii trei
+         -corectitudinea globală a algoritmului
+                                                      termeni (1,1,2).
+
+                                                 6p. Se acordă câte 3p. pentru fiecare valoare
+
+                                                      corectă.
+
+                                                 4p. (*) Se acordă numai 1p. dacă algoritmul are
+
+                                                      o singură structură repetitivă, principial
+
+                                                 3p. corectă, dar nu este echivalent cu cel dat.
+
+                                                 1p. Se va puncta orice formă corectă de
+
+                                                      structură repetitivă: repetă...până când,
+
+                                                      repetă...cât timp, execută...cât
+
+                                                      timp,                    cât       timp...execută,
+
+                                                      do...while etc.
+
+                                                      (**) Două soluŃii posibile sunt:
+                                                       citeşte n,k
+
+                                                      ┌pentru i 0,n-1 execută
+
+                                                      │┌dacă i%k=0 atunci t t+1
+
+                                                      │└■
+
+                                                      │ scrie t
+
+                                                      └■
+
+                                                      sau
+                                                       citeşte n,k
+
+                                                      ┌pentru i 0,n-1 execută
+
+                                                      │ scrie [i/k]+1
+
+                                                      └■
+
+Probă scrisă la Informatică                                                              Varianta 9
+
+Filiera teoretică, profilul real, specializările matematică – informatică, matematică – informatică intensiv informatică
+
+Filiera vocaŃională, profilul militar, specializarea matematică – informatică
+
+Barem de evaluare şi de notare
+
+                                                 1
+                             Ministerul EducaŃiei, Cercetării, Tineretului şi Sportului
+                                    Centrul NaŃional de Evaluare şi Examinare
+
+d. Pentru program corect                       10p.       (*) Se acordă numai 2p. dacă doar una dintre
+    -declarare corectă a tuturor variabilelor   1p.       structuri este corectă.
+    -citire corectă                             1p.
+    -scriere corectă                            1p.
+    -instrucŃiune de decizie corectă            2p.
+    -instrucŃiuni repetitive cu test iniŃial
+    corecte (*)                                3p.
+    -atribuiri corecte                         1p.
+    -corectitudine globală a programului1)     1p.
+
+SUBIECTUL al II-lea                                                                      (30 de puncte)
+
+1. d                                           4p.
+
+2. c                                           4p.
+
+3. Răspuns corect: 2 3                         6p. Se acordă numai 3p. dacă se indică
+
+                                                          nodurile care fac parte dintr-o componentă
+
+                                                          conexă, dar nu cea care are cele mai puŃine
+
+                                                          noduri.
+
+4. Pentru răspuns corect (*)                   6p. (*) O soluŃie posibilă este transcrierea în
+
+-accesare a unui element al tabloului          2p. limbaj de programare a atribuirii
+
+-expresie corectă de calcul al valorii                    Ai,j i+j
+
+elementului                                    3p.
+
+-atribuire corectă                             1p.
+
+5. Pentru program corect                       10p.
+
+-declararea corectă a tuturor variabilelor
+
+(şiruri de caractere + variabile simple) 1+1p.
+
+-citirea corectă a tuturor datelor             2p.
+
+-determinarea principial corectă a unui
+
+cuvânt care începe cu un alt cuvânt            2p.
+
+-numărarea cuvintelor cerute                   2p.
+
+-afişarea rezultatului                         1p.
+-corectitudinea globală a programului1)
+                                               1p.
+
+SUBIECTUL al III-lea                                                                     (30 de puncte)
+
+1. c                                           4p.
+
+2. Răspuns corect:                             6p. (*) Se acordă câte 2p. pentru fiecare triplet
+
+      (violet, albastru, galben) şi                       menŃionat corect şi 2p. pentru enumerarea
+
+      (violet, albastru, verde) (*)                       acestora în ordinea cerută.
+
+                                                          Nu se depunctează elevii dacă soluŃiile nu
+
+                                                          sunt scrise între paranteze.
+
+3. Pentru subprogram corect                    10p. (*) Pentru limbajul Pascal, parametrul de tip
+
+      -structură antet principial corectă      1p. tablou impune definirea, în prealabil, a unui
+
+      -declarare corectă a parametrilor (de               tip adecvat.
+
+      tip simplu + tablou) (*)                 1+1p.
+
+      -transfer parametri conform cerinŃei     1p.
+
+      -declararea tuturor variabilelor locale  1p.
+
+      -algoritm principial corect de inserare
+
+      a unei valori în tablou                  2p.
+
+      -inserare, după fiecare număr par, a
+
+      valorii indicate                         2p.
+
+      -corectitudine           globală         a
+      subprogramului1)                               1p.
+
+Probă scrisă la Informatică                                                              Varianta 9
+
+Filiera teoretică, profilul real, specializările matematică – informatică, matematică – informatică intensiv informatică
+
+Filiera vocaŃională, profilul militar, specializarea matematică – informatică
+
+Barem de evaluare şi de notare
+
+                                               2
+                             Ministerul EducaŃiei, Cercetării, Tineretului şi Sportului
+                                    Centrul NaŃional de Evaluare şi Examinare
+
+4. a. Pentru răspuns corect                4p. (*) Se acordă punctajul chiar dacă metoda
+
+-coerenŃa explicării metodei (*)           2p. aleasă nu este eficientă
+
+-explicarea unor elemente de eficienŃă
+
+din punct de vedere al timpului de
+
+executare                                  2p.
+
+b. Pentru program corect                   6p. (*) Se acordă punctajul chiar dacă soluŃia
+
+-operaŃii cu fişiere: declarare,                propusă nu prezintă elemente de eficienŃă
+
+pregătire în vederea scrierii, scriere în       sau afişează numerele cifră cu cifră.
+
+fişier                                     1p. (**) Se acordă numai 1p. dacă numerele nu
+
+-respectarea cerinŃei privind primele           sunt scrise în formatul cerut sau dacă fişierul
+
+două cifre ale numărului                   1p. conŃine, în plus, şi alte numere.
+
+-respectarea cerinŃei privind ultimele          (***) Punctajul se acordă numai pentru un
+
+două cifre ale numărului                   1p. algoritm în care una dintre primele două cifre
+
+-afişarea tuturor numerelor cerute              este determinată în funcŃie de cealaltă, şi
+
+(*),(**)                                   2p. una dintre ultimele două cifre este
+
+-utilizarea unui algoritm eficient (***)   1p. determinată în funcŃie de cealaltă.
+
+                                                O soluŃie posibilă de generare este
+
+                                                transpunerea în limbaj de programare a
+
+                                                secvenŃei pseudocod:
+
+                                                m1 s1
+
+                                                ┌dacă s1>9 atunci
+
+                                                │m1 9
+
+                                                └■
+
+                                                m2 s2
+
+                                                ┌dacă s2>9 atunci
+
+                                                │m2 9
+
+                                                └■
+
+                                                ┌pentru c1=1,m1 execută
+
+                                                │ c2 s1-c1
+
+                                                │┌pentru c3=0,9 execută
+
+                                                ││┌pentru c4=0,m2 execută
+
+                                                │││c5 s2-c4
+                                                │││scrie c1·104+c2·103+c3·102+c4·10+c5
+
+                                                ││└■
+
+                                                │└■
+
+                                                └■
+
+1) Corectitudinea globală vizează structura, sintaxa şi alte greşeli neprecizate în barem.
+
+Probă scrisă la Informatică                                                                 Varianta 9
+
+Filiera teoretică, profilul real, specializările matematică – informatică, matematică – informatică intensiv informatică
+
+Filiera vocaŃională, profilul militar, specializarea matematică – informatică
+
+Barem de evaluare şi de notare
+
+                                           3
+

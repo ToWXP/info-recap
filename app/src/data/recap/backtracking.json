@@ -1,0 +1,320 @@
+{
+ "id": "backtracking",
+ "summary": "Backtracking generează toate soluțiile unei probleme poziție cu poziție, într-o ordine fixă (lexicografică după ordinea mulțimii date). La BAC nu se cere programul, ci să deduci din primele soluții tipul generării (permutări, aranjamente, combinări, submulțimi, produs cartezian) și să găsești de mână a k-a soluție, soluția dinainte sau de după, ultima sau penultima.",
+ "whereInExam": "Unde apare: Subiectul I.3 sau I.4 (grilă, 4p) în aproape fiecare sesiune 2019–2026; uneori Subiectul II.2 (6p, două soluții scrise); în 2010–2018 itemul III.1 (grilă) sau III.2.",
+ "sections": [
+  {
+   "title": "Ce este backtracking și ce se întreabă",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Backtracking este metoda care generează **toate** soluțiile unei probleme, construindu-le poziție cu poziție: pe poziția curentă se încearcă pe rând valorile posibile, **în ordinea dată**; dacă valoarea respectă condițiile, se trece la poziția următoare; când nu mai există valori, se revine la poziția anterioară și se încearcă acolo următoarea valoare."
+    },
+    {
+     "type": "p",
+     "text": "La BAC aproape niciodată nu se cere programul. Se dă o problemă „din viață” (flori, prăjituri, sporturi, coduri), primele câteva soluții generate și se cere:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "„a k-a soluție generată” (de obicei a 5-a, a 6-a, a 7-a);",
+      "„soluția generată imediat înainte / imediat după” o soluție dată;",
+      "„ultima” sau „penultima soluție generată”;",
+      "în Subiectul II.2 (6p): două soluții, de exemplu a șasea și a șaptea, sau una dinainte și una de după;",
+      "mai rar (subiectele vechi): „câte soluții au proprietatea …” sau ce tip de generare este echivalent."
+     ]
+    },
+    {
+     "type": "note",
+     "text": "Primele soluții date în enunț sunt cea mai importantă informație: din ele afli **tipul generării** (contează ordinea sau nu, ce lungime au soluțiile) și **ordinea valorilor** (mulțimea poate fi „ordonată astfel: {…}”, nu alfabetic)."
+    }
+   ]
+  },
+  {
+   "title": "Recunoașterea tipului de generare",
+   "blocks": [
+    {
+     "type": "table",
+     "headers": [
+      "Tip",
+      "Cum îl recunoști",
+      "Ordinea generării (exemplu)",
+      "Număr de soluții"
+     ],
+     "rows": [
+      [
+       "Permutări",
+       "toate elementele, contează ordinea",
+       "123, 132, 213, 231, 312, 321",
+       "n!"
+      ],
+      [
+       "Aranjamente",
+       "k elemente distincte din n, contează ordinea",
+       "n=4, k=2: 12, 13, 14, 21, 23, 24, 31, …",
+       "A(n,k) = n!/(n−k)!"
+      ],
+      [
+       "Combinări",
+       "k elemente distincte, **nu** contează ordinea („două soluții diferă prin cel puțin un element”)",
+       "n=5, k=3: 123, 124, 125, 134, 135, 145, 234, …",
+       "C(n,k) = n!/(k!(n−k)!)"
+      ],
+      [
+       "Submulțimi",
+       "orice număr de elemente, nu contează ordinea",
+       "1, 12, 123, 13, 2, 23, 3",
+       "2ⁿ (2ⁿ−1 nevide)"
+      ],
+      [
+       "Produs cartezian",
+       "câte un element din fiecare mulțime, pe poziții fixe",
+       "11, 12, 13, 21, 22, 23",
+       "m₁·m₂·…·mₖ"
+      ],
+      [
+       "Descompuneri (sume)",
+       "termeni cu suma dată, de obicei crescători",
+       "5: 1+1+1+1+1, 1+1+1+2, 1+1+3, 1+2+2, 1+4, 2+3, 5",
+       "se numără direct"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "Elementele „distincte” + „contează ordinea” → aranjamente sau permutări (vector „folosit”).",
+      "„Două soluții diferă prin cel puțin un element” → combinări / submulțimi: fiecare soluție e scrisă cu elementele în ordinea din mulțime (crescător după poziția în mulțime).",
+      "„Două soluții diferă prin cel puțin un element **sau prin ordinea** lor” → aranjamente / permutări.",
+      "Numerele cu cifre distincte nenule de 5 cifre = aranjamente de 9 luate câte 5; codurile cu cifre din mulțimi fixate pe poziții = produs cartezian (eventual cu cifre distincte)."
+     ]
+    },
+    {
+     "type": "note",
+     "text": "Ordinea lexicografică se face după **poziția în mulțimea dată**, nu după alfabet. La {tenis, fotbal, volei, handbal, baschet}, tenis vine primul; la bilete „numerotate de la 30 la 1, în această ordine”, 30 este cel mai mic."
+    }
+   ]
+  },
+  {
+   "title": "Șablonul general în C++ (de ce ordinea e cea care e)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Valorile se încearcă pe fiecare poziție în ordine crescătoare, iar ultima poziție se schimbă cel mai des. De aici vine ordinea lexicografică a soluțiilor. Șablonul pentru permutări și aranjamente:"
+    },
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "int n, k, x[20];\nbool folosit[20];\n\nvoid afisare(int lg)                   // afiseaza x[1..lg]\n{\n    for (int i = 1; i <= lg; i++) cout << x[i] << ' ';\n    cout << endl;\n}\n\nvoid back(int p)                       // completez pozitia p\n{\n    for (int v = 1; v <= n; v++)       // valorile, in ordine\n        if (!folosit[v])               // conditia: valoare nefolosita\n        {\n            x[p] = v; folosit[v] = true;\n            if (p == k) afisare(k);    // solutie completa\n            else back(p + 1);          // trec la pozitia urmatoare\n            folosit[v] = false;        // revin: eliberez valoarea\n        }\n}\n// permutari: k = n; aranjamente: k < n; apel: back(1);"
+    },
+    {
+     "type": "p",
+     "text": "Variantele se obțin schimbând doar bucla și condiția:"
+    },
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "// combinari: x[1] < x[2] < ... < x[k], cu x[0] = 0\nvoid comb(int p)\n{\n    for (int v = x[p - 1] + 1; v <= n; v++)\n    {\n        x[p] = v;\n        if (p == k) afisare(k);\n        else comb(p + 1);\n    }\n}\n\n// submultimi: fiecare sir strict crescator este o solutie\nvoid subm(int p)\n{\n    for (int v = x[p - 1] + 1; v <= n; v++)\n    {\n        x[p] = v;\n        afisare(p);          // afiseaza x[1..p]\n        subm(p + 1);\n    }\n}\n\n// produs cartezian: pozitia p ia valori 1..m[p]\nint m[20];\nvoid prod(int p)\n{\n    for (int v = 1; v <= m[p]; v++)\n    {\n        x[p] = v;\n        if (p == k) afisare(k);\n        else prod(p + 1);\n    }\n}"
+    },
+    {
+     "type": "p",
+     "text": "Restricțiile din enunț („pare pe primele trei poziții”, „fără fotbal și baschet împreună”, „crinul nu poate fi cu eustoma”) devin condiții suplimentare în `if`. O valoare care nu respectă restricția este sărită, exact ca o valoare deja folosită."
+    },
+    {
+     "type": "note",
+     "text": "Programul complet se cere rar, dar șablonul te ajută să știi sigur ordinea: ultima poziție „se învârte” cel mai repede, iar după ce o poziție își epuizează valorile se revine la cea din stânga ei."
+    }
+   ]
+  },
+  {
+   "title": "Cum găsești de mână soluția următoare (metoda „kilometrajului”)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Gândește soluția ca pe un kilometraj: cifra din dreapta se schimbă cea mai des. Pentru **soluția următoare**:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "**1.** Pornește de la ultima poziție. Încearcă să-i dai **următoarea valoare validă** (mai mare în ordinea mulțimii, nefolosită dacă elementele sunt distincte, respectând restricțiile).",
+      "**2.** Dacă nu există, șterge poziția și treci la cea din stânga. Repetă pasul 1 acolo.",
+      "**3.** După ce ai crescut o poziție, completează pozițiile din dreapta ei cu **cele mai mici valori valide**, în ordine."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Pentru **soluția anterioară** faci invers: cauți de la dreapta prima poziție care poate fi **micșorată** la valoarea validă anterioară, apoi completezi dreapta cu **cele mai mari valori valide**."
+    },
+    {
+     "type": "p",
+     "text": "La **submulțimi** (soluții de lungimi diferite, generate ca mai sus) regula pentru soluția următoare este: dacă poți **adăuga** un element după ultimul (unul mai mare, valid), soluția următoare este cea extinsă; altfel crești ultimul element; dacă nici asta nu merge, îl elimini și crești penultimul. Exemplu cu {1,2,3}: 1 → 12 → 123 → 13 → 2 → 23 → 3."
+    },
+    {
+     "type": "p",
+     "text": "**A k-a soluție**: numără pe blocuri. Toate soluțiile care încep cu aceeași primă valoare sunt consecutive; dacă știi câte sunt într-un bloc, sari peste blocuri întregi. Exemplu: permutările lui {1,2,3,4}: fiecare primă cifră are 3! = 6 soluții, deci a 7-a soluție este prima care începe cu 2, adică 2134."
+    },
+    {
+     "type": "p",
+     "text": "**Ultima soluție**: pe fiecare poziție, de la stânga, cea mai mare valoare validă. **Penultima**: soluția anterioară ultimei, cu regula de mai sus."
+    },
+    {
+     "type": "example",
+     "sessionId": "2024-sesiunea-de-vara",
+     "variant2009": null,
+     "subiect": "I",
+     "item": "3",
+     "statement": "Se generează permutările mulțimii {1,2,3,4,5,6} cu valori pare pe primele trei poziții și impare pe ultimele trei. Primele șase: (2,4,6,1,3,5), (2,4,6,1,5,3), (2,4,6,3,1,5), (2,4,6,3,5,1), (2,4,6,5,1,3), (2,4,6,5,3,1). Care este a șaptea? a. (4,2,6,1,5,3)  b. (4,2,6,1,3,5)  c. (2,6,4,1,3,5)  d. (2,4,6,5,3,2)",
+     "solution": "Aplic regula pentru soluția următoare lui (2,4,6,5,3,1).\n\nPozițiile 6, 5, 4 conțin impare deja în ordinea cea mai mare posibilă (5,3,1): nu le mai pot crește. Poziția 3 are 6, cel mai mare par: nu se poate crește. Poziția 2 are 4: următorul par nefolosit este 6. Deci poziția 2 devine 6, iar dreapta se completează cu cele mai mici valori valide: poziția 3 = 4 (singurul par rămas), pozițiile 4–6 = 1, 3, 5.\n\nA șaptea soluție: (2,6,4,1,3,5). Răspuns: **c**.\n\nVarianta a sau b ar fi corectă doar dacă s-ar schimba prima poziție; d nu e o permutare (2 apare de două ori)."
+    },
+    {
+     "type": "example",
+     "sessionId": "2022-sesiunea-de-vara",
+     "variant2009": null,
+     "subiect": "I",
+     "item": "3",
+     "statement": "Pachete de 2 sau 3 sporturi din {tenis, fotbal, volei, handbal, baschet}, fără fotbal și baschet în același pachet. Primele: {tenis, fotbal}, {tenis, fotbal, volei}, {tenis, fotbal, handbal}, {tenis, volei}, {tenis, volei, handbal}. Care soluție urmează după {fotbal, handbal}? a. {volei, handbal}  b. {fotbal, handbal, baschet}  c. {handbal, baschet}  d. {volei, handbal, baschet}",
+     "solution": "Din primele soluții: e o generare de tip submulțimi (nu contează ordinea), cu soluții de lungime 2 sau 3, în care după o soluție de lungime 2 se încearcă întâi extinderea.\n\nDupă {fotbal, handbal}: încerc să adaug un element după handbal: doar baschet, interzis cu fotbal. Încerc să cresc ultimul element: handbal → baschet, tot interzis. Nu mai am valori, deci renunț la poziția 2 și cresc poziția 1: fotbal → volei. Completez cu cel mai mic element valid: handbal.\n\nUrmătoarea soluție: {volei, handbal}. Răspuns: **a**."
+    }
+   ]
+  },
+  {
+   "title": "Ultima, penultima, soluția dinainte",
+   "blocks": [
+    {
+     "type": "example",
+     "sessionId": "2025-sesiunea-de-vara",
+     "variant2009": null,
+     "subiect": "I",
+     "item": "4",
+     "statement": "Coduri de 6 cifre distincte, cu primele trei cifre impare și ultimele trei pare, generate crescător. Primele: 135024, 135026, 135028, 135042. Care este penultimul cod? a. 957862  b. 957846  c. 975862  d. 975846",
+     "solution": "Ultimul cod: pe fiecare poziție cea mai mare cifră validă. Impare distincte: 9, 7, 5; pare distincte: 8, 6, 4. Ultimul: 975864.\n\nPenultimul = soluția anterioară lui 975864. Caut de la dreapta o poziție care poate fi micșorată: ultima cifră 4 poate deveni 2 (pară, nefolosită). Dreapta ei nu mai are poziții.\n\nPenultimul: 975862. Răspuns: **c**.\n\nTotal coduri (pentru verificare): 5·4·3 · 5·4·3 = 3600."
+    },
+    {
+     "type": "example",
+     "sessionId": "2026-simulare",
+     "variant2009": null,
+     "subiect": "I",
+     "item": "4",
+     "statement": "Se aleg 6 bilete din 30, numerotate „de la 30 la 1, în această ordine”, câștigătorii fiind anunțați descrescător. Primele soluții: (30,29,28,27,26,25), (30,29,28,27,26,24), (30,29,28,27,26,23). Care este penultima soluție? a. (7,6,5,4,3,2)  b. (7,6,5,3,2,1)  c. (7,6,4,3,2,1)  d. (7,5,4,3,2,1)",
+     "solution": "Sunt combinări de 30 luate câte 6, în care ordinea mulțimii este 30, 29, …, 1 (30 e „cel mai mic”). Fiecare soluție e strict descrescătoare.\n\nUltima soluție: cele mai „mari” în ordinea mulțimii, adică cele mai mici numere: (6,5,4,3,2,1).\n\nPenultima = soluția anterioară. Caut de la dreapta o poziție care poate merge înapoi în ordinea mulțimii (adică crește numeric), păstrând dreapta completabilă cu cele mai „mari” valori. Pozițiile 6…2 (5,4,3,2,1) nu pot crește fără să se ciocnească de vecinul din stânga. Prima poziție poate trece de la 6 la 7, iar dreapta se completează cu cele mai mici numere rămase: 5,4,3,2,1.\n\nPenultima: (7,5,4,3,2,1). Răspuns: **d**. Verificare: spre final ordinea este …, (7,6,5,4,2,1), (7,6,5,3,2,1), (7,6,4,3,2,1), (7,5,4,3,2,1), (6,5,4,3,2,1)."
+    },
+    {
+     "type": "example",
+     "sessionId": "2026-sesiunea-speciala",
+     "variant2009": null,
+     "subiect": "I",
+     "item": "3",
+     "statement": "Pachete cu trei destinații, una din fiecare mulțime ordonată: Clisura Dunării {Dubova, Eșelnița, Șvinița}, munte {Bușteni, Păltiniș, Predeal}, litoral {Venus, Neptun, Olimp}. Primele: (Dubova, Bușteni, Venus), (Dubova, Bușteni, Neptun), … Ce pachet se generează imediat înainte de (Șvinița, Bușteni, Venus)? a. (Eșelnița, Bușteni, Venus)  b. (Eșelnița, Predeal, Olimp)  c. (Șvinița, Păltiniș, Olimp)  d. (Șvinița, Predeal, Olimp)",
+     "solution": "Produs cartezian: un kilometraj cu trei „roți” de câte 3 valori.\n\n(Șvinița, Bușteni, Venus) are pozițiile 2 și 3 pe primele valori. Soluția anterioară: pozițiile 3 și 2 nu pot scădea, deci scade poziția 1: Șvinița → Eșelnița, iar dreapta se completează cu ultimele valori: Predeal, Olimp.\n\nRăspuns: **b** (Eșelnița, Predeal, Olimp)."
+    }
+   ]
+  },
+  {
+   "title": "Subiectul II.2: două soluții scrise",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Din 2021, II.2 cere uneori două soluții consecutive (6p, câte 3p pe soluție). Se aplică aceeași metodă, dar fără variante de verificare, deci scrie soluțiile intermediare pe ciornă."
+    },
+    {
+     "type": "example",
+     "sessionId": "2026-sesiunea-de-vara",
+     "variant2009": null,
+     "subiect": "II",
+     "item": "2",
+     "statement": "Seturi de cel mult trei materiale din {broșură, ghid, pliant, revistă}, fără pliant și revistă în același set. Primele cinci: (broșură), (broșură, ghid), (broșură, ghid, pliant), (broșură, ghid, revistă), (broșură, pliant). Scrieți a șasea și a șaptea soluție.",
+     "solution": "Generare de submulțimi (fiecare soluție parțială e afișată), lungime maximă 3.\n\nDupă (broșură, pliant): încerc să extind cu un element după pliant: revistă, interzisă cu pliant. Cresc ultimul element: pliant → revistă: (broșură, revistă), validă. Aceasta e a **șasea**.\n\nDupă (broșură, revistă): nu pot extinde (nu mai e nimic după revistă). Nu pot crește revistă. Renunț la ea și cresc prima poziție: broșură → ghid: (ghid). Aceasta e a **șaptea**.\n\nBaremul: (broșură, revistă) și (ghid), câte 3p."
+    },
+    {
+     "type": "p",
+     "text": "Același tip în 2024 (sesiunea de toamnă): buchete de câte 3 flori din {trandafir, crin, gerbera, iris, eustoma, orhidee, zambilă}, crinul nu cu eustoma sau zambila. Înainte de (crin, gerbera, orhidee) este (crin, gerbera, iris) (eustoma e sărită), iar după este (crin, iris, orhidee)."
+    }
+   ]
+  },
+  {
+   "title": "Numărarea soluțiilor",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Când se cere „câte soluții” sau ca verificare, folosește principiul înmulțirii: numărul de variante pe fiecare poziție, înmulțite, dacă alegerile sunt independente."
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Situație",
+      "Formulă",
+      "Exemplu"
+     ],
+     "rows": [
+      [
+       "Permutări de n",
+       "n! = 1·2·…·n",
+       "5 flori: 120"
+      ],
+      [
+       "Aranjamente de n luate câte k",
+       "n·(n−1)·…·(n−k+1)",
+       "3 culori din 5 (drapele): 5·4·3 = 60"
+      ],
+      [
+       "Combinări de n luate câte k",
+       "A(n,k)/k!",
+       "3 esențe din 5: 60/6 = 10"
+      ],
+      [
+       "Submulțimi ale unei mulțimi cu n elemente",
+       "2ⁿ (cu cea vidă)",
+       "4 autori: 2⁴ − 1 = 15 nevide"
+      ],
+      [
+       "Submulțimi cu cel puțin 2 elemente",
+       "2ⁿ − 1 − n",
+       "5 fructe: 32 − 1 − 5 = 26"
+      ],
+      [
+       "Produs cartezian",
+       "m₁·m₂·…·mₖ",
+       "3·3·3 = 27 pachete"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Cu restricții, numără direct sau prin complement: „fără A și B împreună” = toate − cele care conțin și A și B. Exemplu: combinări de 3 din 5 fără două anumite elemente împreună: C(5,3) − C(3,1) = 10 − 3 = 7."
+    },
+    {
+     "type": "note",
+     "text": "C(n,k) = C(n, n−k) și 0! = 1. Pentru „a k-a soluție” e util să știi câte soluții are un bloc: la combinări de 5 câte 3, soluțiile care încep cu 1 sunt C(4,2) = 6."
+    }
+   ]
+  }
+ ],
+ "checklist": [
+  "Știu să recunosc din primele soluții dacă e vorba de permutări, aranjamente, combinări, submulțimi sau produs cartezian.",
+  "Știu să folosesc ordinea mulțimii din enunț, nu ordinea alfabetică sau numerică.",
+  "Știu să găsesc soluția următoare cu metoda kilometrajului: cresc cea mai din dreapta poziție posibilă și completez dreapta cu valorile cele mai mici.",
+  "Știu să găsesc soluția anterioară: micșorez cea mai din dreapta poziție posibilă și completez cu valorile cele mai mari.",
+  "Știu ordinea la submulțimi: întâi extind, apoi cresc ultimul element, apoi revin.",
+  "Știu să aflu ultima și penultima soluție.",
+  "Știu să sar peste blocuri de soluții ca să găsesc a k-a soluție.",
+  "Știu să aplic restricțiile (elemente incompatibile, poziții fixe, ordine impusă) la fiecare pas.",
+  "Știu formulele n!, A(n,k), C(n,k), 2ⁿ și principiul înmulțirii.",
+  "Înțeleg șablonul C++ de backtracking și de ce produce ordinea lexicografică."
+ ],
+ "mistakes": [
+  "Ordonezi alfabetic, deși mulțimea e „ordonată astfel: {…}” în altă ordine.",
+  "Confunzi combinările cu aranjamentele: la combinări (B, A) nu apare dacă a apărut (A, B).",
+  "La submulțimi uiți că după (A, B) urmează (A, B, C), nu (A, C): întâi se încearcă extinderea.",
+  "Uiți restricția la completarea dreptei: pui cea mai mică valoare, dar e incompatibilă cu una deja aleasă.",
+  "La soluția anterioară completezi dreapta cu valorile cele mai mici în loc de cele mai mari.",
+  "Alegi o variantă care nici nu e soluție validă (o valoare repetată, o restricție încălcată). Elimină întâi variantele imposibile.",
+  "La „a k-a soluție” numeri greșit pentru că începi de la 0 sau sari peste soluțiile date în enunț."
+ ],
+ "examTips": [
+  "Scrie pe ciornă soluțiile date în enunț și continuă lista pas cu pas până la cea cerută; de obicei sunt doar 1–3 pași.",
+  "Înainte să calculezi, elimină variantele care încalcă o regulă (element repetat, restricție, lungime greșită).",
+  "La II.2 fiecare soluție valorează 3p separat: chiar dacă nu ești sigur de a doua, scrie-le pe amândouă.",
+  "Pentru ultima/penultima soluție nu porni de la început: construiește direct ultima soluție și mergi înapoi.",
+  "Verifică răspunsul aplicând regula invers: din soluția găsită, soluția anterioară trebuie să fie cea din enunț."
+ ]
+}

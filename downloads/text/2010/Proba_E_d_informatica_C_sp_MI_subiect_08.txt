@@ -1,0 +1,197 @@
+                   Ministerul EducaŃiei, Cercetării, Tineretului şi Sportului
+                          Centrul NaŃional de Evaluare şi Examinare
+
+                           Examenul de bacalaureat 2010
+                                         Proba E-d)
+
+                           Proba scrisă la INFORMATICĂ
+                                      Limbajul C/C++
+
+                      Specializarea matematică informatică
+
+                                                                                                      Varianta 8
+• Toate subiectele (I, II şi III) sunt obligatorii. Se acordă 10 puncte din oficiu.
+• Timpul efectiv de lucru este de 3 ore.
+• În rezolvările cerute, identificatorii utilizaŃi trebuie să respecte precizările din enunŃ
+
+    (bold), iar în lipsa unor precizări explicite, notaŃiile trebuie să corespundă cu
+    semnificaŃiile asociate acestora (eventual în formă prescurtată).
+
+SUBIECTUL I                                                                    (30 de puncte)
+
+Pentru itemul 1, scrieŃi pe foaia de examen litera corespunzătoare răspunsului corect.
+
+1. Se consideră definite trei variabile de tip int: x, y şi z. O expresie C/C++ care are
+
+valoarea 1 dacă şi numai dacă x, y şi z au valori identice este:                        (4p.)
+
+a. x==y && x==z                                  b. x==y==z
+c. x==y || x==z || y==z                          d. !( x!=y && x!=z)
+
+2. Se consideră algoritmul alăturat descris       citeşte n (număr natural nenul)
+în pseudocod.                                     s0
+                                                ┌pentru i 1,n execută
+a) ScrieŃi numărul afişat în urma executării    │ a0
+                                                │ b1
+algoritmului dacă pentru n se citeşte           │ j1
+                                                │ ┌cât timp j<i execută
+valoarea 6.                           (6p.)     │ │ r 2*b-a
+                                                ││ a b
+b) ScrieŃi o valoare care poate fi citită       ││ b r
+                                                │ │ j j+1
+pentru n astfel încât să se afişeze             │ └■
+                                                │ s s+b
+valoarea 55.                          (4p.)     └■
+                                              scrie s
+c) ScrieŃi în pseudocod un algoritm,
+
+echivalent cu cel dat, care să conŃină o
+
+singură structură repetitivă.         (6p.)
+
+d) ScrieŃi programul C/C++ corespunzător
+
+algoritmului dat.                     (10p.)
+
+Probă scrisă la INFORMATICĂ                   1                                       Varianta 8
+                                                                               Limbajul C/C++
+Specializarea matematică-informatică
+                     Ministerul EducaŃiei, Cercetării, Tineretului şi Sportului
+
+                             Centrul NaŃional de Evaluare şi Examinare
+
+SUBIECTUL al II-lea                                                              (30 de puncte)
+
+Pentru fiecare dintre itemii 1 şi 2 scrieŃi pe foaia de examen litera corespunzătoare
+
+răspunsului corect.
+
+1. Se consideră un graf neorientat cu 6 noduri şi 9 muchii. Numărul de muchii ce trebuie
+
+adăugate, pentru ca graful obŃinut să fie complet, este:                                 (4p.)
+
+a. 5                 b. 6                c. 12                                   d. 15
+
+2. Se consideră secvenŃa de instrucŃiuni alăturată, strcpy(s,"bacalaureat");
+în care variabilele i şi j sunt de tip întreg, iar j=strlen(s);
+                                                for(i=0;i<3;i++)
+variabila s poate memora un şir de cel mult 20     if(s[i]!=s[j-i-1])
+                                                       s[i]=s[j-i-1];
+de caractere. Şirul afişat în urma executării
+                                                cout<<s; | printf("%s",s);
+secvenŃei este:                          (4p.)
+
+a. aureatbacal       b. bacalaureab      c. taealaureat                          d. taerualacab
+
+ScrieŃi pe foaia de examen răspunsul pentru fiecare dintre cerinŃele următoare.
+
+3. Se consideră un arbore cu rădăcină având 6 noduri, numerotate de la 1 la 6, şi muchiile
+
+[1, 2], [1, 3], [2, 4], [3, 5], [3, 6]. Considerând că rădăcina este nodul numerotat cu
+
+1 şi că ea este situată pe nivelul 0 al arborelui, scrieŃi toate nodurile situate pe nivelul 2 al
+
+arborelui dat.                                                                           (6p.)
+
+4. Variabilele e1 şi e2, declarate alăturat, memorează struct data_n {
+                                                                           int an, luna, zi;
+numele şi data naşterii pentru câte un elev. Ştiind că cei              };
+                                                                        struct elev{
+doi elevi sunt născuŃi în ani diferiŃi, scrieŃi secvenŃa de
+                                                                           char nume[20];
+instrucŃiuni care afişează pe ecran numele elevului de                     data_n d;
+
+vârstă mai mare.                                          (6p.)
+
+                                                                        } e1, e2;
+
+5. ScrieŃi un program C/C++ care citeşte de la tastatură un număr natural, n (2≤n≤20), şi
+
+construieşte în memorie tabloul bidimensional cu n linii şi n coloane, având proprietăŃile:
+
+• toate elementele situate pe diagonala principală sunt nule;
+
+• fiecare linie conŃine, începând cu diagonala principală, de la dreapta la stânga, un şir
+
+      strict crescător de numere consecutive, iar începând cu diagonala principală, de la
+
+      stânga la dreapta, tot un şir strict crescător de numere consecutive.
+
+Programul afişează pe ecran tabloul construit, fiecare linie a tabloului pe              01234
+                                                                                         10123
+câte o linie a ecranului, cu elementele aflate pe aceeaşi linie separate prin            21012
+                                                                                         32101
+câte un spaŃiu.                                                                          43210
+
+Exemplu: dacă n=5 se afişează pe ecran tabloul alăturat.                         (10p.)
+
+Probă scrisă la INFORMATICĂ           2                                                 Varianta 8
+                                                                                 Limbajul C/C++
+Specializarea matematică-informatică
+                      Ministerul EducaŃiei, Cercetării, Tineretului şi Sportului
+
+                             Centrul NaŃional de Evaluare şi Examinare
+
+SUBIECTUL al III-lea                                                              (30 de puncte)
+
+Pentru itemul 1, scrieŃi pe foaia de examen litera corespunzătoare răspunsului corect.
+
+1. Utilizând metoda backtracking se generează toate numerele pare cu câte trei cifre, cifre
+
+care aparŃin mulŃimii {7, 8, 1, 6, 2, 3}. Primele 4 soluŃii generate sunt, în această ordine:
+
+778, 776, 772, 788. Cea de a 8-a soluŃie generată este:                                   (4p.)
+
+a. 712                b. 716             c. 718                                   d. 782
+
+ScrieŃi pe foaia de examen răspunsul pentru fiecare dintre cerinŃele următoare.
+
+2. Se consideră subprogramul f, definit alăturat. int f(int a, int b)
+ScrieŃi două numere naturale din intervalul { if(a>=b)
+                                                         return (a-b)+f(a/b,b);
+deschis (20,30), care pot fi memorate în
+                                                  return 1;
+variabilele întregi x1, şi respectiv x2, astfel
+încât valoarea lui f(x1,3) să fie 29, iar }
+
+valoarea lui f(3,x2) să fie 1.           (6p.)
+
+3. Se consideră şirul s, construit după regula
+       alăturată.
+
+Subprogramul sir primeşte prin parametrul n un număr natural (3<n<20) şi furnizează
+
+prin parametrul a un tablou unidimensional care memorează primii n termeni ai şirului s,
+
+definit după regula de mai sus, astfel încât numerele impare să ocupe primele poziŃii în
+
+tablou, iar cele pare să fie memorate în continuarea celor impare.
+
+ScrieŃi definiŃia completă a subprogramului sir.
+
+Exemplu: dacă n=6, primii şase termeni ai şirului sunt 1, 1, 2, 5, 13, 34, iar, după apel,
+
+tabloul construit poate fi (1,1,5,13,2,34).                                               (10p.)
+
+4. Fişierul bac.in conŃine pe prima linie un număr natural n (3<n<1000), iar pe
+       următoarea linie, un şir de n numere naturale distincte, de cel mult nouă cifre fiecare.
+       Numerele din şir sunt separate prin câte un spaŃiu şi cel puŃin două dintre ele au ultima
+       cifră egală cu 5.
+
+a) ScrieŃi un program C/C++ care citeşte toate numerele din fişier şi, utilizând un algoritm
+
+eficient din punct de vedere al timpului de executare şi al memoriei utilizate, determină şi
+afişează pe ecran cele mai mari două numere din şir care au ultima cifră egală cu 5.
+Numerele determinate sunt afişate în ordine crescătoare, separate printr-un spaŃiu. (6p.)
+Exemplu: dacă fişierul bac.in are conŃinutul 10
+alăturat, pe ecran se vor afişa, în această ordine, 97 5 11 1 8 6 85 3 25 15
+numerele: 25 85
+
+b) DescrieŃi succint, în limbaj natural (3-4 rânduri), algoritmul utilizat la punctul a) şi
+
+justificaŃi eficienŃa acestuia.                                                           (4p.)
+
+Probă scrisă la INFORMATICĂ           3                                                  Varianta 8
+                                                                                  Limbajul C/C++
+Specializarea matematică-informatică
+

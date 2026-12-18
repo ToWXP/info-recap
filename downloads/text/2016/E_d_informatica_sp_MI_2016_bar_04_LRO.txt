@@ -1,0 +1,157 @@
+                             Ministerul Educaţiei Naționale și Cercetării Științifice
+                                   Centrul Naţional de Evaluare şi Examinare
+
+                             Examenul de bacalaureat naţional 2016
+                                                 Proba E. d)
+                                                 Informatică
+
+                                           Barem de evaluare și de notare
+
+                                    (comun pentru limbajele C/C++ şi Pascal)
+
+                                                                                                                    Varianta 4
+Filiera teoretică, profilul real, specializările: matematică-informatică
+
+                                                               matematică-informatică intensiv informatică
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+• Se punctează oricare alte modalităţi de rezolvare corectă a cerinţelor.
+• Nu se acordă punctaje intermediare, altele decât cele precizate explicit prin barem.
+Nu se acordă fracţiuni de punct.
+• Se acordă 10 puncte din oficiu. Nota finală se calculează prin împărţirea punctajului
+total acordat pentru lucrare la 10.
+
+• Utilizarea unui tip de date care depăşeşte domeniul de valori precizat în enunţ este
+acceptată dacă acest lucru nu afectează corectitudinea în funcţionarea programului.
+• Se vor lua în considerare atât implementările concepute pentru compilatoare pe 16
+biţi, cât şi cele pentru compilatoare pe 32 de biţi.
+
+SUBIECTUL I                                                                                    (30 de puncte)
+1. a                                               4p.
+2. a) Răspuns corect: 3                            6p.
+                                                   4p.
+    b) Răspuns corect: 18                          6p. (*) Se acordă numai 2p. dacă algoritmul are
+    c) Pentru algoritm pseudocod corect
+                                                         o structură repetitivă conform cerinţei,
+         -echivalenţă a prelucrării realizate,     5p. principial corectă, dar nu este echivalent cu
+         conform cerinţei (*)                      1p. cel dat.
+         -corectitudine globală a algoritmului1)
+                                                         Se va puncta orice formă corectă de
+    d) Pentru program corect                             structură repetitivă conform cerinței.
+         -declarare variabile                     10p. (*) Se acordă numai 2p. dacă doar una dintre
+         -citire date                              1p. instrucțiuni este conform cerinței.
+         -afişare date                             1p.
+         -instrucţiuni de decizie conform          1p.
+         cerinței (*)
+         -instrucţiune repetitivă conform          3p.
+         cerinței
+         -atribuiri corecte                        2p.
+         -corectitudine globală a programului1)    1p.
+                                                   1p.
+
+SUBIECTUL al II - lea                                                                        (30 de puncte)
+1. d                                              4p.
+2. a                                              4p.
+3. Pentru rezolvare corectă                       6p. Se acordă câte 2p. pentru fiecare parametru
+                                                  2p. conform cerinței (lanț elementar, lungime
+    -enumerare a nodurilor unui lanț              4p. maximă).
+    -parametri pentru lanț (*)
+
+Probă scrisă la informatică                                                            Varianta 4
+
+Filiera teoretică, profilul real, specializările: matematică-informatică, matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+Barem de evaluare şi de notare
+
+                                                  1
+                             Ministerul Educaţiei Naționale și Cercetării Științifice
+                                   Centrul Naţional de Evaluare şi Examinare
+
+4. Pentru rezolvare corectă                    6p. (*) Se acordă numai 1p. dacă s-a utilizat
+    -acces la câmpurile unui element al              operatorul de selecție al unui câmp, dar nu
+    tabloului (*)
+    -determinare a sumei cerute (**)           3p. conform cerinței.
+                                               3p. (**) Se acordă numai 1p. dacă algoritmul de
+5. Pentru program corect
+    -declarare corectă a unei variabile care         calcul al unei sume este principial corect,
+    să memoreze mai multe cuvinte                    dar nu conduce la rezultatul cerut.
+    -citire a datelor                         10p. (*) Se acordă câte 2p. pentru fiecare aspect
+    -determinare a șirului cerut (*)                 al cerinței (plasare a cuvintelor de lungime k
+    -afişare a datelor în formatul cerut       1p. conform cerinței, plasare a cuvintelor de
+    -declarare a variabilelor simple,          1p. lungime diferită de k conform cerinței,
+    corectitudine globală a programului1)      6p. construire șir în memorie).
+                                               1p.
+
+                                               1p.
+
+SUBIECTUL al III - lea                                                                 (30 de puncte)
+
+1. b                                          4p.
+
+2. Răspuns corect:                            6p. Se acordă câte 3p. pentru fiecare aspect al
+
+010011                                             cerinței (conținut prima soluție, conținut a
+
+010100                                             doua soluție, ordinea soluțiilor).
+
+3. Pentru subprogram corect                   10p. (*) Se acordă numai 3p. dacă s-a
+
+-structură antet principial corectă           1p. determinat un număr cu aceiași divizori
+
+-declarare corectă a parametrului             1p. primi, dar nu este cel mai mic.
+
+-determinare a numărului cerut (*)            6p.
+
+-returnare a rezultatului                     1p.
+
+-declarare a tuturor variabilelor
+
+locale, corectitudine globală a
+subprogramului1)
+                                              1p.
+
+4. a) Pentru răspuns corect                   4p. (*) Se acordă punctajul chiar dacă metoda
+
+-coerenţă a descrierii metodei (*)            2p. aleasă nu este eficientă.
+
+-justificare a unor elemente de                    (**) Se acordă punctajul pentru elementele
+
+eficienţă (**)                                2x1p. de eficiență justificate, conform cerinței,
+
+                                                   chiar dacă metoda aleasă nu este optimă.
+
+b) Pentru program corect                      6p. (*) Se acordă punctajul chiar dacă soluţia
+
+-operaţii cu fişiere: declarare,                   propusă nu prezintă elemente de eficienţă.
+
+pregătire în vederea scrierii, scriere             (**) Se acordă numai 2p. pentru un algoritm
+
+în fişier                                     1p. principial corect, dar care nu conduce la
+
+-citire date, determinare și afișare a             rezultatul cerut.
+
+valorilor cerute (*, **)                      4p. (***) Se acordă punctajul numai pentru un
+
+-utilizare a unui algoritm eficient (***) 1p. algoritm liniar (de complexitate O(n)), care
+
+                                                   utilizează eficient memoria.
+
+                                                   O soluţie posibilă se bazează pe forma
+
+                                                                       generală a unui termen: fi=(i+1)/2, dacă i
+
+                                                                       este impar, respectiv fi=-i/2, dacă i este par.
+1) Corectitudinea globală vizează structura, sintaxa, alte aspecte neprecizate în barem.
+
+Probă scrisă la informatică                                                            Varianta 4
+
+Filiera teoretică, profilul real, specializările: matematică-informatică, matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+Barem de evaluare şi de notare
+
+                                              2
+

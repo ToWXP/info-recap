@@ -1,0 +1,239 @@
+                    Ministerul EducaŃiei, Cercetării, Tineretului şi Sportului
+                           Centrul NaŃional de Evaluare şi Examinare
+
+                           Examenul de bacalaureat 2012
+                                         Proba E. d)
+
+                           Proba scrisă la INFORMATICĂ
+                                      Limbajul C/C++
+
+                                                                                                               MODEL
+
+Filiera teoretică, profilul real, specializările: matematică – informatică
+                                                                matematică – informatică intensiv informatică
+
+Filiera vocaŃională, profilul militar, specializarea matematică – informatică
+
+• Toate subiectele sunt obligatorii. Se acordă 10 puncte din oficiu.
+• Timpul efectiv de lucru este de 3 ore.
+
+• În rezolvările cerute, identificatorii utilizaŃi trebuie să respecte precizările din enunŃ (bold),
+     iar în lipsa unor precizări explicite, notaŃiile trebuie să corespundă cu semnificaŃiile
+     asociate acestora (eventual în formă prescurtată).
+
+SUBIECTUL I                                                                     (30 de puncte)
+
+Pentru itemul 1, scrieŃi pe foaia de examen litera corespunzătoare răspunsului corect.
+
+1. IndicaŃi care dintre expresiile C/C++ de mai jos are valoarea 1 dacă şi numai dacă numărul
+       memorat în variabila întreagă x NU aparŃine reuniunii de intervale [-3,-1]∪[1,3]. (4p.)
+
+ a. !(x>=-3 && x<=-1) || !(x>=1 && x<=3)
+ b. !(x>=-3 || x<=-1 || x>=1 || x<=3)
+ c. x<-3 || x>3 || x>-1 && x<1
+ d. x<-3 && x>3 && x>-1 || x<1
+
+2. Se consideră algoritmul alăturat, descris în              citeşte n,k
+pseudocod.
+                                                                 (numere naturale nenule)
+a. ScrieŃi numerele care se afişează în urma executării     ┌cât timp n≥1 execută
+     algoritmului, în ordine, dacă pentru n se citeşte      │┌dacă n>k atunci i k
+                                                            ││altfel i n
+     valoarea 7, iar pentru k se citeşte valoarea 3. (6p.)  │└■
+                                                            │ n n-i
+b. Dacă pentru variabila k se citeşte valoarea 11,          │t 1
+
+scrieŃi cea mai mică şi cea mai mare dintre valorile        │┌cât timp i≥1 execută
+                                                            ││ scrie t,' '
+din intervalul [0,99] care pot fi citite pentru             ││ t t+1
+                                                            ││ i i-1
+variabila n astfel încât, în ambele cazuri, în urma         │└■
+                                                            └■
+executării algoritmului, ultimul număr care se
+
+afişează să fie 8.          (6p.)
+
+c. ScrieŃi în pseudocod un algoritm care să conŃină o
+
+singură structură repetitivă în loc de două şi care să
+
+fie echivalent cu cel dat.  (4p.)
+
+d. ScrieŃi programul C/C++ corespunzător algoritmului
+
+dat.                        (10p.)
+
+Probă scrisă la Informatică
+Limbajul C/C++
+Filiera teoretică, profilul real, specializările matematică – informatică, matematică – informatică intensiv informatică
+Filiera vocaŃională, profilul militar, specializarea matematică – informatică
+
+                                                                        1
+                     Ministerul EducaŃiei, Cercetării, Tineretului şi Sportului
+
+                           Centrul NaŃional de Evaluare şi Examinare
+
+SUBIECTUL al II-lea                                                              (30 de puncte)
+
+Pentru fiecare dintre itemii 1 şi 2 scrieŃi pe foaia de examen litera corespunzătoare
+
+răspunsului corect.
+
+1. Se consideră graful neorientat cu 5 noduri, numerotate de la 1 la 5, şi muchiile [1,2],
+       [2,3], [4,5]. Pentru ca graful menŃionat mai sus să devină arbore este necesară: (4p.)
+
+a. adăugarea unei noi muchii           b. eliminarea uneia dintre muchii
+
+c. adăugarea a două noi muchii         d. eliminarea a două dintre muchii
+
+2. Se consideră un graf orientat cu 100 de vârfuri, fiecare dintre acestea având atât gradul
+
+interior cât şi gradul exterior egale cu 99. Numărul maxim de arce care pot fi eliminate din
+
+graf astfel încât, în graful parŃial obŃinut, între oricare două vârfuri să existe cel puŃin un arc,
+
+este:                                                                                   (4p.)
+
+a. 9801              b. 4950           c. 900                                    d. 50
+
+ScrieŃi pe foaia de examen răspunsul pentru fiecare dintre cerinŃele următoare.
+
+3. Se consideră declarările struct punct {
+alăturate, în care variabila c int x, y;
+                                şi };
+memorează            raza
+coordonatele, în sistemul de struct cerc {
+                                       struct punct centru;
+coordonate xOy, ale centrului
+                                            float raza;
+unui cerc.                      } c;
+
+ScrieŃi o expresie C/C++ care are valoarea 1 dacă şi numai dacă centrul cercului se află în
+
+cadranul al II-lea al sistemului de coordonate şi nu pe axele acestuia.                 (6p.)
+
+4. În secvenŃa de instrucŃiuni de mai jos variabilele i şi j sunt de tip întreg şi variabila A este
+       de tip tablou bidimensional cu 5 linii şi 5 coloane, numerotate de la 0 la 4, cu elemente
+
+       numere întregi.
+       Fără a utiliza alte variabile, scrieŃi o instrucŃiune care poate înlocui punctele de suspensie
+       astfel încât, în urma executării secvenŃei obŃinute, tabloul memorat în variabila A să aibă
+
+       elementele din figura de mai jos. Înainte de executarea secvenŃei toate elementele
+       tabloului sunt nule.
+
+for(i=0;i<5;i++)                       0 -1 -2 -3 -4
+   for(j=0;j<5;j++)                    1 0 -1 -2 -3
+   ..............                      2 1 0 -1 -2
+                                       3 2 1 0 -1
+                                                                                        (6p.)
+                                       43210
+
+5. ScrieŃi un program C/C++ care citeşte de la tastatură un număr natural n (2≤n≤20) şi apoi n
+       cuvinte distincte, fiecare fiind format din cel mult 20 de caractere, numai litere mici ale
+
+       alfabetului englez. La introducerea datelor, după fiecare cuvânt se tastează Enter. Programul
+       afişează pe ecran numărul de cuvinte dintre ultimele n-1 citite, care se încheie cu primul
+
+       cuvânt citit.
+       Exemplu: dacă n=5 şi cuvintele citite sunt:
+       oare
+       soarele
+       stropitoare
+       oarecare
+       cicoare
+
+       pe ecran se afişează 2 (deoarece cuvintele stropitoare şi cicoare se încheie cu oare).
+
+                                                                                                                        (10p.)
+
+Probă scrisă la Informatică
+Limbajul C/C++
+Filiera teoretică, profilul real, specializările matematică – informatică, matematică – informatică intensiv informatică
+Filiera vocaŃională, profilul militar, specializarea matematică – informatică
+
+                                                                        2
+                      Ministerul EducaŃiei, Cercetării, Tineretului şi Sportului
+
+                      Centrul NaŃional de Evaluare şi Examinare
+
+SUBIECTUL al III-lea                                                                 (30 de puncte)
+
+Pentru itemul 1, scrieŃi pe foaia de examen litera corespunzătoare răspunsului corect.
+
+1. Se consideră subprogramul recursiv CM, int CM (int x, int y, int z)
+       definit alăturat. Pentru a returna valoarea { if(x%z==0 && y%z==0) return z;
+       celui mai mare divizor comun al numerelor else return CM(x,y,z-1);
+       naturale 100 şi 330, apelul subprogramului }
+
+poate fi:                            (4p.)
+
+a. CM(1,100,330)                             b. CM(100,330,1)
+
+c. CM(100,330,100)                           d. CM(330,330,100)
+
+ScrieŃi pe foaia de examen răspunsul pentru fiecare dintre cerinŃele următoare.
+
+2. Având la dispoziŃie cinci fructe diferite, un măr, o pară, o gutuie, o caisă, o piersică,
+
+se utilizează metoda backtracking pentru a obŃine toate posibilităŃile de a forma grupe de
+
+câte trei fructe, ştiind că în cadrul unei grupe nu contează ordinea de aşezare a fructelor.
+
+Primele patru soluŃii obŃinute sunt, în această ordine: (măr, pară, gutuie), (măr, pară,
+
+caisă), (măr, pară, piersică), (măr, gutuie, caisă). ScrieŃi ultimele două soluŃii
+
+generate, în ordinea obŃinerii lor.                                                     (6p.)
+
+3. Subprogramul inserare are doi parametri:
+
+n, prin care primeşte un număr natural (2≤n≤20);
+
+a, prin care primeşte un tablou unidimensional care memorează un şir de n numere
+
+naturale, fiecare cu cel mult 4 cifre. Cel puŃin un element al tabloului este număr par.
+
+Subprogramul modifică tabloul, inserând înainte de fiecare termen par al şirului numărul
+
+obŃinut prin împărŃirea la 2 a valorii acestuia şi furnizează, tot prin parametrii n şi a, valorile
+
+actualizate ale datelor primite.
+
+ScrieŃi în limbajul C/C++ definiŃia completă a subprogramului.
+
+Exemplu: dacă n=7 şi a=(1,4,5,3,82,6,2) atunci după apel
+
+n=11 şi a=(1,2,4,5,3,41,82,3,6,1,2).                                                 (10p.)
+
+4. Numim număr de tip palindrom un număr care are aceeaşi valoare dacă este citit de la
+
+stânga la dreapta sau de la dreapta la stânga.
+
+Numim număr de tip dublu palindrom o valoare de tip palindrom cu număr par de cifre în
+
+care fiecare cifră de rang impar este egală cu cifra alăturată din dreapta ei.
+
+Exemplu: 11111111, 22777722 sunt numere de tip dublu palindrom; 12122121 este
+
+număr de tip palindrom, dar nu şi dublu palindrom.
+
+Se cere scrierea în fişierul BAC.TXT, fiecare pe câte o linie, a tuturor numerelor naturale
+
+de tip dublu palindrom, cu exact 8 cifre. Numerele de tip dublu palindrom sunt scrise în
+
+ordine strict crescătoare, iar pentru determinarea acestora se utilizează un algoritm
+
+eficient din punct de vedere al timpului de executare.
+
+a) DescrieŃi în limbaj natural algoritmul utilizat, justificând eficienŃa acestuia.     (4p.)
+
+b) ScrieŃi programul C/C++ corespunzător algoritmului descris.                          (6p.)
+
+Probă scrisă la Informatică
+Limbajul C/C++
+Filiera teoretică, profilul real, specializările matematică – informatică, matematică – informatică intensiv informatică
+Filiera vocaŃională, profilul militar, specializarea matematică – informatică
+
+                                                                        3
+

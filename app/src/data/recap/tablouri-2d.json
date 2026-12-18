@@ -1,0 +1,415 @@
+{
+  "id": "tablouri-2d",
+  "summary": "Tablourile bidimensionale apar în aproape fiecare subiect: o grilă despre diagonale în Subiectul I, completarea a două `for`-uri pentru a construi un tablou dat la II.3 și, în aproximativ jumătate din sesiuni, programul de la III.2 (modificare pe linii/coloane, diagonale, vecini). Trebuie să știi condițiile cu i și j pentru fiecare zonă și schemele de parcurgere pe linii și coloane.",
+  "whereInExam": "Unde apare: Subiectul I (indicele unui element de pe o diagonală, declarare, condiții pe vecini), Subiectul II.3 (construirea unui tablou dat cu cel mult k atribuiri; în 2010–2018 era II.4/II.5), Subiectul III.2 (program complet cu tablou bidimensional).",
+  "sections": [
+    {
+      "title": "Declarare, citire, afișare",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Un tablou bidimensional (matrice) are m linii și n coloane. Elementul de pe linia i și coloana j se scrie `a[i][j]` — niciodată `a[i,j]`, `a(i,j)` sau `a[i:j]`. Declari dimensiunile maxime din enunț (constante): pentru m, n ≤ 100 scrii `int a[101][101];`. Tabloul declarat global are toate elementele 0."
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "int a[101][101], m, n, i, j;\ncin >> m >> n;\nfor (i = 0; i < m; i++)\n    for (j = 0; j < n; j++)\n        cin >> a[i][j];\n\n// afisare linie cu linie, elementele separate prin spatiu\nfor (i = 0; i < m; i++)\n{\n    for (j = 0; j < n; j++)\n        cout << a[i][j] << ' ';\n    cout << '\\n';           // dupa fiecare linie a tabloului, linie noua\n}"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Grila de tip „declarare corectă”: un tablou care poate memora maximum 100 de numere reale este de exemplu `float m[4][25];` (4·25 = 100). Variantele cu virgulă (`float m[2,50]`) sunt greșite, iar `int m[100]` e unidimensional și nu reține reali (2025, sesiunea de vară, I.3).",
+            "Dacă enunțul spune „liniile și coloanele sunt numerotate de la 1”, folosești indici de la 1 și declari cu un element în plus. Citește atent: formulele pentru diagonale se schimbă.",
+            "Afișarea „fiecare linie a tabloului pe câte o linie a ecranului” valorează 1p.: nu uita `cout << '\\n'` după bucla pe coloane."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Parcurgeri pe linii și pe coloane",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Pentru o prelucrare pe fiecare linie, bucla exterioară merge pe linii. Pentru o prelucrare pe fiecare coloană, bucla exterioară merge pe coloane. Rezultatul pentru linia (coloana) curentă se inițializează **în interiorul** buclei exterioare."
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "// pentru fiecare linie: pozitia primului maxim (2023, vara, III.2 – talvegul)\nfor (i = 0; i < m; i++)\n{\n    pmax = 0;\n    for (j = 1; j < n; j++)\n        if (a[i][j] > a[i][pmax]) pmax = j;   // '>' pastreaza primul maxim\n    cout << i + 1 << ':' << pmax + 1 << ' ';   // numerotare de la 1 in enunt\n}\n\n// pentru fiecare coloana: suma elementelor\nfor (j = 0; j < n; j++)\n{\n    s = 0;\n    for (i = 0; i < m; i++) s = s + a[i][j];\n    cout << s << ' ';\n}\n\n// minimul intregului tablou si coloana pe care se afla (2025, toamna, III.2)\ncmin = 0; vmin = a[0][0];\nfor (i = 0; i < m; i++)\n    for (j = 0; j < n; j++)\n        if (a[i][j] < vmin) { vmin = a[i][j]; cmin = j; }"
+        },
+        {
+          "type": "note",
+          "text": "Greșeala clasică: inițializezi `s = 0` sau `pmax = 0` o singură dată, înaintea ambelor bucle. Atunci rezultatul unei linii se adună cu al liniilor anterioare."
+        }
+      ]
+    },
+    {
+      "title": "Diagonale și zone în tabloul pătratic",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Într-un tablou cu n linii și n coloane, diagonala principală merge din colțul stânga-sus în dreapta-jos, iar cea secundară din dreapta-sus în stânga-jos. Toate condițiile se scriu cu `i` și `j`. Diagonalele împart tabloul în 4 zone (triunghiuri): Nord (sus), Sud (jos), Vest (stânga), Est (dreapta)."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Zona",
+            "Indici 0..n-1",
+            "Indici 1..n"
+          ],
+          "rows": [
+            [
+              "diagonala principală",
+              "`i == j`",
+              "`i == j`"
+            ],
+            [
+              "deasupra diagonalei principale",
+              "`i < j`",
+              "`i < j`"
+            ],
+            [
+              "sub diagonala principală",
+              "`i > j`",
+              "`i > j`"
+            ],
+            [
+              "diagonala secundară",
+              "`i + j == n - 1`",
+              "`i + j == n + 1`"
+            ],
+            [
+              "deasupra diagonalei secundare",
+              "`i + j < n - 1`",
+              "`i + j < n + 1`"
+            ],
+            [
+              "sub diagonala secundară",
+              "`i + j > n - 1`",
+              "`i + j > n + 1`"
+            ],
+            [
+              "Nord (între diagonale, sus)",
+              "`i < j && i + j < n - 1`",
+              "`i < j && i + j < n + 1`"
+            ],
+            [
+              "Sud (între diagonale, jos)",
+              "`i > j && i + j > n - 1`",
+              "`i > j && i + j > n + 1`"
+            ],
+            [
+              "Vest (între diagonale, stânga)",
+              "`i > j && i + j < n - 1`",
+              "`i > j && i + j < n + 1`"
+            ],
+            [
+              "Est (între diagonale, dreapta)",
+              "`i < j && i + j > n - 1`",
+              "`i < j && i + j > n + 1`"
+            ],
+            [
+              "elementul de pe diagonala secundară a liniei i",
+              "`a[i][n-1-i]`",
+              "`a[i][n+1-i]`"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Pentru n = 5, indici de la 0 (D = pe o diagonală):"
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "D N N N D\nV D N D E\nV V D E E\nV D S D E\nD S S S D"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Parcurgerea unei diagonale nu are nevoie de două bucle: `for (i = 0; i < n; i++) s = s + a[i][i] + a[i][n-1-i];` (dacă n e impar, elementul din mijloc e numărat de două ori).",
+            "Elementele din stânga diagonalei principale pe linia k: `a[k][0] … a[k][k-1]`. Cele de deasupra ei pe coloana k: `a[0][k] … a[k-1][k]` (2021, specială și simulare, III.2).",
+            "Grilele din Subiectul I verifică doar formula: de exemplu în tabloul 2025×2025 indexat de la 0, `m[1999][25]` e pe diagonala secundară pentru că 1999 + 25 = 2024 = n - 1 (2025, simulare, I.3)."
+          ]
+        },
+        {
+          "type": "example",
+          "sessionId": "2022-sesiunea-de-toamna",
+          "variant2009": null,
+          "subiect": "I",
+          "item": "4",
+          "statement": "Tabloul A are 100 de linii și 100 de coloane, numerotate de la 0 la 99. Pentru ce valoare a lui j elementul A[20][j] se află pe diagonala secundară? a. 20, b. 49, c. 79, d. 80.",
+          "solution": "Cu indici de la 0, diagonala secundară are i + j = n - 1 = 99. Deci 20 + j = 99, j = 79. Răspuns **c**.\n\nCapcane: 20 ar da un element de pe diagonala principală; 80 iese dacă scrii greșit i + j = n (uitând de -1). La aceeași întrebare inversă (2022, model, I.5): a[2021][2022] pe diagonala secundară → 2021 + 2022 = n - 1, deci n = 4044."
+        }
+      ]
+    },
+    {
+      "title": "Construirea unui tablou după o regulă (II.3 cu „cel mult k atribuiri”)",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Item foarte frecvent (aproape anual din 2010, în forma actuală la II.3): ți se dă un tablou desenat și secvența `for(i…) for(j…) ……` și trebuie să completezi corpul, de obicei „fără alte variabile” și „cu cel mult k atribuiri”. Baremul dă 1p. pentru acces corect la un element, 4p. pentru valori corecte (câte 2p. pentru „cel puțin o relație între valoare și poziție” și pentru „valori corecte folosind numărul indicat de atribuiri”) și 1p. pentru corectitudine globală."
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Pasul 1.** Notează pe desen indicii (de la 0 sau de la 1, cum spune enunțul).",
+            "**Pasul 2.** Caută zonele: valori diferite în triunghiuri → condiții cu `i<j`, `i+j`; alternanțe → paritatea lui `i`, `j` sau `i+j`; benzi → `abs(i-j)` sau `i+j` într-un interval.",
+            "**Pasul 3.** În fiecare zonă caută formula: valoare constantă, `i`, `j`, `min(i,j)`, `i+j`, `n*i+j` (numerotare pe linii), diferențe constante pe linie sau pe coloană.",
+            "**Pasul 4.** Scrie un `if … else if … else` cu câte o atribuire pe ramură și numără atribuirile. Verifică formula pe 2–3 elemente din fiecare zonă, inclusiv colțurile."
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Ce vezi în tablou",
+            "Formulă tipică (indici de la 0, n×n)"
+          ],
+          "rows": [
+            [
+              "1, 2, …, n² pe linii",
+              "`a[i][j] = i*n + j + 1`"
+            ],
+            [
+              "numerotare pe coloane",
+              "`a[i][j] = j*n + i + 1`"
+            ],
+            [
+              "coloane „în zigzag” (sus-jos, apoi jos-sus)",
+              "`j%2==0 ? j*n+i : j*n+n-1-i`"
+            ],
+            [
+              "tablă de șah 1/0",
+              "`a[i][j] = (i + j + 1) % 2`"
+            ],
+            [
+              "minimul indicilor („pătrate” care se închid)",
+              "`a[i][j] = i < j ? i : j`"
+            ],
+            [
+              "distanța față de diagonala principală",
+              "`a[i][j] = abs(i - j)` (sau `i>j ? i-j : j-i`)"
+            ],
+            [
+              "valori constante pe diagonalele secundare paralele",
+              "depinde doar de `i + j`"
+            ],
+            [
+              "valori constante pe paralelele la diagonala principală",
+              "depinde doar de `j - i`"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "„Fără a utiliza alte variabile” înseamnă că nu poți folosi un contor `k++`: valoarea trebuie calculată doar din `i` și `j`. Expresiile condiționale `?:` sunt permise și reduc numărul de atribuiri, dar un `if/else` cu atribuiri numărate corect e la fel de bun."
+        },
+        {
+          "type": "example",
+          "sessionId": "2024-sesiunea-de-vara",
+          "variant2009": null,
+          "subiect": "II",
+          "item": "3",
+          "statement": "Tabloul a are 9×9 elemente, indici de la 0, inițial nule. Completați corpul celor două `for` (cel mult patru atribuiri) astfel încât a să fie: în colțul stânga-sus un triunghi de 4 (4 pe linia 0 la coloanele 0–3, 3 de 4 pe linia 1, 2 pe linia 2, 1 pe linia 3), simetric un triunghi de 4 în colțul dreapta-jos, restul 2.",
+          "solution": "Triunghiul de sus: pe linia 0 coloanele 0..3, pe linia 1 coloanele 0..2, … deci elementele cu **i + j ≤ 3**. Triunghiul de jos: pe linia 8 coloanele 5..8, pe linia 5 doar coloana 8, deci **i + j ≥ 13**. Restul primesc 2.\n\n`if (i + j <= 3 || i + j >= 13) a[i][j] = 4; else a[i][j] = 2;`\n\nDouă atribuiri, sub limita de patru. Verificare: a[3][0] (3 ≤ 3) = 4, a[3][1] = 2, a[5][8] (13) = 4, a[4][8] (12) = 2 — exact ca în desen."
+        },
+        {
+          "type": "example",
+          "sessionId": "2026-sesiunea-de-vara",
+          "variant2009": null,
+          "subiect": "II",
+          "item": "3",
+          "statement": "Tabloul a are 5×5 elemente, indici de la 0. Completați corpul celor două `for` (cel mult patru atribuiri, fără alte variabile) astfel încât a să fie: 0 9 10 19 20 / 1 8 11 18 21 / 2 7 12 17 22 / 3 6 13 16 23 / 4 5 14 15 24.",
+          "solution": "Citește pe coloane: coloana j conține valorile 5j … 5j+4. Coloanele pare (0, 2, 4) cresc de sus în jos, cele impare (1, 3) cresc de jos în sus.\n\n- coloană pară: `a[i][j] = 5*j + i` (coloana 2: 10, 11, 12, 13, 14 ✓);\n- coloană impară: `a[i][j] = 5*j + 4 - i` (coloana 1: 9, 8, 7, 6, 5 ✓).\n\n`if (j % 2 == 0) a[i][j] = 5*j + i; else a[i][j] = 5*j + 4 - i;`\n\nDouă atribuiri; verifică și un colț: a[4][4] = 20 + 4 = 24 ✓."
+        },
+        {
+          "type": "p",
+          "text": "Alte formule confirmate pe tablourile din subiecte (toate verificate prin rulare):"
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "// 2026, toamna (indici 1..5): 2 3 2 3 2 / 3 0 3 0 3 / ... , cel mult 3 atribuiri\nif (i % 2 == 0 && j % 2 == 0) a[i][j] = 0;\nelse if ((i + j) % 2 == 0) a[i][j] = 2;\nelse a[i][j] = 3;\n\n// 2024, simulare (indici 0..4): a[i][j] = 2*min(i,j)\nif (i < j) a[i][j] = 2 * i; else a[i][j] = 2 * j;\n\n// 2023, simulare (indici 1..5): 4 3 2 1 0 / 4 3 2 1 1 / 4 3 2 2 2 / 4 3 3 3 3 / 4 4 4 4 4\nif (i + j <= 6) a[i][j] = 5 - j;       // pana la diagonala secundara inclusiv\nelse a[i][j] = i - 1;\n\n// 2020, speciala (7x7 char, indici 0..6): '+' sub diagonala principala, apoi a b c ...\nif (j < i) m[i][j] = '+';\nelse m[i][j] = 'a' + j - i;"
+        },
+        {
+          "type": "p",
+          "text": "La III.2 se cere uneori construirea întregului tablou într-un program (2025, model): diagonala principală are primii n multipli ai lui k, iar fiecare linie are numere consecutive descrescătoare. Formula se obține din diagonală: pe linia i, `a[i][i] = k*(i+1)`, iar la fiecare pas spre dreapta valoarea scade cu 1, deci `a[i][j] = k*(i+1) + i - j`. Pentru k=5, n=4 dă 5 4 3 2 / 11 10 9 8 / 17 16 15 14 / 23 22 21 20, ca în exemplu."
+        }
+      ]
+    },
+    {
+      "title": "Contur, vecini, subtablouri",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Conturul (marginea) tabloului: prima și ultima linie, prima și ultima coloană. Vecinii unui element `a[i][j]` (cu latură comună) sunt `a[i-1][j]`, `a[i+1][j]`, `a[i][j-1]`, `a[i][j+1]` — dar numai dacă indicii rămân în tablou."
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "// elementele de pe contur\nfor (i = 0; i < m; i++)\n    for (j = 0; j < n; j++)\n        if (i == 0 || i == m - 1 || j == 0 || j == n - 1)\n            s = s + a[i][j];\n\n// vecinii cu latura comuna, cu verificarea marginilor\nint di[] = {-1, 1, 0, 0}, dj[] = {0, 0, -1, 1};\nfor (d = 0; d < 4; d++)\n{\n    ii = i + di[d]; jj = j + dj[d];\n    if (ii >= 0 && ii < m && jj >= 0 && jj < n)\n        ... a[ii][jj] ...\n}\n\n// suma maxima a unui patrat 2x2 de elemente vecine (2023, toamna, III.2)\nsmax = -1;\nfor (i = 0; i < m - 1; i++)          // pana la m-2, ca sa existe linia i+1\n    for (j = 0; j < n - 1; j++)\n    {\n        s4 = a[i][j] + a[i][j+1] + a[i+1][j] + a[i+1][j+1];\n        if (s4 > smax) smax = s4;\n    }"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Alternativă la verificarea marginilor: bordezi tabloul (indici de la 1 și o linie/coloană de valori neutre în jurul lui).",
+            "Grila din 2026, simulare, I.2: un tablou 2×12 e „în zigzag” dacă oricare două plăcuțe cu latură comună diferă. Cu `j` de la 0 la 10, condiția corectă de eșec este `a[0][j]==a[0][j+1] || a[0][j]==a[1][j]` (vecinul din dreapta și cel de dedesubt). Variantele cu `j-1` ies din tablou pentru j=0, iar `a[1][j+1]` nu are latură comună cu `a[0][j]`."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Modificarea tabloului: interschimbări, ștergeri, inserări, deplasări",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "„Transformă tabloul în memorie” înseamnă că modifici chiar tabloul `a` și apoi îl afișezi (baremul punctează separat „obținere a tabloului în memorie”). Nu e suficient să afișezi valorile potrivite fără să schimbi tabloul."
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "// interschimbarea liniilor p si q\nfor (j = 0; j < n; j++)\n{ aux = a[p][j]; a[p][j] = a[q][j]; a[q][j] = aux; }\n\n// stergerea coloanei k\nfor (i = 0; i < m; i++)\n    for (j = k; j < n - 1; j++)\n        a[i][j] = a[i][j + 1];\nn--;\n\n// stergerea liniei k\nfor (i = k; i < m - 1; i++)\n    for (j = 0; j < n; j++)\n        a[i][j] = a[i + 1][j];\nm--;\n\n// inserarea unei linii noi pe pozitia k (liniile k.. coboara cu una)\nfor (i = m; i > k; i--)\n    for (j = 0; j < n; j++)\n        a[i][j] = a[i - 1][j];\nfor (j = 0; j < n; j++) a[k][j] = valoare;\nm++;"
+        },
+        {
+          "type": "p",
+          "text": "Sunt aceleași idei ca la tablouri unidimensionale (vezi capitolul Tablouri unidimensionale), aplicate pe fiecare linie sau pe fiecare coloană."
+        },
+        {
+          "type": "example",
+          "sessionId": "2026-model",
+          "variant2009": null,
+          "subiect": "III",
+          "item": "2",
+          "statement": "Se citesc n (din [2,10^2]) și un tablou n×n. Eliminați elementele de pe diagonala secundară, deplasând cu o poziție spre stânga elementele aflate în dreapta lor pe fiecare linie, apoi afișați tabloul obținut (n linii, câte n-1 elemente). Exemplu: 20 25 20 26 / 36 16 48 52 / 64 72 35 90 / 85 36 12 25 → 20 25 20 / 36 16 52 / 64 35 90 / 36 12 25.",
+          "solution": "Pe linia i, elementul de pe diagonala secundară este `a[i][n-1-i]`. Îl ștergi ca dintr-un vector: pentru j de la n-1-i la n-2 faci `a[i][j] = a[i][j+1]`. Pe ultima linie (i = n-1) elementul șters e `a[n-1][0]`, deci se mută toată linia.\n\nApoi afișezi n linii cu câte **n-1** elemente. Baremul: 1p. declarare, 1p. citire, 6p. modificare (câte 2p.: deplasare spre stânga pe o linie, identificare a elementului de pe diagonala secundară, elemente eliminate/păstrate corect), 1p. afișare, 1p. corectitudine globală. Pe exemplu, programul de sub exemplu afișează exact rezultatul din enunț. (Aceeași cerință pentru diagonala principală: 2022, sesiunea specială, III.2 — acolo elementul șters e `a[i][i]`.)"
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "#include <iostream>\nusing namespace std;\nint a[101][101];\nint main()\n{\n    int n, i, j;\n    cin >> n;\n    for (i = 0; i < n; i++)\n        for (j = 0; j < n; j++)\n            cin >> a[i][j];\n    for (i = 0; i < n; i++)\n        for (j = n - 1 - i; j < n - 1; j++)\n            a[i][j] = a[i][j + 1];\n    for (i = 0; i < n; i++)\n    {\n        for (j = 0; j < n - 1; j++)\n            cout << a[i][j] << ' ';\n        cout << '\\n';\n    }\n    return 0;\n}"
+        },
+        {
+          "type": "example",
+          "sessionId": "2026-sesiunea-speciala",
+          "variant2009": null,
+          "subiect": "III",
+          "item": "2",
+          "statement": "Se citesc m, n (din [2,50]) și un tablou m×n cu numere din [0,10^2]. Pentru fiecare coloană, interschimbați elementul minim cu primul element al coloanei dacă minimul este par, sau cu ultimul element al coloanei dacă minimul este impar. Afișați tabloul obținut. Exemplu: 7 5 3 0 9 / 1 2 1 9 7 / 2 2 0 1 5 / 5 6 1 2 8 → 7 2 0 0 9 / 5 5 1 9 7 / 2 2 3 1 8 / 1 6 1 2 5.",
+          "solution": "Bucla exterioară merge pe **coloane** (j), cea interioară pe linii (i). Pentru coloana j:\n\n1. Găsești linia minimului: `pmin = 0`, apoi `if (a[i][j] < a[pmin][j]) pmin = i;` pentru i de la 1 la m-1.\n2. Dacă `a[pmin][j]` e par, îl interschimbi cu `a[0][j]`; altfel cu `a[m-1][j]`.\n\nVerificare pe coloana 0: 7, 1, 2, 5 → minimul 1 e impar → se interschimbă cu ultimul → 7, 5, 2, 1 ✓. Coloana 2: 3, 1, 0, 1 → minimul 0 e par → cu primul → 0, 1, 3, 1 ✓.\n\nBaremul dă câte 1p. pentru: minimul pe o serie de valori, poziția minimului, identificarea primului/ultimului element al coloanei, interschimbarea a două elemente, elementele corecte interschimbate/păstrate, obținerea tabloului în memorie (plus 1p. declarare, 1p. citire, 1p. afișare, 1p. global). Programul complet e mai jos; dă exact rezultatul din exemplu."
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "#include <iostream>\nusing namespace std;\nint a[51][51];\nint main()\n{\n    int m, n, i, j, pmin, aux;\n    cin >> m >> n;\n    for (i = 0; i < m; i++)\n        for (j = 0; j < n; j++)\n            cin >> a[i][j];\n    for (j = 0; j < n; j++)\n    {\n        pmin = 0;\n        for (i = 1; i < m; i++)\n            if (a[i][j] < a[pmin][j]) pmin = i;\n        if (a[pmin][j] % 2 == 0)\n        { aux = a[pmin][j]; a[pmin][j] = a[0][j]; a[0][j] = aux; }\n        else\n        { aux = a[pmin][j]; a[pmin][j] = a[m-1][j]; a[m-1][j] = aux; }\n    }\n    for (i = 0; i < m; i++)\n    {\n        for (j = 0; j < n; j++)\n            cout << a[i][j] << ' ';\n        cout << '\\n';\n    }\n    return 0;\n}"
+        }
+      ]
+    },
+    {
+      "title": "Ordonarea elementelor unei linii sau coloane",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "O linie sau o coloană se ordonează exact ca un vector: în metoda de sortare înlocuiești `v[i]` cu `a[k][i]` (linia k) sau cu `a[i][k]` (coloana k)."
+        },
+        {
+          "type": "example",
+          "sessionId": "2020-sesiunea-de-toamna",
+          "variant2009": null,
+          "subiect": "II",
+          "item": "3",
+          "statement": "Tabloul a are 6 linii și 4 coloane, indici de la 0. Folosind variabilele i, j, k, scrieți o secvență care ordonează crescător, de sus în jos, elementele pare de pe coloana a 3-a, celelalte elemente rămânând pe loc. Exemplu: coloana 4, 8, 5, 2, 1, 0 devine 0, 2, 5, 4, 1, 8.",
+          "solution": "„Coloana a 3-a” cu indici de la 0 este coloana **2** (capcană). Folosești metoda interschimbării și interschimbi doar perechi de elemente **ambele pare** aflate în ordine greșită; elementele impare nu sunt atinse niciodată, deci rămân pe loc.\n\n`for (i = 0; i < 6; i++) for (j = i + 1; j < 6; j++) if (a[i][2] % 2 == 0 && a[j][2] % 2 == 0 && a[i][2] > a[j][2]) { k = a[i][2]; a[i][2] = a[j][2]; a[j][2] = k; }`\n\nPe exemplu: pare 4, 8, 2, 0 pe pozițiile 0, 1, 3, 5 devin 0, 2, 4, 8; impare 5 și 1 rămân → 0, 2, 5, 4, 1, 8 ✓. Barem: 1p. acces la element, 4p. ordonare (câte 1p.: algoritm principial corect, elemente pare ordonate, poziții pare/impare păstrate, coloana corectă), 1p. global."
+        }
+      ]
+    },
+    {
+      "title": "Simetrii",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Un tablou pătratic este simetric față de diagonala principală dacă `a[i][j] == a[j][i]` pentru orice i, j. Este suficient să verifici elementele de deasupra diagonalei. Simetria față de coloana din mijloc (2019, vara, III.2) înseamnă `a[i][j] == a[i][n-1-j]`; față de linia din mijloc, `a[i][j] == a[m-1-i][j]`."
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "ok = 1;\nfor (i = 0; i < n; i++)\n    for (j = i + 1; j < n; j++)          // doar deasupra diagonalei\n        if (a[i][j] != a[j][i]) ok = 0;\n\n// simetrie fata de coloana din mijloc (m x n)\nok = 1;\nfor (i = 0; i < m; i++)\n    for (j = 0; j < n / 2; j++)\n        if (a[i][j] != a[i][n - 1 - j]) ok = 0;"
+        }
+      ]
+    },
+    {
+      "title": "Programul de la III.2 cu tablou: structura și punctajul",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Din 2019, III.2 alternează între un program cu tablou bidimensional și unul cu șiruri de caractere. Baremul are aproape mereu aceeași formă, deci poți lua puncte și fără rezolvarea completă."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Ce punctează baremul",
+            "Puncte"
+          ],
+          "rows": [
+            [
+              "declararea unei variabile tablou bidimensional, conform cerinței",
+              "1p."
+            ],
+            [
+              "citirea datelor",
+              "1p."
+            ],
+            [
+              "determinarea/modificarea/construirea tabloului (pe aspecte de câte 1–2p.)",
+              "6p."
+            ],
+            [
+              "afișarea în formatul cerut",
+              "1p."
+            ],
+            [
+              "declararea variabilelor simple, corectitudine globală",
+              "1p."
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Scrie întâi scheletul: `#include`, declararea tabloului, citirea, afișarea. Sunt 3–4 puncte sigure.",
+            "Respectă ordinea citirii din enunț (de exemplu „m și n, apoi elementele”, linie cu linie).",
+            "Dacă se cere mesaj pentru cazul în care nu există soluție („nu exista”), scrie-l exact cum e în enunț."
+          ]
+        }
+      ]
+    }
+  ],
+  "checklist": [
+    "Știu să declar, să citesc și să afișez linie cu linie un tablou m×n.",
+    "Știu condițiile pentru cele două diagonale și pentru cele patru zone, cu indici de la 0 și de la 1.",
+    "Știu să găsesc indicele lipsă pentru un element de pe diagonala secundară (i + j = n - 1).",
+    "Știu să deduc o formulă `a[i][j] = …` dintr-un tablou desenat și să o scriu cu un număr limitat de atribuiri.",
+    "Știu să prelucrez separat fiecare linie și fiecare coloană (sume, minim, maxim și poziția lor).",
+    "Știu să parcurg conturul și să accesez vecinii unui element fără să ies din tablou.",
+    "Știu să interschimb, să șterg și să inserez linii și coloane și să deplasez elementele unei linii.",
+    "Știu să ordonez elementele unei coloane sau ale unei linii.",
+    "Știu să verific simetria față de diagonala principală sau față de coloana din mijloc.",
+    "Știu ce puncte dă baremul la III.2 și scriu întâi declararea, citirea și afișarea."
+  ],
+  "mistakes": [
+    "Scrii `a[i,j]` în loc de `a[i][j]`.",
+    "Folosești formula diagonalei secundare pentru indici de la 1 (`i+j==n+1`) când tabloul e indexat de la 0 (`i+j==n-1`), sau invers.",
+    "Uiți linia nouă după fiecare linie a tabloului la afișare.",
+    "Inițializezi suma sau maximul o singură dată, în afara buclei pe linii, deși se cere câte un rezultat pentru fiecare linie.",
+    "La vecini accesezi `a[i-1][j]` pentru i = 0 sau `a[i][j+1]` pentru j = n-1 (în afara tabloului).",
+    "La II.3 folosești un contor în plus, deși enunțul spune „fără a utiliza alte variabile”, sau depășești numărul permis de atribuiri.",
+    "La „coloana a 3-a” cu indici de la 0 folosești indicele 3 în loc de 2.",
+    "Afișezi valorile modificate fără să modifici tabloul, deși se cere „transformă tabloul în memorie”."
+  ],
+  "examTips": [
+    "La II.3 verifică formula pe colțuri și pe câte un element din fiecare zonă înainte să o scrii pe foaie. Baremul dă 2p. chiar și pentru o relație corectă între valoare și poziție, deci scrie ceva chiar dacă nu găsești tot.",
+    "La grilele cu diagonale scrie pe ciornă formula (i==j sau i+j==n-1) și înlocuiește variantele; nu ghici după aspect.",
+    "La III.2: declarare (1p.), citire (1p.) și afișare (1p.) sunt puncte ușoare — scrie-le complet chiar dacă partea de prelucrare nu iese.",
+    "Când enunțul spune „dacă sunt mai multe minime, se alege doar unul”, oricare e corect; nu complica algoritmul.",
+    "Pentru tablouri până la 100×100, algoritmii O(m·n) sau O(m·n²) sunt suficienți la III.2; eficiența se punctează doar la III.3."
+  ]
+}

@@ -1,0 +1,256 @@
+                             Ministerul Educaţiei, Cercetării, Tineretului şi Sportului
+                                    Centrul Naţional de Evaluare şi Examinare
+
+                             Examenul de bacalaureat 2012
+                                           Proba E. d)
+
+                             Proba scrisă la INFORMATICĂ
+                                        Limbajul C/C++
+
+                                                                                         Varianta 1
+
+Filiera teoretică, profilul real, specializările: matematică-informatică
+                                                               matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+• Toate subiectele sunt obligatorii. Se acordă 10 puncte din oficiu.
+• Timpul efectiv de lucru este de 3 ore.
+• În rezolvările cerute, identificatorii utilizaţi trebuie să respecte precizările din
+enunţ (bold), iar în lipsa unor precizări explicite, notaţiile trebuie să corespundă cu
+semnificaţiile asociate acestora (eventual în formă prescurtată).
+• În programele cerute, datele de intrare se consideră corecte, validarea acestora
+nefiind necesară.
+
+SUBIECTUL I                                                                              (30 de puncte)
+
+Pentru itemul 1, scrieţi pe foaia de examen litera corespunzătoare răspunsului corect.
+
+1. Indicaţi expresia care are valoarea 1 dacă şi numai dacă numărul memorat în variabila
+
+întreagă x aparţine mulţimii {1,2,3}.                                                                                  (4p.)
+
+a. x==1 && x==2 && x==3                               b. !( x<=1 && x>=3 )
+
+c. x==1 || x==2 || x==3                               d. !( x<=1 || x>=3 )
+
+2. Se consideră algoritmul alăturat,                   citeşte n (număr natural)
+reprezentat în pseudocod.
+S-a notat cu x%y restul împărţirii numărului           m←0
+natural x la numărul natural nenul y şi cu [z]
+partea întreagă a numărului real z.                    p←1
+                                                      ┌cât timp n>0 execută
+a) Scrieţi numărul afişat dacă pentru variabila       │┌dacă n%2≠0 atunci
+
+n se citeşte valoarea 56413.           (6p.)          ││ n←n-1
+                                                      │└■
+b) Scrieţi toate numerele naturale, fiecare
+      având exact patru cifre, care pot fi citite     │ m←m+(n%10)*p
+      pentru variabila n astfel încât, în urma        │ n←[n/10]
+
+      executării algoritmului, pentru fiecare dintre  │ p←p*10
+      acestea să se afişeze valoarea 40. (4p.)        └■
+
+                                                       scrie m
+
+c) Scrieţi în pseudocod un algoritm, echivalent cu cel dat, în care să se înlocuiască structura
+
+cât timp...execută cu o structură repetitivă de alt tip.                                                               (6p.)
+
+d) Scrieţi programul C/C++ corespunzător algoritmului dat.                                                             (10p.)
+
+Probă scrisă la Informatică                                                              Varianta 1
+
+Limbajul C/C++
+
+Filiera teoretică, profilul real, specializările: matematică-informatică, matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+                                       1
+                             Ministerul Educaţiei, Cercetării, Tineretului şi Sportului
+                                    Centrul Naţional de Evaluare şi Examinare
+
+SUBIECTUL al II-lea                                                                              (30 de puncte)
+
+Pentru fiecare dintre itemii 1 şi 2 scrieţi pe foaia de examen litera corespunzătoare
+
+răspunsului corect.
+
+1. Se consideră graful orientat cu 7 vârfuri, numerotate de la 1 la 7, şi arcele (1,2), (2,3),
+
+(3,4), (4,1), (5,4), (7,5), (5,6). Numărul de vârfuri ale grafului care au gradul
+
+extern egal cu gradul intern este:                                                                                     (4p.)
+
+a. 2                         b. 3                c. 4                                    d. 5
+
+2. Se consideră graful neorientat cu cinci noduri, reprezentat
+
+alăturat. Numărul minim de muchii ce trebuie adăugate astfel
+
+încât, în graful obţinut, între oricare două noduri distincte să
+
+existe cel puţin un lanţ elementar de lungime 2, este:                       (4p.)
+
+a. 1                         b. 2                c. 3                                    d. 4
+
+Scrieţi pe foaia de examen răspunsul pentru fiecare dintre cerinţele următoare.
+
+3. Se consideră declarările alăturate, în care variabila s struct punct {
+                                                                                                 float x,y;
+memorează coordonatele, în sistemul de coordonate xOy, ale
+                                                                                                 };
+extremităţilor unui segment.          pe     ecran  pătratul                 lungimii    struct  segment               {
+Scrieţi o instrucţiune care afişează                                                                                   A,B;
+                                                                                                    punct
+segmentului corespunzător variabilei s.                                      (6p.)
+                                                                                                 }s;
+
+4. În secvenţa de instrucţiuni de mai jos variabilele i şi j sunt de tip întreg, iar variabila A
+
+       memorează un tablou bidimensional cu 5 linii şi 5 coloane, numerotate de la 1 la 5.
+       Elementele tabloului sunt numere întregi.
+       Fără a utiliza alte variabile, scrieţi una sau mai multe instrucţiuni care pot înlocui punctele
+       de suspensie astfel încât, în urma executării secvenţei obţinute, tabloul memorat în
+       variabila A să aibă elementele din figura de mai jos.
+
+for(i=1;i<=5;i++)                                   23401
+   for(j=1;j<=5;j++)                                34012
+       ..................                           40123
+                                                    01234
+                                          (6p.)     12340
+
+5. Se consideră două şiruri de caractere a, de lungime na şi b, de lungime nb.
+
+Şirul a este numit prefix al şirului b dacă na≤nb şi subşirul lui b determinat de primele
+
+sale na caractere coincide cu a. Şirul a este numit sufix al şirului b dacă na≤nb şi subşirul
+
+lui b determinat de ultimele sale na caractere coincide cu a.
+
+Scrieţi un program C/C++ care citeşte de la tastatură două cuvinte, fiecare fiind format din
+
+cel mult 30 de caractere, numai litere mici ale alfabetului englez. După primul cuvânt se
+
+tastează Enter. Programul afişează pe ecran, separate prin câte un spaţiu, toate sufixele
+
+primului cuvânt care sunt prefixe ale celui de al doilea cuvânt, ca în exemplu. Dacă nu
+
+există astfel de subşiruri, se afişează pe ecran mesajul NU EXISTA.
+
+Exemple:
+
+dacă se citesc, în ordine, cuvintele
+
+rebele
+
+elegant
+
+se afişează (nu neapărat în această ordine) subşirurile: e ele
+
+iar dacă se citesc, în ordine, cuvintele
+
+strai
+
+rai
+
+se afişează subşirul rai                                                                                               (10p.)
+
+Probă scrisă la Informatică                                                                           Varianta 1
+
+Limbajul C/C++
+
+Filiera teoretică, profilul real, specializările: matematică-informatică, matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+                                          2
+                             Ministerul Educaţiei, Cercetării, Tineretului şi Sportului
+                                    Centrul Naţional de Evaluare şi Examinare
+
+SUBIECTUL al III-lea                                                                     (30 de puncte)
+
+Pentru itemul 1, scrieţi pe foaia de examen litera corespunzătoare răspunsului corect.
+
+1. Utilizând metoda backtracking se generează, în ordine lexicografică, toate şirurile de 5 cifre
+
+din mulţimea {0, 1, 2}, cu proprietatea că nu există două cifre pare pe poziţii consecutive.
+
+Primele opt şiruri generate sunt, în această ordine: 01010, 01011, 01012, 01101, 01110,
+
+01111, 01112, 01121. Al nouălea şir generat este:                                                                      (4p.)
+
+a. 01120                     b. 01201          c. 01210                                  d. 10101
+
+Scrieţi pe foaia de examen răspunsul pentru fiecare dintre cerinţele următoare.
+
+2. Se consideră subprogramul f, definit void f(int x)
+
+alăturat. Scrieţi ce se afişează în { cout<<x; | printf(”%d”,x);
+
+urma apelului de mai jos.                   if(x>0)
+
+f(9);                                  (6p.) { if(x%2==0)
+                                                          cout<<'*'; | printf(”*”);
+
+                                               f(x/2);
+
+                                            }
+
+                                            }
+
+3. Se consideră subprogramul dublu, cu doi parametri:
+
+• n, prin care primeşte o valoare naturală 2<n<50;
+
+• v, prin care primeşte un tablou unidimensional cu n elemente, numere întregi cu cel mult
+
+4 cifre. Cel puţin unul dintre elementele tabloului este strict pozitiv.
+
+După fiecare element strict pozitiv din tablou, subprogramul inserează câte un nou
+
+element, cu aceeaşi valoare, ca în exemplu. Tabloul modificat, precum şi valoarea
+
+actualizată a lui n, sunt furnizate tot prin parametrii v, respectiv n.
+
+Scrieţi definiţia completă a subprogramului.
+
+Exemplu: dacă n=6 şi v=(4, -5, 0, 9, 9, -2), atunci după apel
+
+n=9, iar v=(4, 4, -5, 0, 9, 9, 9, 9, -2).                                                                              (10p.)
+
+4. Un număr natural cu cel puţin două cifre se numeşte x-ordonat dacă toate cifrele sale
+
+sunt în ordine crescătoare şi valoarea absolută a diferenţei dintre oricare două cifre aflate
+
+pe poziţii consecutive este egală cu x.
+
+Exemple: numărul 2468 este 2-ordonat, numărul 147 este 3-ordonat; numerele 179 sau
+
+131 nu sunt de tipul menţionat.
+
+Se citeşte de la tastatură un număr natural x (1≤x≤8) şi se cere scrierea în fişierul
+
+BAC.TXT a tuturor numerelor naturale distincte x-ordonate. Fiecare număr este scris pe
+
+câte o linie a fişierului.
+
+Pentru determinarea numerelor cerute se utilizează un algoritm eficient din punctul de
+
+vedere al timpului de executare.
+
+a) Descrieţi în limbaj natural algoritmul utilizat, justificând eficienţa acestuia.                                    (4p.)
+
+b) Scrieţi programul C/C++ corespunzător algoritmului descris.                                                         (6p.)
+
+Probă scrisă la Informatică                                                                        Varianta 1
+
+Limbajul C/C++
+
+Filiera teoretică, profilul real, specializările: matematică-informatică, matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+                                         3
+

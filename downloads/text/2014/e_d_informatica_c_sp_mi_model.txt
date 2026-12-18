@@ -1,0 +1,238 @@
+                                     Ministerul Educaţiei Naționale
+                             Centrul Naţional de Evaluare şi Examinare
+
+                             Examenul de bacalaureat naţional 2014
+                                                 Proba E. d)
+                                                 Informatică
+
+                                              Limbajul C/C++
+
+                                                                             MODEL
+
+Filiera teoretică, profilul real, specializările: matematică-informatică
+                                                              matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+• Toate subiectele sunt obligatorii. Se acordă 10 puncte din oficiu.
+• Timpul de lucru efectiv este de 3 ore.
+• În rezolvările cerute, identificatorii utilizaţi trebuie să respecte precizările din
+enunţ (bold), iar în lipsa unor precizări explicite, notaţiile trebuie să corespundă cu
+semnificaţiile asociate acestora (eventual în formă prescurtată).
+
+• În programele cerute, datele de intrare se consideră corecte, validarea acestora
+nefiind necesară.
+
+SUBIECTUL I                                                                  (30 de puncte)
+
+Pentru itemul 1, scrieţi pe foaia de examen litera corespunzătoare răspunsului corect.
+
+1. Indicaţi expresia care are valoarea 1 dacă şi numai dacă numărul natural memorat în
+
+variabila întreagă x are exact trei cifre.                                                                             (4p.)
+
+a. x/1000==0 && x>99                           b. x/1000==0 || x<1000
+
+c. x%1000==0 && x<1000                         d. x%1000==0 || x>99
+
+2. Se consideră algoritmul           citeşte a,b
+alăturat, reprezentat în
+pseudocod.                                 (numere naturale nenule, a≤b)
+S-a notat cu x%y restul împărţirii   nr 0
+numărului natural x la numărul       ia
+natural nenul y şi cu [z] partea    ┌repetă
+întreagă a numărului real z.        │x i
+                                    │┌cât timp x>9 şi 1+x%10=[x/10]%10 execută
+a) Scrieţi numărul afişat dacă      ││ x [x/10]
+                                    │└■
+pentru variabila a se citeşte       │┌dacă x<10 atunci
+                                    ││ nr nr+1
+valoarea 20, iar pentru             │└■
+                                    │ i i+1
+variabila b se citeşte              └până când i>b
+                                     scrie nr
+valoarea 35.                 (6p.)
+
+b) Dacă pentru variabila a se citeşte valoarea 1000, scrieţi cel mai mare număr de patru cifre
+
+care poate fi citit pentru variabila b astfel încât, în urma executării algoritmului, valoarea
+
+afişată să fie 5.                                                                                                      (4p.)
+
+c) Scrieţi în pseudocod un algoritm, echivalent cu cel dat, în care să se înlocuiască structura
+
+repetă...până când cu o structură repetitivă de tip pentru...execută.                                                  (6p.)
+
+d) Scrieţi programul C/C++ corespunzător algoritmului dat.                                                             (10p.)
+
+Probă scrisă la informatică                                                  MODEL
+
+Limbajul C/C++
+
+Filiera teoretică, profilul real, specializările: matematică-informatică, matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+                                            1
+                                     Ministerul Educaţiei Naționale
+                             Centrul Naţional de Evaluare şi Examinare
+
+SUBIECTUL al II-lea                                                           (30 de puncte)
+
+Pentru fiecare dintre itemii 1 şi 2 scrieţi pe foaia de examen litera corespunzătoare
+
+răspunsului corect.
+
+1. Variabila a memorează elementele unui tablou bidimensional cu 100 de linii şi 100 de
+
+coloane, numerotate de la 0 la 99. În limbajul C/C++ un element aflat pe linia 21 și coloana
+
+50 a tabloului poate fi accesat prin:                                                                                  (4p.)
+
+a. a(50,21)                  b. a(50)(21)       c. a[21;50]                  d. a[21][50]
+
+2. Într-un arbore cu rădăcină considerăm că un nod se află pe nivelul x dacă lanţul elementar
+
+       care are o extremitate în nodul respectiv şi cealaltă extremitate în rădăcina arborelui are
+       lungimea x. Pe nivelul 0 se află un singur nod (rădăcina).
+
+       Se consideră un arbore cu rădăcină, cu cinci niveluri. Toate nodurile de pe același nivel (cu
+       excepția ultimului nivel) au un număr egal (nenul) de descendenți direcți („fii”) și nu există
+       două niveluri cu același număr de noduri. Numărul minim de noduri de pe nivelul 4 este:(4p.)
+
+a. 4                         b. 9               c. 16                        d. 18
+
+Scrieţi pe foaia de examen răspunsul pentru fiecare dintre cerinţele următoare.
+
+3. Se consideră declararea alăturată. Scrieţi o secvenţă de struct numar
+                                                                              { int v;
+instrucţiuni în urma executării căreia câmpul mii al variabilei x
+                                                                                    char mii;
+să memoreze litera M, dacă numărul memorat în câmpul v al
+                                                                              } x;
+acesteia este strict mai mare decât 999, sau litera A altfel.(6p.)
+
+4. Scrieţi toate ciclurile elementare distincte ale unui graf neorientat cu 6 noduri, numerotate
+
+de la 1 la 6, şi muchiile [1,2], [1,4], [1,5], [2,3], [2,4], [3,4], [4,6].
+
+Două cicluri se consideră distincte dacă ele diferă prin cel puţin o muchie.                                           (6p.)
+
+5. Se consideră un text cu cel mult 100 de caractere (litere mici ale alfabetului englez şi
+
+spaţii), în care cuvintele sunt separate prin unul sau mai multe spaţii.
+
+Scrieţi un program C/C++ care citeşte de la tastatură un text de tipul menţionat mai sus şi
+
+determină transformarea acestuia în memorie prin eliminarea unor vocale, astfel încât în
+
+niciun cuvânt din text să nu existe două vocale pe poziții alăturate. Programul afişează pe
+
+ecran textul obţinut. Se consideră vocale literele a, e, i, o, u.
+
+Exemplu: pentru textul oaia aceea e foarte blanda
+
+se poate obține textul o ace e forte blanda
+
+iar pentru textul                  ea e o oaie
+
+se poate obține textul e e o o                                                                                         (10p.)
+
+Probă scrisă la informatică                                                         MODEL
+
+Limbajul C/C++
+
+Filiera teoretică, profilul real, specializările: matematică-informatică, matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+                                           2
+                                      Ministerul Educaţiei Naționale
+                              Centrul Naţional de Evaluare şi Examinare
+
+SUBIECTUL al III-lea                                                                 (30 de puncte)
+
+Pentru itemul 1, scrieţi pe foaia de examen litera corespunzătoare răspunsului corect.
+
+1. Se consideră subprogramele f1 şi f2, definite mai jos.
+
+long f1 (int n)                                  long f2 (int n)
+{ if(n<10)                                       { if(n>1)
+
+       return n*f1(n+1);                                return n*f2(n-1);
+   return 10;                                       return 1;
+}                                                }
+
+Identificaţi subprogramul care, la apel, pentru parametrul n=10, returnează produsul
+
+primelor 10 numere naturale nenule.                                                                                    (4p.)
+
+a. atât f1, cât şi f2 b. numai f1       c. numai f2                          d. nici f1, nici f2
+
+Scrieţi pe foaia de examen răspunsul pentru fiecare dintre cerinţele următoare.
+
+2. Alfabetul Morse este format doar din simbolurile linie (notat cu -) şi punct (notat cu •).
+
+Utilizând metoda bactracking se generează toate cuvintele scrise în alfabetul Morse,
+
+formate din câte 5 simboluri, care încep şi se termină cu punct. Primele patru soluţii
+
+generate sunt, în această ordine:
+
+   •---•                      •--••     •-•-•                                •-•••
+
+Scrieţi cea de a cincea şi cea de a şasea soluţie, în ordinea generării acestora.                                      (6p.)
+
+3. Se consideră subprogramul divizor, cu doi parametri:                                                                (10p.)
+             • n, prin care primește un număr natural cu cel mult nouă cifre (n>1);
+             • d, prin care furnizează cel mai mare divizor prim al lui n.
+
+       Scrieţi definiţia completă a subprogramului.
+       Exemplu: pentru n=50, după apel d=5, iar pentru n=11, după apel d=11.
+
+4. Fişierul bac.txt conţine pe prima linie un număr natural par n cu cel mult patru cifre, iar
+
+pe următoarea linie un şir de n numere naturale cu cel mult nouă cifre. Numerele din şir
+
+sunt în ordine descrescătoare şi sunt separate prin câte un spaţiu.
+
+Se cere să se afişeze pe ecran cel mai mic număr din prima jumătate a şirului care să fie
+
+strict mai mare decât oricare număr din a doua jumătate a şirului. Dacă în fişier nu se află
+
+o astfel de valoare, pe ecran se afişează mesajul Nu exista.
+
+Pentru determinarea numărului cerut se utilizează un algoritm eficient din punctul de
+
+vedere al memoriei şi al timpului de executare.
+
+Exemplu: dacă fişierul bac.txt are conţinutul
+
+30
+
+16 8 7 7 ... 7 7 2 1
+
+                de 26 de ori
+
+atunci pe ecran se afişează 8, iar dacă fişierul are conţinutul
+
+6
+
+777721
+
+atunci pe ecran se afişează Nu exista.
+
+a) Descrieţi în limbaj natural algoritmul utilizat, justificând eficienţa acestuia.                                    (4p.)
+
+b) Scrieţi programul C/C++ corespunzător algoritmului descris.                                                         (6p.)
+
+Probă scrisă la informatică                                                          MODEL
+
+Limbajul C/C++
+
+Filiera teoretică, profilul real, specializările: matematică-informatică, matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+                                     3
+

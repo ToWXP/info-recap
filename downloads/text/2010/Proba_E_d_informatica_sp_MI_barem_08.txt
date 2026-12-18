@@ -1,0 +1,193 @@
+                                                     Ministerul EducaŃiei, Cercetării şi Inovării
+                             Centrul NaŃional pentru Curriculum şi Evaluare în ÎnvăŃământul Preuniversitar
+
+                                      Examenul de bacalaureat 2010
+                                                     Proba E-d)
+
+                                      Proba scrisă la INFORMATICĂ
+                                  Specializarea matematică-informatică
+
+                                                   Subiecte 2009
+                               BAREM DE CORECTARE ŞI DE NOTARE
+                               (comun pentru limbajele Pascal şi C/C++)
+
+                                                                                                           Varianta 8
+
+• Nu se acordă punctaje intermediare, altele decât cele precizate explicit prin barem. Nu se acordă
+     fracŃiuni de punct.
+
+• Se punctează oricare alte formulări/ modalităŃi de rezolvare corectă a cerinŃelor.
+• Se acordă 10 puncte din oficiu. Nota finală se calculează prin împărŃirea punctajului total acordat
+
+     pentru lucrare la 10.
+
+• În programele cerute, datele de intrare se consideră corecte, validarea acestora nefiind necesară.
+
+• Utilizarea unui tip de date care depăşeşte domeniul de valori precizat în enunŃ este acceptată
+
+dacă acest lucru nu afectează corectitudinea în funcŃionarea programului.
+
+• Se vor lua în considerare atât implementările concepute pentru compilatoare pe 16 biŃi, cât şi
+
+cele pentru compilatoare pe 32 de biŃi.
+
+SUBIECTUL I                                                                  30 de puncte
+
+1. a                                                4p.
+
+2. a) 21                                            6p.
+
+b) 10                                               4p.
+
+c) Pentru program pseudocod corect                  6p. (*) O soluŃie posibilă se obŃine prin înlocuirea
+
+      - echivalenŃa prelucrării realizate (*) (**)  4p. secvenŃei
+
+      - echivalenŃa celor doi algoritmi             1p. ┌pentru i 1,n execută
+      - corectitudine globală a algoritmului1)      1p. │ ...
+
+                                                          └■
+
+                                                           cu secvenŃa:
+
+                                                           ┌pentru i 1,n execută
+
+                                                           │ s s+i
+
+                                                           └■
+
+                                                           sau cu secvenŃa:
+
+                                                           b0
+
+                                                           ┌pentru i 1,n execută
+
+                                                           │ b b+1
+
+                                                           │ s s+b
+
+                                                           └■
+
+                                                           Pentru soluŃia s [n*(n+1)/2] care determină
+
+                                                           rezultatul corect, dar nu conŃine o structură
+
+                                                           repetitivă, conform cerinŃei, se acordă numai 2p.
+
+                                                           (**) Se acordă punctajul pentru utilizarea corectă
+
+                                                           a oricărui tip de structură repetitivă.
+
+d) Pentru program corect                            10p. (*) Se acordă numai 1p. dacă se declară corect
+
+      -declararea corectă a tuturor variabilelor           numai o parte dintre variabilele utilizate.
+
+      (*)                                           2p.
+
+      -citire corectă                               1p.
+
+      -scriere corectă                              1p.
+
+      -structuri repetitive corecte                 2x2p.
+
+      -atribuiri corecte                            1p.
+      -corectitudinea globală a programului1)
+                                                    1p.
+
+SUBIECTUL al II-lea                                                                       30 de puncte
+
+1) b                                                4p.
+2) c                                                4p.
+3) Răspuns corect: 4, 5, 6 (*)                      6p. (*) Pentru fiecare nod dintre cele trei, menŃionat
+
+Probă scrisă la INFORMATICĂ                               corect, se acordă câte 2p.
+Specializarea matematică-informatică                                                                          Varianta 8
+
+                                                    1
+                                 Ministerul EducaŃiei, Cercetării şi Inovării
+
+Centrul NaŃional pentru Curriculum şi Evaluare în ÎnvăŃământul Preuniversitar
+
+4) Pentru rezolvare corectă                              6p.
+
+- accesul corect la câmpul nume al                       2x1p.
+variabilelor                                             2x1p.
+- accesul corect la câmpul an al variabilelor
+- determinarea şi afişarea datelor cerute                   2p.
+
+5) Pentru program corect                                 10p. (*) Se acordă punctajul şi dacă iniŃializarea cu 0 a
+
+- declararea corectă a tuturor variabilelor                                acestor elemente nu s-a realizat prin atribuiri, ci,
+
+(tablou şi variabile simple)                             1+1p. de exemplu, implicit, prin declararea tabloului ca
+
+- citire corectă a variabilelor simple                   1p. variabilă globală.
+
+- memorarea valorii 0 în elementele aflate pe
+
+diagonala principală (*)                                 1p.
+
+- memorarea valorilor cerute în elementele
+
+aflate deasupra diagonalei principale                    2p.
+
+- memorarea valorilor cerute în elementele
+
+aflate sub diagonala principală                          2p.
+
+- afişarea tabloului conform cerinŃei                    1p.
+
+- corectitudinea globală a programului1)                 1p.
+
+SUBIECTUL al III-lea                                                                            30 de puncte
+
+1) b                                                      4p.
+2) Pentru răspuns corect                                  6p. (*) Se acordă punctajul pentru orice număr din
+                                                          3p. intervalul deschis (20, 30).
+         x1: 26                                           3p.
+                                                         10p. (*) Pentru limbajul Pascal se are în vedere şi
+         x2: de exemplu 21 (*)                            1p. definirea corectă a tipului de date necesar.
+
+3) Pentru subprogram corect                                      (**) Se acordă punctajul şi dacă valorile generate
+         - structură antet principial corectă             1p. nu au fost poziŃionate corect în tablou.
+         - declarare corectă a parametrului de
+         intrare                                                 (***) Pentru al treilea termen al şirului se acceptă o
+         - declarare corectă a parametrului de            1p. valoare calculată pe baza celor doi termeni
+         ieşire (*)                                       1p. anteriori, ca în exemplu, sau orice altă valoare.
+         - accesul corect la un element al tabloului
+         - generarea corectă a tuturor termenilor         1p.
+         ceruŃi (**) (***)
+         - poziŃionarea în tablou a elementelor pare      2p.
+         ale şirului, conform cerinŃei
+         - poziŃionarea în tablou a elementelor           2p.
+         impare ale şirului, conform cerinŃei             1p.
+         - corectitudinea globală a subprogramului1)      6p. (*) Se acordă punctajul chiar dacă soluŃia
+
+4) a) Pentru program corect                                       propusă nu prezintă elemente de eficienŃă.
+         - operaŃii cu fişiere: declarare, pregătire în   1p. (**) Se acordă numai 1p. dacă s-a determinat
+         vederea citirii, citire din fişier
+         - determinarea corectă a unui număr care                 corect doar cel mai mare număr din fişier.
+         are ultima cifră egală cu 5                      1p. (***) Punctajul se acordă numai pentru un
+
+         - determinarea şi afişarea celor mai mari                algoritm liniar (de complexitate O(n)), care
+         două numere din fişier cu proprietatea                   utilizează eficient memoria.
+         cerută (*),(**)                                  2p.
+         - utilizarea unui algoritm eficient (***)        1p.
+         - declarare de variabile, corectitudinea
+         globală a programului1)                          1p.
+                                                          4p. (*) Se acordă punctajul chiar dacă metoda
+    b) Pentru răspuns corect                              1p. aleasă nu este eficientă.
+         - coerenŃa explicării metodei (*)
+         - explicarea unor elemente de eficienŃă          2p.
+         din punct de vedere al timpului de
+         executare                                        1p.
+         - explicarea unor elemente de eficienŃă
+         din punct de vedere al memoriei utilizate
+
+1) Corectitudinea globală vizează structura, sintaxa, alte greşeli neprecizate în barem
+
+Probă scrisă la INFORMATICĂ                                                              Varianta 8
+Specializarea matematică-informatică
+
+                                                                        2
+

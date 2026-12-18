@@ -1,0 +1,199 @@
+                                            Ministerul EducaŃiei, Cercetării, Tineretului şi Sportului
+                                                    Centrul NaŃional de Evaluare şi Examinare
+
+                                      Examenul de bacalaureat 2010
+                                                     Proba E-d)
+
+                                      Proba scrisă la INFORMATICĂ
+                                  Specializarea matematică-informatică
+
+                                                   Subiecte 2009
+                               BAREM DE CORECTARE ŞI DE NOTARE
+                               (comun pentru limbajele Pascal şi C/C++)
+
+                                                                                                         Varianta 10
+
+• Nu se acordă punctaje intermediare, altele decât cele precizate explicit prin barem. Nu se acordă
+     fracŃiuni de punct.
+
+• Se punctează oricare alte formulări/ modalităŃi de rezolvare corectă a cerinŃelor.
+• Se acordă 10 puncte din oficiu. Nota finală se calculează prin împărŃirea punctajului total acordat
+
+     pentru lucrare la 10.
+
+• În programele cerute, datele de intrare se consideră corecte, validarea acestora nefiind necesară.
+
+• Utilizarea unui tip de date care depăşeşte domeniul de valori precizat în enunŃ este acceptată
+
+    dacă acest lucru nu afectează corectitudinea în funcŃionarea programului.
+
+• Se vor lua în considerare atât implementările concepute pentru compilatoare pe 16 biŃi, cât şi
+
+    cele pentru compilatoare pe 32 de biŃi.
+
+SUBIECTUL I                                                                                                 30 de puncte
+
+1.  a                                               4p.
+
+2. a) 44543                                         6p.
+
+    b) 420 820 920 (*)                              4p. (*) Numerele pot fi scrise în orice ordine.
+
+                                                                           Se acordă câte 1p. pentru fiecare dintre primele
+
+                                                                           două numere menŃionate corect şi 2p. pentru al
+
+                                                                           treilea număr menŃionat corect.
+
+    c) Pentru algoritm pseudocod corect             6p.
+
+    - structură repetitivă corectă                  2p.
+
+    - echivalenŃa prelucrării realizate             2p.
+
+    - algoritm complet                              1p.
+
+    - corectitudine globală                         1p.
+
+    d) Pentru program corect                        10p.
+
+    -declararea corectă a tuturor variabilelor      2p.
+
+    -citire corectă                                 1p.
+
+    -scriere corectă                                1p.
+
+    -structură repetitivă corectă                   2p.
+
+    -structură de decizie corectă                   2p.
+
+    -atribuiri corecte                              1p.
+    -corectitudinea globală a programului1)
+                                                    1p.
+
+SUBIECTUL al II-lea                                                                          30 de puncte
+
+1) d                                                4p.
+2) b
+3) Pentru rezolvare corectă                         4p.
+
+    - acces corect la un element al tabloului       6p. (*) O soluŃie posibilă reprezintă transpunerea în
+    - completarea corectă a întregului tablou (*),  1p. limbaj de programare a uneia dintre
+    (**)
+    - utilizarea numai a variantelor indicate              instrucŃiunile pseudocod:
+                                                    4p. ai,j 2*i+j+1
+4) Răspuns corect: 3, 4, 8 (*)
+                                                           sau
+                                                    1p. aj,i 2*j+i+1
+
+                                                           sau
+                                                          ┌dacă j=0 atunci ai,j 2*i+1
+                                                          │altfel ai,j 1+ai,j-1
+                                                          └■
+
+                                                           (**) Se acordă numai 1p. dacă tabloul este
+                                                           completat corect doar parŃial.
+
+                                                    6p. (*) Se acordă câte 2p. pentru fiecare nod
+                                                           menŃionat corect.
+
+Probă scrisă la INFORMATICĂ                                                                                 Varianta 10
+Specializarea matematică-informatică
+
+                                                                        1
+                             Ministerul EducaŃiei, Cercetării, Tineretului şi Sportului
+
+                                    Centrul NaŃional de Evaluare şi Examinare
+
+5) Pentru program corect                          10p. (*) Se acordă numai 1p. dacă se elimină şi alte
+
+- declararea corectă a tuturor variabilelor (şir                           numere decât cele indicate sau dacă nu se
+
+de caractere şi variabile simple)                 1+1p. elimină toate numerele cu proprietatea indicată.
+
+- citire corectă a datelor                        1p.
+
+- determinarea corectă a unui număr cu
+
+proprietatea cerută                               2p.
+
+- eliminarea unei porŃiuni din şir                1p.
+
+- prelucrarea şirului conform cerinŃei (*)        2p.
+
+- afişarea rezultatului                           1p.
+- corectitudinea globală a programului1)
+                                                  1p.
+
+SUBIECTUL al III-lea                                                                        30 de puncte
+
+1) d                                              4p.
+
+2) Răspuns corect:                                6p. (*) Se acordă doar 3p. dacă numai una dintre cele
+         (garoafă, frezie, mac, lalea,                   două soluŃii este corectă sau dacă soluŃiile nu
+         narcisă),                                       respectă ordinea cerută.
+
+(garoafă, frezie, mac, narcisă,
+
+lalea) (*)
+
+3) Pentru subprogram corect                       10p.
+
+- structură antet principial corectă              1p.
+
+- declarare corectă a parametrilor de
+
+intrare                                           1p.
+
+-declarare corectă a parametrului de ieşire 1p.
+
+- accesul corect la un element al tabloului       1p.
+
+- generarea unui subşir de k termeni egali 1p.
+
+- generarea celor n*k termeni ai şirului          1p.
+
+- memorarea în tablou a tuturor numerelor
+
+indicate, conform cerinŃei                        2p.
+
+- furnizarea rezultatului prin parametrul
+
+indicat                                           1p.
+- corectitudinea globală a subprogramului1)
+                                                  1p.
+
+4) a) Pentru program corect                       6p. (*) Se acordă punctajul chiar dacă soluŃia
+
+- operaŃii cu fişiere: declarare, pregătire în                             propusă nu prezintă elemente de eficienŃă.
+
+vederea citirii, citire din fişier                1p. (**) Punctajul se acordă numai pentru un
+
+- afişarea numerelor conform cerinŃei (*)         2p. algoritm liniar (de complexitate O(n)), care nu
+
+- utilizarea unui algoritm eficient (**)          2p. utilizează un tablou.
+
+- declarare de variabile, corectitudinea
+globală a programului1)
+                                                  1p.
+
+b) Pentru răspuns corect                          4p. (*) Se acordă punctajul chiar dacă metoda
+
+- coerenŃa explicării metodei (*)                 2p. aleasă nu este eficientă.
+
+- explicarea unor elemente de eficienŃă
+
+din punct de vedere al timpului de
+
+executare                                         1p.
+
+- explicarea unor elemente de eficienŃă
+
+din punct de vedere al memoriei utilizate         1p.
+1) Corectitudinea globală vizează structura, sintaxa şi alte greşeli neprecizate în barem.
+
+Probă scrisă la INFORMATICĂ                                                                 Varianta 10
+Specializarea matematică-informatică
+
+                                                                        2
+

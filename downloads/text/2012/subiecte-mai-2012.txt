@@ -1,0 +1,256 @@
+                             Ministerul Educaţiei, Cercetării, Tineretului şi Sportului
+
+                                    Centrul Naţional de Evaluare şi Examinare
+
+                                    Examenul de bacalaureat 2012
+                                                  Proba E. d)
+
+                                    Proba scrisă la INFORMATICĂ
+                                               Limbajul C/C++
+
+                                                                                         Varianta 3
+
+Filiera teroretică, profilul real, specializările: matematică-informatică
+                                                               matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+• Toate subiectele sunt obligatorii. Se acordă 10 puncte din oficiu.
+• Timpul efectiv de lucru este de 3 ore.
+• În rezolvările cerute, identificatorii utilizaţi trebuie să respecte precizările din
+enunţ (bold), iar în lipsa unor precizări explicite, notaţiile trebuie să corespundă cu
+semnificaţiile asociate acestora (eventual în formă prescurtată).
+• În programele cerute, datele de intrare se consideră corecte, validarea acestora
+nefiind necesară.
+
+SUBIECTUL I                                                                              (30 de puncte)
+
+Pentru itemul 1, scrieţi pe foaia de examen litera corespunzătoare răspunsului corect.
+
+1. Indicaţi expresia care are valoarea 1 dacă şi numai dacă numărul memorat în variabila
+
+întreagă x are exact două cifre, iar cifra unităţilor este nenulă.                                                      (4p.)
+
+a. (x/10)*(x%10)!=0 && x/100==0
+
+b. (x/10)*(x%10)!=0 && x%100==0
+
+c. (x/10)+(x%10)!=0 || x/100==0
+
+d. (x/10)+(x%10)!=0 || x%100==0
+
+2. Se consideră algoritmul alăturat,                citeşte a,n (numere naturale nenule)
+reprezentat în pseudocod.
+                                                    s←0
+a) Scrieţi valoarea afişată dacă se citesc, în
+                                                   ┌pentru b←1,n execută
+această ordine, numerele 5, 4.   (6p.)             │ c←b
+                                                   │┌cât timp c>0 execută
+b) Dacă pentru a se citeşte valoarea 1,
+                                                   ││ s←s+a
+scrieţi toate valorile naturale, cu exact o        ││ c←c-1
+                                                   │└■
+cifră fiecare, care pot fi citite pentru n astfel  └■
+
+încât în urma executării algoritmului, pentru       scrie s
+
+fiecare dintre acestea, să se afişeze o
+
+valoare impară.                  (4p.)
+
+c) Scrieţi în pseudocod un algoritm, echivalent cu cel dat, în care să se înlocuiască structura
+
+pentru...execută cu o structură repetitivă cu test final.                                                               (6p.)
+
+d) Scrieţi programul C/C++ corespunzător algoritmului dat.                                                              (10p.)
+
+Probă scrisă la Informatică                                                              Varianta 3
+
+Limbajul C/C++
+
+Filiera teroretică, profilul real, specializările: matematică-informatică, matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+                                 1
+                             Ministerul Educaţiei, Cercetării, Tineretului şi Sportului
+
+                                 Centrul Naţional de Evaluare şi Examinare
+
+SUBIECTUL al II-lea                                                                          (30 de puncte)
+
+Pentru fiecare dintre itemii 1 şi 2 scrieţi pe foaia de examen litera corespunzătoare
+
+răspunsului corect.
+
+1. Se consideră graful neorientat cu şase noduri, reprezentat
+
+    alăturat. Un subgraf al său este:                                        (4p.)
+
+a.                           b.               c.                                         d.
+
+2. Un arbore are 4 frunze, iar lungimea oricărui lanţ elementar care uneşte două noduri de tip
+
+    frunză este egală cu 6. Numărul minim de noduri ale unui astfel de arbore este:                                     (4p.)
+
+a. 6                         b. 9             c. 13                                          d. 25
+
+Scrieţi pe foaia de examen răspunsul pentru fiecare dintre cerinţele următoare.
+
+3. Se consideră declarările alăturate, în care variabila s struct punct {
+                                                                                             int x,y;
+    memorează coordonatele (x abscisa, iar y ordonata), în
+                                                                                             };
+    sistemul de coordonate xOy, ale extremităţilor unui segment.                    struct   segment   {
+    Scrieţi o expresie C/C++ care are valoarea 1 dacă şi numai                                         A,B;
+                                                                                                punct
+    dacă ambele extremităţi ale segmentului aparţin axei Ox a
+                                                                                             }s;
+
+    sistemului de coordonate.                                                (6p.)
+
+4. În secvenţa de instrucţiuni de mai jos variabilele i şi j sunt de tip întreg, iar variabila A
+
+       memorează un tablou bidimensional cu 5 linii şi 5 coloane, numerotate de la 1 la 5, cu
+       elemente numere întregi.
+       Fără a utiliza alte variabile, scrieţi una sau mai multe instrucţiuni care pot înlocui punctele
+       de suspensie astfel încât, în urma executării secvenţei obţinute, tabloul memorat în
+       variabila A să aibă elementele din figura de mai jos.
+
+    for(i=1;i<=5;i++)                                   34567
+       for(j=1;j<=5;j++)                                56789
+           ...............                              7 8 9 10 11
+                                                        9 10 11 12 13
+                                       (6p.)           11 12 13 14 15
+
+5. Scrieţi un program C/C++ care citeşte de la tastatură două cuvinte distincte, fiecare fiind
+
+    format din cel mult 30 de caractere, numai litere mici ale alfabetului englez. După primul
+
+    cuvânt se tastează Enter. Programul verifică dacă prin eliminarea unor litere din cel de al
+
+    doilea cuvânt se poate obţine primul cuvânt. În caz afirmativ programul afişează pe ecran
+
+    mesajul DA, altfel mesajul NU.
+
+    Exemple: dacă se citesc, în această ordine, cuvintele:
+
+    calut
+
+    bacalaureat
+
+    pe ecran se afişează mesajul DA
+
+    iar dacă se citesc, în această ordine, cuvintele:
+
+    calut
+
+    lacatus
+
+    pe ecran se afişează mesajul NU.                                                                                    (10p.)
+
+Probă scrisă la Informatică                                                                         Varianta 3
+
+Limbajul C/C++
+
+Filiera teroretică, profilul real, specializările: matematică-informatică, matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+                                       2
+                             Ministerul Educaţiei, Cercetării, Tineretului şi Sportului
+
+                             Centrul Naţional de Evaluare şi Examinare
+
+SUBIECTUL al III-lea                                                                     (30 de puncte)
+
+Pentru itemul 1, scrieţi pe foaia de examen litera corespunzătoare răspunsului corect.
+
+1. Algoritmul de generare a tuturor numerelor naturale de 5 cifre, fiecare număr având toate
+
+cifrele nenule şi distincte, este echivalent cu algoritmul de generare a:                                               (4p.)
+
+a. aranjamentelor de 9 elemente luate câte 5 b. combinărilor de 9 elemente luate câte 5
+
+c. permutărilor a 5 elemente              d. submulţimilor unei mulţimi cu 9 elemente
+
+Scrieţi pe foaia de examen răspunsul pentru fiecare dintre cerinţele următoare.
+
+2. Se consideră subprogramul f, definit int f(int x)
+
+alăturat. Scrieţi valorile f(-6) şi f(20). { if(x<=0)
+
+                              (6p.)                                          return 0;
+
+                                                    return x+f(x-5);
+
+                                                 }
+
+3. Se consideră subprogramul minus, cu doi parametri:
+
+• n, prin care primeşte o valoare naturală 2<n<50;
+
+• v, prin care primeşte un tablou unidimensional cu n elemente, numere întregi cu cel mult
+
+   4 cifre. Cel puţin unul dintre elementele tabloului este nenul.
+
+După fiecare element nenul din tablou, subprogramul inserează câte un nou element, cu
+
+aceeaşi valoare absolută, dar cu semn opus, ca în exemplu. Tabloul modificat, precum şi
+
+valoarea actualizată a lui n, sunt furnizate tot prin parametrii v, respectiv n.
+
+Scrieţi în limbajul C/C++ definiţia completă a subprogramului.
+
+Exemplu: dacă n=5 şi v=(4, -5, 0, 9, 0),
+
+atunci după apel n=8, iar v=(4, -4, -5, 5, 0, 9, -9, 0).                                                                (10p.)
+
+4. Fişierul bac.txt conţine pe prima linie un număr natural par n cu cel mult patru cifre, iar
+
+pe următoarea linie un şir de n numere naturale cu cel mult nouă cifre. Numerele din şir
+
+sunt în ordine crescătoare şi sunt separate prin câte un spaţiu.
+
+Se cere să se afişeze pe ecran cel mai mare număr din prima jumătate a şirului care să fie
+
+strict mai mic decât oricare număr din a doua jumătate a şirului. Dacă în fişier nu se află o
+
+astfel de valoare, pe ecran se afişează mesajul Nu exista.
+
+Pentru determinarea numărului cerut se utilizează un algoritm eficient din punctul de
+
+vedere al memoriei şi al timpului de executare.
+
+Exemplu: dacă fişierul bac.txt are conţinutul
+
+30
+
+1 3 5 5 ... 5 5 7 10
+
+    •••••••••••
+
+    de 26 de ori
+
+atunci pe ecran se afişează 3, iar dacă fişierul are conţinutul
+
+6
+
+3 3 3 3 9 15
+
+atunci pe ecran se afişează Nu exista.
+
+a) Descrieţi în limbaj natural algoritmul utilizat, justificând eficienţa acestuia.                                     (4p.)
+
+b) Scrieţi programul C/C++ corespunzător algoritmului descris.                                                          (6p.)
+
+Probă scrisă la Informatică                                                              Varianta 3
+
+Limbajul C/C++
+
+Filiera teroretică, profilul real, specializările: matematică-informatică, matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+                              3
+

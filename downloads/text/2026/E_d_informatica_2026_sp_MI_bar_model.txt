@@ -1,0 +1,145 @@
+                                                           Ministerul Educației și Cercetării
+                                                 Centrul Național pentru Curriculum și Evaluare
+
+                                            Examenul naţional de bacalaureat 2026
+                                                                 Proba E. d)
+                                                                 Informatică
+
+                                             BAREM DE EVALUARE ȘI DE NOTARE
+                                           (comun pentru limbajele C/C++ și Pascal)
+
+                                                                                                                                         Model
+Filieră teoretică, profil real, specializare matematică-informatică / matematică-informatică intensiv informatică
+Filieră vocațională, profil militar, specializare matematică-informatică
+
+• Se punctează orice modalitate de rezolvare corectă a cerinţelor.
+• Nu se acordă punctaje intermediare, altele decât cele precizate explicit în barem. Nu se
+acordă fracțiuni de punct. Se acordă zece puncte din oficiu. Nota finală se calculează prin
+împărțirea la zece a punctajului total acordat pentru lucrare.
+• Utilizarea unui tip de date care depășește domeniul de valori precizat în enunț (de exemplu
+tipuri întregi cu semn pentru memorarea numerelor naturale, dimensiune a tablourilor) este
+acceptată din punctul de vedere al corectitudinii programului, dacă acest lucru nu afectează
+funcționarea sa.
+
+SUBIECTUL I                                                 (20 de puncte)
+ 1a 2b 3a 4a 5c
+                                                     5x4p.
+
+SUBIECTUL al II - lea                                                                                            (40 de puncte)
+ 1. a. Răspuns corect: 36                             6p.
+                                                      6p. Se acordă câte 3p. pentru fiecare dintre cele două
+     b. Pentru răspuns corect
+                                                            valori conform cerinței (orice număr natural din
+     c. Pentru program corect                               intervalul [10,14]).
+     -declarare a variabilelor                       10p. (*) Se acordă numai 2p. dacă doar una dintre
+     -citire a datelor                                1p. instrucțiunile repetitive este conform cerinței.
+     -afișare a datelor                               1p.
+     -instrucțiune de decizie                         1p.
+     -instrucțiuni repetitive (*)                     2p.
+     -atribuiri                                       3p.
+     -corectitudine globală a programului1)           1p.
+     d. Pentru algoritm pseudocod corect              1p.
+     -utilizare a unei structuri repetitive cu test   6p. (*) Se acordă punctajul chiar dacă algoritmul obținut
+     inițial (*)                                            nu este echivalent cu cel dat.
+     -expresie logică pentru test inițial în          2p. Se va puncta orice formă de structură repetitivă
+     cadrul secvenței obținute prin înlocuire,              conform cerinței (cât timp...execută, while.. etc.).
+     conform cerinței
+     -algoritm complet, corectitudine globală a       3p.
+     algoritmului1)
+ 2. Pentru răspuns corect                             1p.
+                                                      6p. Se acordă câte 3p. pentru fiecare dintre cele două
+ 3. Pentru răspuns corect
+                                                            noduri conform cerinței (nodurile 2, 6).
+                                                      6p. Se acordă câte 2p. pentru fiecare aspect (identificare
+
+                                                            a unui subșir/caracter ‘)’ în cadrul unui șir, copiere a
+                                                            unui șir într-un alt șir/concatenare a două șiruri,
+                                                            secvențe suport copiate în șirul destinație) conform
+                                                            cerinței.
+
+SUBIECTUL al III - lea                                                                                           (30 de puncte)
+ 1. Pentru subprogram corect                         10p. (*) Se acordă câte 1p. pentru fiecare aspect al
+
+     -antet al subprogramului (*)                     2p. antetului (structură, parametru de intrare-ieșire)
+     -determinare a valorii cerute (**)               6p. conform cerinței.
+     -furnizare a rezultatului prin parametrul
+     indicat                                                (**) Se acordă câte 1p. pentru fiecare aspect
+     -declarare a tuturor variabilelor locale,        1p. (identificare a unei cifre, identificare a unei perechi de
+     corectitudine globală a subprogramului1)
+                                                            cifre de pe poziții consecutive, înlocuire a unei
+                                                      1p. cifre/alipire a unei cifre la un număr, secvențe suport
+
+                                                            înlocuite, ordine a cifrelor, secvențe suport păstrate -
+                                                            inclusiv cifrele nule de la finalul numărului) conform
+                                                            cerinței.
+
+Probă scrisă la informatică                                                                                        Model
+Filieră teoretică, profil real, specializare matematică-informatică / matematică-informatică intensiv informatică
+Filieră vocațională, profil militar, specializare matematică-informatică
+Barem de evaluare și de notare
+
+                                                                       Pagina 1 din 2
+                                      Ministerul Educației și Cercetării
+                             Centrul Național pentru Curriculum și Evaluare
+
+2. Pentru program corect                       10p. (*) Se acordă câte 2p. pentru fiecare aspect specific
+
+-declarare a unei variabile care să                 (algoritm de bază de deplasare spre stânga, în
+
+memoreze un tablou bidimensional                    memorie, a unor elemente de pe o linie, identificare a
+
+conform cerinței                               1p. unui element aflat pe diagonala secundară, elemente
+
+-citire a datelor                              1p. suport eliminate/păstrate) conform cerinței.
+
+-modificare a tabloului, conform cerinței
+
+(*)                                            6p.
+
+-afișare a unui tablou în formatul cerut       1p.
+
+-declarare a variabilelor de tip simplu,
+
+corectitudine globală a programului1)          1p.
+
+3. a. Pentru răspuns corect                    2p. (*) Se acordă punctajul chiar dacă algoritmul ales nu
+
+-descriere coerentă a algoritmului (*)         1p. este eficient.
+
+-justificare a elementelor de eficiență        1p. (**) Se acordă numai 3p. dacă algoritmul este
+
+b. Pentru program corect                       8p. principial corect, dar nu oferă rezultatul cerut pentru
+
+-operații cu fișiere: declarare, pregătire în       toate seturile de date de intrare.
+
+vederea scrierii, scriere în fișier            1p. (***) Se acordă punctajul numai pentru un algoritm cel
+
+-determinare a valorii cerute (*),(**)         5p. mult liniar care utilizează eficient memoria.
+
+-utilizare a unui algoritm eficient (***)      1p. O soluție posibilă are în vedere că 26=13∙2 și
+
+-declarare a variabilelor, citire a datelor,        parcurge numerele naturale din intervalul [2,n],
+
+corectitudine globală a programului1)          1p. determinând pentru fiecare număr curent k, din acest
+
+                                                    interval, numărul t de apariții ale lui 13, în
+
+                                                    descompunerea în factori primi a lui k, și realizând pe
+
+                                                    parcurs suma tuturor valorilor t determinate (p).
+
+                                                    Valoarea cerută este p.
+
+                                                    O altă soluție posibilă determină valoarea p astfel:
+
+                                                    p=[n/13]+[n/132]+[n/133]+[n/134]+ ...+0
+
+1) Corectitudinea globală vizează structura, sintaxa, alte aspecte neprecizate în barem.
+
+Probă scrisă la informatică                                                                                        Model
+Filieră teoretică, profil real, specializare matematică-informatică / matematică-informatică intensiv informatică
+Filieră vocațională, profil militar, specializare matematică-informatică
+Barem de evaluare și de notare
+
+                                                                       Pagina 2 din 2
+

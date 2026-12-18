@@ -1,0 +1,243 @@
+                                     Ministerul Educaţiei Naționale
+                             Centrul Naţional de Evaluare şi Examinare
+
+                             Examenul de bacalaureat naţional 2014
+                                                 Proba E. d)
+                                                 Informatică
+
+                                              Limbajul C/C++
+
+                                                                                         Varianta 10
+
+Filiera teoretică, profilul real, specializările: matematică-informatică
+                                                              matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+• Toate subiectele sunt obligatorii. Se acordă 10 puncte din oficiu.
+• Timpul de lucru efectiv este de 3 ore.
+• În rezolvările cerute, identificatorii utilizaţi trebuie să respecte precizările din
+enunţ (bold), iar în lipsa unor precizări explicite, notaţiile trebuie să corespundă cu
+semnificaţiile asociate acestora (eventual în formă prescurtată).
+
+• În programele cerute, datele de intrare se consideră corecte, validarea acestora
+nefiind necesară.
+
+SUBIECTUL I                                                                              (30 de puncte)
+
+Pentru itemul 1, scrieţi pe foaia de examen litera corespunzătoare răspunsului corect.
+
+1. Variabila x este de tip întreg și poate memora un număr natural cu cel mult două x%7
+       cifre. Valoarea maximă pe care o poate avea expresia C/C++ alăturată este: (4p.)
+
+a. 6            b. 14.14                  c. 93                                          d. 693
+
+2. Se consideră algoritmul alăturat, reprezentat în                    n0
+pseudocod.
+                                                                      ┌repetă
+a) Scrieţi valoarea afişată dacă se citesc, în                        │ citeşte x
+     această ordine, numerele 10, 8, 11, 1, 21, 0.
+                                                               (6p.)  │ (număr natural)
+                                                                      │a 0
+b) Scrieţi un set de patru numere distincte din                       │b 1
+                                                                      │┌repetă
+intervalul [0,9] care pot fi citite astfel încât, în                  ││ c a+b
+                                                                      ││ a b
+urma executării algoritmului, să se afișeze                           ││ b c
+                                                                      │└până când c≥x
+valoarea 0.                               (4p.)                       │┌dacă x=c atunci
+                                                                      ││ n n+1
+c) Scrieţi în pseudocod un algoritm, echivalent cu                    │└■
+                                                                      └până când x=0
+cel dat, în care să se înlocuiască prima
+                                                                       scrie n
+structură repetă...până când cu o
+
+structură repetitivă cu test inițial.     (6p.)
+
+d) Scrieţi programul C/C++ corespunzător algoritmului dat.                                                             (10p.)
+
+Probă scrisă la informatică                                                              Varianta 10
+
+Limbajul C/C++
+
+Filiera teoretică, profilul real, specializările: matematică-informatică, matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+                                       1
+                                     Ministerul Educaţiei Naționale
+                             Centrul Naţional de Evaluare şi Examinare
+
+SUBIECTUL al II-lea                                                                  (30 de puncte)
+
+Pentru fiecare dintre itemii 1 şi 2 scrieţi pe foaia de examen litera corespunzătoare
+
+răspunsului corect.
+
+1. Un arbore cu 4 noduri, numerotate de la 1 la 4, NU poate fi reprezentat prin vectorul de
+
+„taţi”:                                                                                                                (4p.)
+
+a. (0,1,2,3)                 b. (2,1,0,3)     c. (4,4,4,0)                           d. (2,3,4,0)
+
+2. Se consideră un graf neorientat complet, cu 9 noduri. Pentru a obține un graf parțial al său
+
+cu două componente conexe, fiecare dintre acestea fiind grafuri complete, numărul maxim
+
+de muchii care pot fi eliminate este:                                                                                  (4p.)
+
+a. 14                        b. 18            c. 20                                  d. 24
+
+Scrieţi pe foaia de examen răspunsul pentru fiecare dintre cerinţele următoare.
+
+3. Se consideră graful orientat cu 6 vârfuri, numerotate de la 1 la 6, 0 0 0 0 1 0
+
+reprezentat prin matricea de adiacență alăturată. Scrieți un drum 1 0 0 1 0 1
+
+elementar din graf, cu extremitatea inițială în vârful 4 și extremitatea 0 0 0 0 1 0
+
+finală în vârful 6.                                                          (6p.) 1 0 0 0 1 0
+                                                                                     010000
+
+                                                                                     000010
+
+4. Variabila s poate memora un șir cu maximum 20 de caractere, iar variabila i este de tip
+
+întreg. Scrieți ce se afișează în urma executării secvenței de instrucțiuni de mai jos.
+
+strcpy(s,"BACALAUREAT");
+
+cout<<strlen(s); | printf("%d",strlen(s));
+
+i=0;
+
+while (i<strlen(s)-1)
+
+{ if(strchr("EAIOU",s[i])!=NULL) strcpy(s+i+1,s+i+2);
+
+       i++;
+
+}
+
+cout<<s; | printf("%s",s);                                                                                             (6p.)
+
+5. Scrieţi un program C/C++ care citeşte de la tastatură două numere naturale, m și n
+       (2≤m≤20, 2≤n≤20), şi construiește în memorie un tablou bidimensional A, cu m linii şi n
+       coloane, astfel încât parcurgându-l linie cu linie, de sus în jos, și fiecare linie de la stânga la
+       dreapta, să se obțină șirul primelor n·m numere naturale, pare, care NU sunt divizibile cu
+       5, ordonat strict crescător. Programul afișează pe ecran tabloul obținut, fiecare linie a
+       tabloului pe câte o linie a ecranului, elementele de pe aceeași linie fiind separate prin câte
+       un spațiu.
+
+Exemplu: pentru m=4 şi n=3 se obține tabloul alăturat.                                246
+                                                                                      8 12 14
+                                                                             (10p.)  16 18 22
+                                                                                     24 26 28
+
+Probă scrisă la informatică                                                                 Varianta 10
+
+Limbajul C/C++
+
+Filiera teoretică, profilul real, specializările: matematică-informatică, matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+                                           2
+                                     Ministerul Educaţiei Naționale
+                             Centrul Naţional de Evaluare şi Examinare
+
+SUBIECTUL al III-lea                                                                 (30 de puncte)
+
+Pentru itemul 1, scrieţi pe foaia de examen litera corespunzătoare răspunsului corect.
+
+1. Utilizând metoda backtracking, se generează toate posibilitățile de a forma succesiuni de
+
+câte 5 genuri muzicale distincte din mulțimea {jazz, rock, latino, house, pop}, astfel
+
+încât în fiecare succesiune genul latino precede genul house. Două succesiuni sunt
+
+distincte dacă genurile muzicale sunt în altă ordine.
+
+Primele cinci soluţii generate sunt, în această ordine, (jazz, rock, latino, house, pop),
+
+(jazz, rock, latino, pop, house), (jazz, rock, pop, latino, house), (jazz,
+
+latino, rock, house, pop), (jazz, latino, rock, pop, house). Imediat înainte de
+
+(pop, latino, house, jazz, rock) este generată soluția:                                                                (4p.)
+
+a. (rock, jazz, house, latino, pop)      b. (rock, jazz, latino, house, pop)
+
+c. (pop, latino, rock, house, jazz)      d. (pop, rock, latino, house, jazz)
+
+Scrieţi pe foaia de examen răspunsul pentru fiecare dintre cerinţele următoare.
+
+2. Se consideră subprogramul f, definit int f(int a,int b)
+
+alăturat. Scrieți două valori naturale distincte { if (b==0) return a;
+
+din intervalul [1,50] pe care le poate avea else return f(b,a%b);
+
+variabila întreagă x, astfel încât f(30,x) să }
+
+aibă valoarea 5.                         (6p.)
+
+3. Se consideră subprogramul triplete, cu un singur parametru, n, prin care primeşte o
+
+valoare naturală din intervalul [2,104]. Subprogramul afișează pe ecran toate tripletele
+
+de numere naturale (x, y, z) cu proprietatea că x<y<z și x·y+y·z=n. Fiecare triplet se
+
+afișează pe câte o linie a ecranului, iar numerele din fiecare triplet sunt separate prin câte
+
+o virgulă și încadrate între paranteze rotunde, ca în exemplu.
+
+Scrieţi definiţia completă a subprogramului.
+
+Exemplu: pentru n=8 se afișează pe ecran, nu neapărat în această ordine, tripletele:
+
+(0,1,8)
+
+(0,2,4)
+
+(1,2,3)                                                                                                                (10p.)
+
+4. Fișierul bac.txt conține pe prima linie un număr natural n (1≤n≤106), iar pe a doua linie
+
+cel mult 1000000 de numere naturale de forma 10p (0≤p≤9), separate prin câte un spațiu.
+
+Se cere să se afișeze pe ecran numărul care ar apărea pe poziția n în șirul ordonat
+
+crescător obținut din toate numerele aflate pe a doua linie a fișierului. Dacă șirul are mai
+
+puțin de n termeni, se afișează pe ecran mesajul Nu exista.
+
+Pentru determinarea numărului cerut se utilizează un algoritm eficient din punctul de
+
+vedere al timpului de executare.
+
+Exemplu: dacă fişierul bac.txt conţine numerele
+
+5
+
+100 100000 1 100000 1000 100 10
+
+atunci pe ecran se afișează valoarea
+
+1000
+
+a) Descrieţi în limbaj natural algoritmul utilizat, justificând eficienţa acestuia.                                    (4p.)
+
+b) Scrieţi programul C/C++ corespunzător algoritmului descris.                                                         (6p.)
+
+Probă scrisă la informatică                                                          Varianta 10
+
+Limbajul C/C++
+
+Filiera teoretică, profilul real, specializările: matematică-informatică, matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+                                      3
+

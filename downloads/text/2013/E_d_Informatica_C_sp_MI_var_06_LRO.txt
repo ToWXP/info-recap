@@ -1,0 +1,244 @@
+                                     Ministerul Educaţiei Naționale
+                             Centrul Naţional de Evaluare şi Examinare
+
+                             Examenul de bacalaureat naţional 2013
+                                                 Proba E. d)
+                                                 Informatică
+
+                                              Limbajul C/C++
+
+                                                                             Varianta 6
+
+Filiera teoretică, profilul real, specializările: matematică-informatică
+                                                              matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+• Toate subiectele sunt obligatorii. Se acordă 10 puncte din oficiu.
+• Timpul de lucru efectiv este de 3 ore.
+• În rezolvările cerute, identificatorii utilizaţi trebuie să respecte precizările din
+enunţ (bold), iar în lipsa unor precizări explicite, notaţiile trebuie să corespundă cu
+semnificaţiile asociate acestora (eventual în formă prescurtată).
+
+• În programele cerute, datele de intrare se consideră corecte, validarea acestora
+nefiind necesară.
+
+SUBIECTUL I                                                                  (30 de puncte)
+
+Pentru itemul 1, scrieţi pe foaia de examen litera corespunzătoare răspunsului corect.
+
+1. Valoarea expresiei C/C++ alăturate este:                                  (4p.) 7+5/2
+
+a. 6            b. 9                             c. 9.5                      d. 10
+
+2. Se consideră algoritmul alăturat,              citeşte a,b
+reprezentat în pseudocod.                               (numere naturale nenule, a≤b)
+S-a notat cu x%y restul împărţirii numărului
+natural x la numărul natural nenul y şi cu [z]    nr 0
+partea întreagă a numărului real z.
+                                                 ┌pentru i a,b execută
+a) Scrieţi numărul afişat dacă pentru variabila  │x i
+     a se citeşte valoarea 65, iar pentru        │ c x%10
+     variabila b se citeşte valoarea 80. (6p.)   │┌cât timp x≠0 şi x%10=c execută
+                                                 ││ x [x/10]
+b) Dacă pentru variabila a se citeşte valoarea   │└■
+                                                 │┌dacă x=0 atunci
+1234, scrieţi cel mai mare număr de patru        ││ nr nr+1
+                                                 │└■
+cifre care poate fi citit pentru variabila b     └■
+
+astfel încât, în urma executării algoritmului,   scrie nr
+
+valoarea afişată să fie 5.   (4p.)
+
+c) Scrieţi în pseudocod un algoritm, echivalent cu cel dat, în care să se înlocuiască structura
+
+pentru...execută cu o structură repetitivă cu test final.                                                              (6p.)
+
+d) Scrieţi programul C/C++ corespunzător algoritmului dat.                                                             (10p.)
+
+Probă scrisă la informatică                                                         Varianta 6
+
+Limbajul C/C++
+
+Filiera teoretică, profilul real, specializările: matematică-informatică, matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+                             1
+                                      Ministerul Educaţiei Naționale
+                              Centrul Naţional de Evaluare şi Examinare
+
+SUBIECTUL al II-lea                                                                  (30 de puncte)
+
+Pentru fiecare dintre itemii 1 şi 2 scrieţi pe foaia de examen litera corespunzătoare
+
+răspunsului corect.
+
+1. Variabila i este de tip întreg (0≤i≤99), iar variabila a memorează elementele unui tablou
+
+bidimensional cu 100 de linii şi 100 de coloane, numerotate de la 0 la 99. În limbajul
+
+C/C++, un element aflat pe linia i și pe diagonala principală a tabloului poate fi accesat
+
+prin:                                                                                                                  (4p.)
+
+a. a[i,i]                    b. a(i,i)     c. a(i)(i)                                d. a[i][i]
+
+2. Se consideră un graf neorientat conex cu 50 de noduri şi 52 de muchii. Numărul minim de
+       muchii ce pot fi eliminate astfel încât graful parţial obţinut să nu aibă niciun ciclu este: (4p.)
+
+a. 1                         b. 2          c. 3                                      d. 4
+
+Scrieţi pe foaia de examen răspunsul pentru fiecare dintre cerinţele următoare.
+
+3. Se consideră arborele cu 8 noduri, numerotate de la 1 la 8, reprezentat prin vectorul de
+       „taţi”: (3, 0, 2, 5, 2, 5, 2, 5). Enumeraţi nodurile arborelui care au acelaşi „tată” cu nodul 4.
+                                                                                                                          (6p.)
+
+4. În declarările alăturate:                                                 struct punct {
+
+• variabila p memorează coordonatele unui punct în                                      int x,y;
+   sistemul de coordonate xOy;                                                       } p;
+
+• variabila d memorează în câmpurile A şi B                                  struct  dreptunghi   {
+                                                                                        punct A,  B;
+      coordonatele, în acelaşi sistem de coordonate, ale
+      vârfurilor din stânga – sus, respectiv din dreapta – jos                       } d;
+      ale unui dreptunghi cu laturile paralele cu axele
+
+      sistemului de coordonate.
+
+Scrieţi o expresie C/C++ care să aibă valoarea 1 dacă punctul corespunzător variabilei p
+
+se află în interiorul dreptunghiului corespunzător variabilei d (dar nu pe laturile acestuia)
+
+sau valoarea 0 în caz contrar.                                                                                         (6p.)
+
+5. Se consideră un text cu cel mult 100 de caractere (litere mici ale alfabetului englez şi
+
+spaţii), în care cuvintele sunt separate prin unul sau mai multe spaţii. Înaintea primului
+
+cuvânt şi după ultimul cuvânt nu există spaţiu.
+
+Scrieţi un program C/C++ care citeşte de la tastatură un text de tipul menţionat mai sus şi
+
+determină transformarea acestuia în memorie prin eliminarea unor spaţii, astfel încât între
+
+oricare două cuvinte alăturate să rămână exact un spaţiu. Programul afişează pe ecran
+
+textul obţinut.
+
+Exemplu: pentru textul
+
+in vacanta plec la                         mare
+
+se obţine şi se afişează
+
+in vacanta plec la mare
+
+                                                                                                                       (10p.)
+
+Probă scrisă la informatică                                                                       Varianta 6
+
+Limbajul C/C++
+
+Filiera teoretică, profilul real, specializările: matematică-informatică, matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+                                        2
+                                     Ministerul Educaţiei Naționale
+                             Centrul Naţional de Evaluare şi Examinare
+
+SUBIECTUL al III-lea                                                                 (30 de puncte)
+
+Pentru itemul 1, scrieţi pe foaia de examen litera corespunzătoare răspunsului corect.
+
+1. Se consideră subprogramul f, definit void f (int n)
+
+alăturat. Indicaţi ce se afişează în urma { if (n!=0)
+
+apelului de mai jos.                 (4p.)       { f (n-1);
+f(3);                                               cout<<n; | printf(”%d”,n);
+
+                                                 }
+
+                                              }
+
+a. 12                        b. 123     c. 321                               d. 3210
+
+Scrieţi pe foaia de examen răspunsul pentru fiecare dintre cerinţele următoare.
+
+2. Utilizând metoda backtracking, se generează în ordine lexicografică toate şirurile de câte 5
+
+litere distincte din mulţimea {A, B, C, D, E}, astfel încât în fiecare şir litera D precede literele
+
+A şi B. Primele cinci soluţii generate sunt, în această ordine: CDABE, CDAEB, CDBAE,
+
+CDBEA, CDEAB. Scrieţi cea de a şasea şi cea de a şaptea soluţie, în ordinea generării
+
+acestora.                                                                                                              (6p.)
+
+3. Se consideră subprogramul sub, cu trei parametri:
+
+• n, prin care primeşte un număr natural (2<n<50);
+
+• v, prin care primeşte un tablou unidimensional cu n elemente, numere naturale cu cel
+
+       mult 4 cifre;
+
+• k, prin care primeşte un număr natural (1<k≤n).
+
+Subprogramul returnează suma primelor k elemente cu valoare impară ale tabloului. Dacă
+
+nu există k elemente impare în tablou, subprogramul returnează valoarea -1.
+
+Scrieţi definiţia completă a subprogramului.
+
+Exemplu: dacă n=8, v=(2, 7, 6, 8, 3, 7, 5, 1), k=3, atunci subprogramul returnează
+
+valoarea 17 (7+3+7=17).                                                                                                (10p.)
+
+4. Fiind date două numere a şi b, îl numim pe a sufix al lui b dacă a este egal cu b sau dacă
+
+b se poate obţine din a prin alipirea la stânga a unor noi cifre.
+
+Exemplu: 12 este sufix al lui 12, iar 15 este sufix al lui 31415.
+
+Fişierul bac.txt conţine pe prima linie un număr natural x, cu cel mult nouă cifre, iar pe a
+
+doua linie un şir de cel puţin două şi cel mult 1000000 de numere naturale cu cel mult
+
+nouă cifre. Numerele din şir sunt separate prin câte un spaţiu.
+
+Se cere să se afişeze pe ecran ultimul termen al şirului care are ca sufix numărul x. Dacă
+
+în șir nu există o astfel de valoare, pe ecran se afişează mesajul Nu exista.
+
+Pentru determinarea numărului cerut se utilizează un algoritm eficient din punctul de
+
+vedere al memoriei şi al timpului de executare.
+
+Exemplu: dacă fişierul bac.txt conţine numerele
+
+12
+
+3445 89312 1245 12 67120 312 1234578
+
+atunci pe ecran se afişează 312.
+
+a) Descrieţi în limbaj natural algoritmul utilizat, justificând eficienţa acestuia.                                    (4p.)
+
+b) Scrieţi programul C/C++ corespunzător algoritmului descris.                                                         (6p.)
+
+Probă scrisă la informatică                                                           Varianta 6
+
+Limbajul C/C++
+
+Filiera teoretică, profilul real, specializările: matematică-informatică, matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+                                     3
+

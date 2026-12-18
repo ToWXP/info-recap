@@ -1,0 +1,164 @@
+                                                                   Ministerul Educaţiei
+                                               Centrul Național de Politici și Evaluare în Educație
+
+                                            Examenul naţional de bacalaureat 2022
+                                                                 Proba E. d)
+                                                                 Informatică
+
+                                             BAREM DE EVALUARE ȘI DE NOTARE
+                                           (comun pentru limbajele C/C++ și Pascal)
+
+                                                                                                                                    Varianta 1
+Filieră teoretică, profil real, specializare matematică-informatică / matematică-informatică intensiv informatică
+Filieră vocațională, profil militar, specializare matematică-informatică
+
+• Se punctează orice modalitate de rezolvare corectă a cerinţelor.
+• Nu se acordă punctaje intermediare, altele decât cele precizate explicit în barem. Nu se
+acordă fracțiuni de punct. Se acordă zece puncte din oficiu. Nota finală se calculează prin
+împărțirea la zece a punctajului total acordat pentru lucrare.
+
+• Utilizarea unui tip de date care depășește domeniul de valori precizat în enunț (de exemplu
+tipuri întregi cu semn pentru memorarea numerelor naturale, dimensiune a tablourilor) este
+
+acceptată din punctul de vedere al corectitudinii programului, dacă acest lucru nu afectează
+funcționarea sa.
+
+SUBIECTUL I                                                               (20 de puncte)
+ 1c 2d 3a 4b 5c
+                                                     5x4p.
+
+SUBIECTUL al II - lea                                                                                            (40 de puncte)
+ 1. a) Răspuns corect: 4
+                                                      6p.
+     b) Pentru răspuns corect
+                                                      6p. Se acordă câte 3p. pentru fiecare dintre cele două
+     c) Pentru program corect                               numere prime conform cerinței, și numai câte 2p.
+     -declarare a variabilelor                              pentru fiecare dintre cele două numere prime dar care
+     -citire a datelor                                      nu aparțin intervalului.
+     -afișare a datelor
+     -instrucțiune de decizie                        10p. (*) Se acordă numai 2p. dacă doar una dintre
+     -instrucțiuni repetitive (*)                     1p. instrucțiunile repetitive este conform cerinței.
+     -atribuiri                                       1p.
+     -corectitudine globală a programului1)           1p.
+     d) Pentru algoritm pseudocod corect              2p.
+     -utilizare a unei structuri repetitive cu test   3p.
+     final (*)                                        1p.
+     -aspecte specifice ale secvenței obținute        1p.
+     prin înlocuire, conform cerinței (**)
+     -algoritm complet, corectitudine globală a       6p. (*) Se acordă punctajul chiar dacă algoritmul obținut
+     algoritmului1)                                         nu este echivalent cu cel dat.
+
+ 2. Pentru răspuns corect                             2p. Se va puncta orice formă de structură repetitivă
+                                                            conform cerinței (repetă...până când, do...while,
+
+                                                      3p. repetă...cât timp, execută...până când, execută...cât
+                                                            timp etc.).
+
+                                                      1p. (**) Se acordă numai 2p. dacă doar unul dintre
+                                                            aspectele specifice (condiție de echivalență pentru
+                                                            prima iterație, expresie logică pentru test final) este
+                                                            conform cerinței.
+
+                                                      6p. Se acordă câte 3p. pentru fiecare dintre cele două
+                                                            valori conform cerinței (oricare dintre numerele 2022,
+                                                            2023, 2024, 2025).
+
+3. Pentru răspuns corect                             6p. Se acordă câte 2p. pentru fiecare aspect (identificare
+                                                           a unui cuvânt în cadrul unui șir, copiere a unui șir
+                                                           într-un alt șir/concatenare a două șiruri, secvențe
+                                                           suport copiate în șirul destinație) conform cerinței.
+
+Probă scrisă la informatică                                                                                        Varianta 1
+
+Filieră teoretică, profil real, specializare matematică-informatică / matematică-informatică intensiv informatică
+
+Filieră vocațională, profil militar, specializare matematică-informatică
+
+Barem de evaluare și de notare
+
+                                                     Pagina 1 din 2
+                                                    Ministerul Educaţiei
+                                Centrul Național de Politici și Evaluare în Educație
+
+SUBIECTUL al III - lea                                                                    (30 de puncte)
+
+1. Pentru subprogram corect                    10p. (*) Se acordă câte 1p. pentru fiecare aspect al
+
+-antet al subprogramului (*)                   2p. antetului (structură, parametru de intrare-ieșire)
+
+-determinare a valorii cerute (**)             6p. conform cerinței.
+
+-furnizare a rezultatului prin parametrul      (**) Se acordă câte 1p. pentru fiecare aspect
+
+indicat                                        1p. (identificare a unei cifre, identificare a unei perechi de
+
+-declarare a tuturor variabilelor locale,      cifre de pe poziții consecutive, înlocuire a unei cifre,
+
+corectitudine globală a subprogramului1) 1p. secvențe suport înlocuite, ordine a cifrelor, secvențe
+
+                                               suport păstrate - inclusiv cifrele nule de la finalul
+
+                                               numărului) conform cerinței.
+
+2. Pentru program corect                       10p. (*) Se acordă câte 1p. pentru fiecare aspect specific
+
+-declarare a unei variabile care să            (identificare a două parcele vecine pentru cel puțin
+
+memoreze un tablou bidimensional               1p. unul dintre cazurile de plasare a acestora, algoritm de
+
+-citire a elementelor tabloului                1p. bază pentru determinarea unei valori minime dintr-o
+
+-determinare a valorii cerute (*)              6p. serie de maximum patru, parcele vecine suport pentru
+
+-afișare a datelor                             1p. determinarea minimului - pentru toate cazurile
+
+-declarare a variabilelor simple, citire a     particulare, identificare a unei parcele care se
+
+datelor simple, corectitudine globală a        înnisipează, algoritm de bază pentru însumarea unei
+
+programului1)                                  1p. serii de valori, valori suport însumate) conform
+
+                                               cerinței.
+
+3. a) Pentru răspuns corect                    2p. (*) Se acordă punctajul chiar dacă algoritmul ales nu
+
+-descriere coerentă a algoritmului (*)         1p. este eficient.
+
+-justificare a elementelor de eficiență        1p. (**) Se acordă numai 3p. dacă algoritmul este
+
+b) Pentru program corect                       8p. principial corect, dar nu oferă rezultatul cerut pentru
+
+-operații cu fișiere: declarare, pregătire în  toate seturile de date de intrare.
+
+vederea citirii, citire din fișier             1p. (***) Se acordă punctajul numai pentru un algoritm liniar
+
+-determinare a valorii cerute (*),(**)         5p. care utilizează eficient memoria.
+
+-utilizare a unui algoritm eficient (***)      1p. Se memorează ultimele două valori citite, în această
+
+-declarare a variabilelor, afișare a           ordine, ant și crt, precum și numărul cerut, nr.
+
+datelor, corectitudine globală a               O soluţie posibilă inițializează numărul ant cu 0 și
+
+programului1)                                  1p. parcurge datele din fișier citind valoarea curentă crt
+
+                                               (eventual cât timp crt≤y), incrementând numărul nr
+
+                                               pentru fiecare valoare distinctă din șir (crt≠ant) din
+
+                                               intervalul cerut (crt≥x și crt≤y); valoarea ant se
+
+                                               actualizează la fiecare pas.
+
+1) Corectitudinea globală vizează structura, sintaxa, alte aspecte neprecizate în barem.
+
+Probă scrisă la informatică                                                                                        Varianta 1
+
+Filieră teoretică, profil real, specializare matematică-informatică / matematică-informatică intensiv informatică
+
+Filieră vocațională, profil militar, specializare matematică-informatică
+
+Barem de evaluare și de notare
+
+                                               Pagina 2 din 2
+

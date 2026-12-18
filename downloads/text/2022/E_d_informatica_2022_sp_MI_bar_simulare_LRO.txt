@@ -1,0 +1,163 @@
+                                     Ministerul Educației
+                 Centrul Național de Politici și Evaluare în Educație
+
+                  Examenul național de bacalaureat 2022
+                                       Proba E. d)
+                                       Informatică
+
+                                             BAREM DE EVALUARE ȘI DE NOTARE
+                                           (comun pentru limbajele C/C++ și Pascal)
+
+                                                                                                                                     Simulare
+Filieră teoretică, profil real, specializare matematică-informatică / matematică-informatică intensiv informatică
+Filieră vocațională, profil militar, specializare matematică-informatică
+
+• Se punctează orice modalitate de rezolvare corectă a cerințelor.
+• Nu se acordă punctaje intermediare, altele decât cele precizate explicit în barem. Nu se
+acordă fracțiuni de punct. Se acordă zece puncte din oficiu. Nota finală se calculează prin
+împărțirea la zece a punctajului total acordat pentru lucrare.
+• Utilizarea unui tip de date care depășește domeniul de valori precizat în enunț (de exemplu
+tipuri întregi cu semn pentru memorarea numerelor naturale, dimensiune a tablourilor) este
+acceptată din punctul de vedere al corectitudinii programului, dacă acest lucru nu afectează
+corectitudinea în funcționarea programului.
+
+SUBIECTUL I                                                            (20 de puncte)
+ 1d 2b 3c 4a 5c
+                                                     5x4p.
+
+SUBIECTUL al II - lea                                                                                            (40 de puncte)
+ 1. a) Răspuns corect: 3                              6p.
+
+     b) Pentru răspuns corect                         6p. Se acordă câte 2p. pentru fiecare aspect (număr de
+                                                            valori scrise, primul număr, al doilea număr) conform
+     c) Pentru program corect                               cerinței.
+     -declarare a variabilelor                              Cele două numere conform cerinței sunt de forma
+     -citire a datelor                                      2̅̅2̅̅���̅���̅���̅���, unde x și y sunt cifre impare.
+     -afișare a datelor
+     -instrucțiune de decizie                        10p. (*) Se acordă numai 2p. dacă doar una dintre
+     -instrucțiuni repetitive (*)                     1p. instrucțiunile repetitive este conform cerinței.
+     -atribuiri                                       1p.
+     -corectitudine globală a programului1)           1p.
+     d) Pentru algoritm pseudocod corect              2p.
+     -utilizare principial corectă a unei structuri   3p.
+     repetitive de tip pentru...execută (*)           1p.
+     -aspecte specifice ale secvenței obținute        1p.
+     prin înlocuire, conform cerinței (**)
+     -algoritm complet, corectitudine globală a       6p. (*) Se acordă punctajul chiar dacă algoritmul obținut
+     algoritmului1)                                         nu este echivalent cu cel dat.
+ 2. Pentru răspuns corect
+                                                      2p. (**) Se acordă câte 1p. pentru fiecare aspect (expresie
+                                                            limită inferioară contor, expresie limită superioară
+
+                                                      3p. contor, doar actualizare automată contor) conform
+                                                            cerinței.
+
+                                                      1p.
+
+                                                      6p. Se acordă câte 2p. pentru fiecare dintre cele trei
+                                                            noduri conform cerinței (oricare dintre nodurile
+                                                            1, 3, 4, 6).
+
+3. Pentru răspuns corect                             6p. (*) Se acordă câte 1p. pentru fiecare aspect
+    -acces la un element al tabloului                1p. (poziționare a elementelor care compun un romb,
+    -verificare a proprietății cerute (*)            4p. valoare comună a elementelor care compun un romb,
+    -corectitudine globală a secvenței1)             1p. algoritm de bază pentru verificarea unei proprietăți,
+
+                                                           elemente suport verificate) conform cerinței.
+
+Probă scrisă la informatică                                                                                        Simulare
+Filieră teoretică, profil real, specializare matematică-informatică / matematică-informatică intensiv informatică
+Filieră vocațională, profil militar, specializare matematică-informatică
+Barem de evaluare și de notare
+
+                                                                       Pagina 1 din 2
+                                                 Ministerul Educației
+                             Centrul Național de Politici și Evaluare în Educație
+
+SUBIECTUL al III - lea                                                                      (30 de puncte)
+
+1. Pentru subprogram corect                    10p. (*) Se acordă câte 1p. pentru fiecare aspect al
+
+-antet subprogram (*)                          3p. antetului (structură, parametri de intrare, parametru de
+
+-determinare a valorii cerute (**)             6p. ieșire) conform cerinței.
+
+-declarare a tuturor variabilelor locale,           (**) Se acordă câte 2p. pentru fiecare aspect
+
+tratare a cazului 0, corectitudine globală a 1p. (identificare a unui număr corespunzător restului cerut,
+
+subprogramului1)                                    algoritm de bază pentru determinarea ultimei/celei mai
+
+                                                    mari valori cu o anumită proprietate dintr-o serie, valori
+
+                                                    suport cu proprietatea cerută identificate) conform
+
+                                                    cerinței.
+
+2. Pentru program corect                       10p. (*) Se acordă câte 1p. pentru fiecare aspect specific
+
+-declarare a unei variabile care să                 (identificare a unui cuvânt în cadrul unui șir,
+
+memoreze un șir de caractere                   1p. identificare a unui cuvânt egal cu un cuvânt dat x,
+
+-citire a datelor în ordinea indicată          1p. identificare a unui nume corespunzător unui prenume,
+
+-determinare a cuvintelor/numelor cerute (*) 6p. tratare a cazului în care cuvântul x dat corespunde
+
+-tratare a cazului NU și afișare fie a              unui nume, caractere utile într-un nume, cuvinte
+
+numelor în formatul cerut, fie a mesajului          suport identificate) conform cerinței.
+
+indicat                                        1p.
+
+-declarare a variabilelor simple,
+
+corectitudine globală a programului1)          1p.
+
+3. a) Pentru răspuns corect                    2p. (*) Se acordă punctajul chiar dacă algoritmul ales nu
+
+-coerență a descrierii algoritmului (*)        1p. este eficient.
+
+-justificare a elementelor de eficiență        1p. (**) Se acordă numai 3p. dacă algoritmul este
+
+b) Pentru program corect                       8p. principial corect, dar nu oferă rezultatul cerut pentru
+
+-operații cu fișiere: declarare, pregătire în       toate seturile de date de intrare.
+
+vederea scrierii, scriere în fișier            1p. (***) Se acordă punctajul numai pentru un algoritm cel
+
+-determinare a valorii cerute (*),(**)         5p. mult liniar care utilizează eficient memoria.
+
+-utilizare a unui algoritm eficient (***)      1p. O soluție posibilă are în vedere că 45=32∙5 și parcurge
+
+-declarare a variabilelor, citire a datelor,        numerele naturale din intervalul [2,n], determinând
+
+corectitudine globală a programului1)          1p. pentru fiecare număr curent k numărul t de apariții ale
+
+                                                    lui 3, respectiv numărul c de apariții ale lui 5, în
+
+                                                    descompunerea în factori primi a lui k, și realizând pe
+
+                                                    parcurs suma tuturor valorilor t determinate (st),
+
+                                                    respectiv suma tuturor valorilor c determinate (sc).
+
+                                                    Valoarea cerută este min([st/2],sc).
+
+                                                    O altă soluție posibilă determină valorile st și sc astfel:
+
+                                                    st=[n/3]+[n/32]+[n/33]+[n/34]+ ...+0
+
+                                                    sc=[n/5]+[n/52]+[n/53]+[n/54]+ ...+0
+
+                                                    Valoarea cerută este min([st/2],sc).
+
+1) Corectitudinea globală vizează structura, sintaxa, alte aspecte neprecizate în barem.
+
+Probă scrisă la informatică                                                                                        Simulare
+Filieră teoretică, profil real, specializare matematică-informatică / matematică-informatică intensiv informatică
+Filieră vocațională, profil militar, specializare matematică-informatică
+Barem de evaluare și de notare
+
+                                                                       Pagina 2 din 2
+

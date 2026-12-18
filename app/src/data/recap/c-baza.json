@@ -1,0 +1,494 @@
+{
+ "id": "c-baza",
+ "summary": "Tipurile de date, operatorii, expresiile aritmetice și logice și instrucțiunile de bază din C/C++. La examen capitolul apare direct la Subiectul I.1 (o grilă de 4p în fiecare sesiune) și indirect în orice program: II.1c, III.1, III.2, III.3. Cele mai frecvente grile: valoarea unei expresii cu `/` și `%`, și expresia care este adevărată „dacă și numai dacă” (negări, legile lui De Morgan, paritate, intervale).",
+ "whereInExam": "Unde apare: Subiectul I.1 (grilă, 4p, în toate cele 41 de sesiuni 2019–2026); baza pentru II.1c și pentru toate programele de la Subiectul III.",
+ "sections": [
+  {
+   "title": "Tipuri de date și domenii de valori",
+   "blocks": [
+    {
+     "type": "table",
+     "headers": [
+      "Tip",
+      "Memorie",
+      "Domeniu (aproximativ)",
+      "Când îl folosești"
+     ],
+     "rows": [
+      [
+       "`int`",
+       "4 octeți",
+       "−2 147 483 648 … 2 147 483 647 (≈ ±2,1·10^9)",
+       "numere până la 10^9 (cazul obișnuit la BAC)"
+      ],
+      [
+       "`unsigned int`",
+       "4 octeți",
+       "0 … 4 294 967 295 (≈ 4,2·10^9)",
+       "rar; doar numere naturale"
+      ],
+      [
+       "`long long`",
+       "8 octeți",
+       "≈ ±9,2·10^18",
+       "produse, sume mari, puteri, numere de peste 10 cifre"
+      ],
+      [
+       "`char`",
+       "1 octet",
+       "−128 … 127 (codul ASCII al unui caracter)",
+       "caractere, litere"
+      ],
+      [
+       "`bool`",
+       "1 octet",
+       "`false` (0) sau `true` (1)",
+       "rezultate logice"
+      ],
+      [
+       "`float`",
+       "4 octeți",
+       "≈ 7 cifre semnificative",
+       "numere reale (rar)"
+      ],
+      [
+       "`double`",
+       "8 octeți",
+       "≈ 15 cifre semnificative",
+       "numere reale, medii aritmetice"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "Un număr natural „de cel mult 9 cifre” sau „din [0, 10^9)” încape în `int`.",
+      "Produsul a două `int` se calculează tot ca `int` și poate depăși domeniul. Scrie `1LL * a * b` sau declară variabilele `long long`.",
+      "La depășire valoarea „se întoarce”: pentru `unsigned int u = 0; u--;` se obține 4294967295.",
+      "Coduri ASCII de știut: `'0'` = 48, `'A'` = 65, `'a'` = 97. Literele mari și mici sunt consecutive, iar `'a' - 'A'` = 32.",
+      "Cifra dintr-un caracter: `c - '0'`. Caracterul unei cifre: `cif + '0'`."
+     ]
+    },
+    {
+     "type": "note",
+     "text": "Baremul acceptă un tip cu domeniu mai mare decât e nevoie (de exemplu `long long` în loc de `int`), dacă programul funcționează corect. Nu e acceptat un tip prea mic."
+    }
+   ]
+  },
+  {
+   "title": "Operatori și prioritatea lor",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Când o expresie are mai mulți operatori, se aplică întâi cei cu prioritate mai mare. La prioritate egală, operatorii binari se evaluează **de la stânga la dreapta**."
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Prioritate (de la mare la mică)",
+      "Operatori"
+     ],
+     "rows": [
+      [
+       "1",
+       "`()` paranteze, `[]` indice, `.` câmp"
+      ],
+      [
+       "2",
+       "`!`  `++`  `--`  minus unar `-`  conversia `(tip)`"
+      ],
+      [
+       "3",
+       "`*`  `/`  `%`"
+      ],
+      [
+       "4",
+       "`+`  `-`"
+      ],
+      [
+       "5",
+       "`<`  `<=`  `>`  `>=`"
+      ],
+      [
+       "6",
+       "`==`  `!=`"
+      ],
+      [
+       "7",
+       "`&&`"
+      ],
+      [
+       "8",
+       "`||`"
+      ],
+      [
+       "9",
+       "`?:` (operatorul condițional)"
+      ],
+      [
+       "10",
+       "`=`  `+=`  `-=`  `*=`  `/=`  `%=` (de la dreapta la stânga)"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "`*`, `/`, `%` au aceeași prioritate: `22/20*20/2` = `((22/20)*20)/2` = `(1*20)/2` = 10.",
+      "`1 + 2*3%4` = `1 + (6%4)` = 3.",
+      "`&&` are prioritate mai mare decât `||`: `a || b && c` înseamnă `a || (b && c)`.",
+      "`!` se aplică doar operandului imediat următor: `!x > 3` înseamnă `(!x) > 3`, nu `!(x > 3)`.",
+      "Comparațiile nu se „înlănțuie” ca în matematică: `4>3>2` = `(4>3)>2` = `1>2` = 0."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Împărțirea întreagă și restul",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Dacă **ambii operanzi sunt întregi**, `/` dă câtul întreg (partea zecimală se taie). Dacă **cel puțin un operand este real**, împărțirea este reală. `%` (restul) există doar pentru întregi."
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Expresie",
+      "Valoare",
+      "Explicație"
+     ],
+     "rows": [
+      [
+       "`7 / 2`",
+       "3",
+       "ambii întregi"
+      ],
+      [
+       "`7 / 2.0`",
+       "3.5",
+       "un operand real"
+      ],
+      [
+       "`(double)7 / 2`",
+       "3.5",
+       "conversia se face înainte de împărțire"
+      ],
+      [
+       "`(double)(7 / 2)`",
+       "3",
+       "întâi 7/2 = 3, apoi conversia"
+      ],
+      [
+       "`15.4/2 + 15/2`",
+       "14.7",
+       "7.7 + 7"
+      ],
+      [
+       "`3 + 5.0/2 + 2`",
+       "7.5",
+       "3 + 2.5 + 2"
+      ],
+      [
+       "`20/25*20/2`",
+       "0",
+       "20/25 = 0"
+      ],
+      [
+       "`-7 / 2`",
+       "-3",
+       "se taie spre zero"
+      ],
+      [
+       "`-7 % 3`",
+       "-1",
+       "restul are semnul deîmpărțitului"
+      ],
+      [
+       "`7 % -3`",
+       "1",
+       "restul are semnul deîmpărțitului"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "Pentru `x ≥ 0` și `k > 0`: `x % k` este în `[0, k-1]`. De aceea valoarea maximă a lui `x%2024` este 2023.",
+      "`n % 10` = ultima cifră; `n / 10` = numărul fără ultima cifră; `n / 100 % 10` = cifra sutelor; `n % 100` = ultimele două cifre.",
+      "`a % b == 0` înseamnă „b divide a”. Paritate: `x % 2 == 0` (par), `x % 2 != 0` (impar).",
+      "Pentru numere negative `x % 2` poate fi -1. Testul sigur de imparitate este `x % 2 != 0`, nu `x % 2 == 1`.",
+      "Împărțirea sau restul la 0 este o eroare la execuție. Grila poate avea o variantă cu `y=0` tocmai ca să o elimini."
+     ]
+    },
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "cout << 7 / 2 << \" \" << -7 / 2 << \" \" << -7 % 3 << \"\\n\";     // 3 -3 -1\ncout << 15.4 / 2 + 15 / 2 << \" \" << 22 / 20 * 20 / 2 << \"\\n\"; // 14.7 10\ncout << 2025 % 2019 + 6 << \" \" << 2025 % 2021 + 8 << \"\\n\";    // 12 12"
+    }
+   ]
+  },
+  {
+   "title": "Expresii logice, negare și legile lui De Morgan",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "În C/C++ orice valoare nenulă înseamnă „adevărat”, iar 0 înseamnă „fals”. Rezultatul unei comparații sau al unui operator logic este 1 sau 0."
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Expresie",
+      "Negația ei"
+     ],
+     "rows": [
+      [
+       "`x < a`",
+       "`x >= a`"
+      ],
+      [
+       "`x <= a`",
+       "`x > a`"
+      ],
+      [
+       "`x == a`",
+       "`x != a`"
+      ],
+      [
+       "`A && B`",
+       "`!A || !B`"
+      ],
+      [
+       "`A || B`",
+       "`!A && !B`"
+      ],
+      [
+       "`x >= a && x <= b` (x în [a,b])",
+       "`x < a || x > b` (x în afara lui [a,b])"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Regula: când „intri” cu `!` într-o paranteză, negi fiecare comparație și schimbi `&&` cu `||` (și invers). Exemplu: `!(x>25 || y<6)` = `x<=25 && y>=6`."
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Proprietate (x, y naturale)",
+      "Expresii corecte",
+      "Capcane"
+     ],
+     "rows": [
+      [
+       "x și y sunt ambele pare",
+       "`x%2==0 && y%2==0`; `x%2+y%2==0`; `x%2==0 && (y+1)%2!=0`",
+       "`(x+y)%2==0` (adevărat și pentru două impare); `x%2==y%2`"
+      ],
+      [
+       "x și y au aceeași paritate",
+       "`x%2==y%2`; `(x+y)%2==0`; `(x-y)%2==0`",
+       "`(x*y)%2==0` (adevărat dacă unul e par)"
+      ],
+      [
+       "cel puțin unul e par",
+       "`x*y%2==0`; `x%2==0 || y%2==0`",
+       "`x%2==0 && y%2==0`"
+      ],
+      [
+       "n divizibil cu 20, dar nu cu 19",
+       "`n%20==0 && n%19!=0`; `!(n%20!=0 || n%19==0)`",
+       "`n/19==0` (asta înseamnă n < 19)"
+      ],
+      [
+       "x în [m,n], dar nu în (p,q), cu m<p<q<n",
+       "`x>=m && x<=p || x>=q && x<=n`",
+       "a uita că `&&` se face înaintea lui `||`"
+      ],
+      [
+       "[x,y] (x≤y) nu conține niciun număr de două cifre",
+       "`y<10 || x>99`; `!(x<=99 && y>=10)`",
+       "`x>99 && y<10` (imposibil când x≤y)"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "**Metoda pentru grilele „dacă și numai dacă”:** alege 2–3 valori concrete (una care trebuie să dea 1, una care trebuie să dea 0, una la capătul intervalului) și evaluează fiecare variantă. Varianta corectă dă rezultatul bun pentru toate. De obicei o singură valoare bine aleasă elimină trei variante."
+    },
+    {
+     "type": "note",
+     "text": "La intervale verifică separat capetele: `!(x<=2020) && !(x>2025)` înseamnă `x>2020 && x<=2025`, adică (2020, 2025]. Un capăt deschis sau închis greșit este capcana obișnuită."
+    }
+   ]
+  },
+  {
+   "title": "Evaluarea prescurtată (scurtcircuitare)",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "La `A && B`: dacă `A` este fals, `B` **nu se mai evaluează** (rezultatul e sigur 0).",
+      "La `A || B`: dacă `A` este adevărat, `B` **nu se mai evaluează** (rezultatul e sigur 1).",
+      "Folosești asta ca să eviți erori: `x != 0 && 10 / x > 1` nu împarte niciodată la 0; `i < n && v[i] != 0` nu iese din vector.",
+      "Efectele din partea neevaluată nu au loc: în `x > 0 || y++` , dacă `x > 0`, `y` nu crește."
+     ]
+    },
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "int x = 0, y = 0;\nif (x != 0 && 10 / x > 1)   // 10/x nu se calculează, x este 0\n    y = 1;\ncout << y;                  // 0"
+    }
+   ]
+  },
+  {
+   "title": "Atribuire, ++ și --, conversii de tip",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "`x = x + 5` se poate scrie `x += 5`. La fel `-=`, `*=`, `/=`, `%=`.",
+      "`i++` (postincrementare): expresia are valoarea veche, apoi `i` crește. `++i` (preincrementare): `i` crește, apoi expresia are valoarea nouă.",
+      "`j = i++;` cu `i = 5` dă `j = 5`, `i = 6`. `j = ++i;` cu `i = 5` dă `j = 6`, `i = 6`.",
+      "Atenție la `=` în loc de `==`: `if (x = 0)` atribuie 0 și condiția e mereu falsă.",
+      "Conversie explicită: `(int)3.7` = 3, `(int)-3.7` = -3 (se taie spre zero). `(double)a / b` dă împărțire reală.",
+      "La atribuirea unui real într-un `int` se pierde partea zecimală: `int k = 7.9;` dă 7.",
+      "`sqrt` (din `<cmath>`) întoarce `double`. Pentru partea întreagă a radicalului scrie `(int)sqrt(n)`."
+     ]
+    },
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "int i = 5, j;\nj = i++;          // j = 5, i = 6\nj = ++i;          // j = 7, i = 7\nchar c = 'a' + 2; // 'c'\nint cif = '7' - '0';   // 7\ndouble m = (double)7 / 2;  // 3.5"
+    }
+   ]
+  },
+  {
+   "title": "Instrucțiunile if, while, do-while, for",
+   "blocks": [
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "if (n % 2 == 0)\n    cout << \"par\";\nelse if (n % 3 == 0)\n    cout << \"impar, multiplu de 3\";\nelse\n    cout << \"altceva\";\n\nwhile (n != 0) {          // test la început: poate să nu se execute deloc\n    s = s + n % 10;\n    n = n / 10;\n}\n\ndo {                      // test la final: se execută cel puțin o dată\n    k++;\n    n = n / 10;\n} while (n != 0);\n\nfor (i = 1; i <= n; i++)  // se execută de n - 1 + 1 = n ori\n    s = s + i;"
+    },
+    {
+     "type": "list",
+     "items": [
+      "`for (init; cond; pas) corp` este echivalent cu `init; while (cond) { corp; pas; }`.",
+      "Un `for (i = a; i <= b; i++)` se execută de `b - a + 1` ori (dacă `a ≤ b`), altfel deloc.",
+      "`do { ... } while (cond);` se termină cu `;`. Corpul se execută cel puțin o dată.",
+      "Fără acolade, doar **prima** instrucțiune aparține lui `if`, `while` sau `for`.",
+      "`else` se leagă de cel mai apropiat `if` fără `else`. Pune acolade când ai `if` în `if`.",
+      "`break` iese din bucla curentă; `continue` trece la pasul următor.",
+      "În `for (i = 1; i <= n; i++);` punctul și virgula de la final face corpul gol. E o greșeală frecventă."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Citire, afișare și scheletul unui program",
+   "blocks": [
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "#include <iostream>\nusing namespace std;\n\nint main()\n{\n    int n, x;\n    long long s = 0;\n    cin >> n;\n    for (int i = 1; i <= n; i++) {\n        cin >> x;\n        s = s + x;\n    }\n    cout << s << endl;\n    return 0;\n}"
+    },
+    {
+     "type": "list",
+     "items": [
+      "`cin >> a >> b;` citește valori separate prin spații sau linii noi. `cout << a << ' ' << b;` afișează cu spațiu între ele.",
+      "Varianta C: `#include <cstdio>`, `scanf(\"%d\", &n);` (`%lld` pentru `long long`, `%c` caracter, `%f` / `%lf` real, `%s` șir) și `printf(\"%d \", n);`. Ambele sunt acceptate la BAC.",
+      "Nu amesteca fără motiv `cin` cu `scanf` în același program; alege un stil."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Grile rezolvate din subiectele trecute",
+   "blocks": [
+    {
+     "type": "example",
+     "sessionId": "2024-sesiunea-speciala",
+     "variant2009": null,
+     "subiect": "I",
+     "item": "1",
+     "statement": "x și y sunt reale. Care expresie este echivalentă cu `!(x>25 || y<6)`? a. `x<=25 && y>=6`  b. `x<=25 || y>=6`  c. `x<=25 && y<6`  d. `x<=25 || y<6`.",
+     "solution": "Aplici De Morgan: `!(A || B)` = `!A && !B`.\n\n`!(x>25)` = `x<=25`, `!(y<6)` = `y>=6`, iar `||` devine `&&`. Rezultă `x<=25 && y>=6`. Răspuns: **a**."
+    },
+    {
+     "type": "example",
+     "sessionId": "2024-sesiunea-de-toamna",
+     "variant2009": null,
+     "subiect": "I",
+     "item": "1",
+     "statement": "x ≤ y, naturale. Expresia cu valoarea 1 dacă și numai dacă [x,y] NU conține niciun număr de două cifre: a. `!(x>=10 || y>99)`  b. `!(x<=99 && y>=10)`  c. `x>=10 || y<=99`  d. `x>99 && y<10`.",
+     "solution": "[x,y] nu conține numere de două cifre dacă tot intervalul e sub 10 (`y<10`) sau tot e peste 99 (`x>99`). Deci condiția este `y<10 || x>99`.\n\nVarianta b: `!(x<=99 && y>=10)` = `x>99 || y<10`. Este exact condiția. Varianta d cere ambele simultan, imposibil pentru x ≤ y. Răspuns: **b**."
+    },
+    {
+     "type": "example",
+     "sessionId": "2026-sesiunea-de-vara",
+     "variant2009": null,
+     "subiect": "I",
+     "item": "1",
+     "statement": "Expresia cu valoarea 1 dacă și numai dacă x și y (naturale) au aceeași paritate: a. `(x*y)%2==0`  b. `x%2==0 && y%2==0`  c. `(x+y)%2==0`  d. `!(x%2==y%2)`.",
+     "solution": "Suma a două numere este pară exact când au aceeași paritate (par+par, impar+impar). Deci c este corectă.\n\nVerificare cu contraexemple: x=3, y=5 (aceeași paritate) dă 0 la a și la b, deci le elimină. d este negația proprietății. Răspuns: **c**."
+    },
+    {
+     "type": "example",
+     "sessionId": "2022-sesiunea-de-vara",
+     "variant2009": null,
+     "subiect": "I",
+     "item": "1",
+     "statement": "Valoarea expresiei `22/20*20/2`: a. 0  b. 0.55  c. 10  d. 55.",
+     "solution": "Toți operanzii sunt întregi, deci `/` este împărțire întreagă. `*` și `/` au aceeași prioritate și se evaluează de la stânga la dreapta.\n\n`22/20` = 1, `1*20` = 20, `20/2` = 10. Răspuns: **c**. (0.55 și 55 ar fi rezultatele unei împărțiri reale sau ale altei ordini.)"
+    },
+    {
+     "type": "example",
+     "sessionId": "2025-sesiunea-de-vara-rezerva",
+     "variant2009": null,
+     "subiect": "I",
+     "item": "1",
+     "statement": "Valoarea expresiei `15.4/2+15/2`: a. 14  b. 14.7  c. 15  d. 15.2.",
+     "solution": "`15.4/2` are un operand real, deci împărțirea e reală: 7.7. `15/2` are ambii operanzi întregi: 7.\n\n7.7 + 7 = 14.7. Răspuns: **b**."
+    },
+    {
+     "type": "example",
+     "sessionId": "2023-model",
+     "variant2009": null,
+     "subiect": "I",
+     "item": "1",
+     "statement": "Două valori ale lui x (întreg) pentru care `x%20==x/23` are valoarea 1: a. {20, 40}  b. {20, 41}  c. {40, 62}  d. {60, 83}.",
+     "solution": "Verifici fiecare valoare. x=20: `20%20` = 0, `20/23` = 0, egal. x=41: `41%20` = 1, `41/23` = 1, egal. x=40: 0 față de 1, nu. x=60: 0 față de 2, nu.\n\nDoar perechea {20, 41} merge. Răspuns: **b**."
+    }
+   ]
+  }
+ ],
+ "checklist": [
+  "Știu domeniul lui `int` (≈ 2·10^9) și când trebuie `long long`.",
+  "Știu să calculez expresii cu `/` și `%` pe întregi și pe reali, inclusiv cu numere negative.",
+  "Știu prioritatea operatorilor și ordinea de la stânga la dreapta pentru `*`, `/`, `%`.",
+  "Știu să neg o expresie logică cu legile lui De Morgan, inclusiv capetele intervalelor.",
+  "Știu să scriu condiții pentru paritate, divizibilitate și apartenența la un interval.",
+  "Știu să rezolv o grilă „dacă și numai dacă” prin contraexemple.",
+  "Știu diferența dintre `i++` și `++i` și dintre `=` și `==`.",
+  "Știu cum funcționează evaluarea prescurtată la `&&` și `||`.",
+  "Știu sintaxa lui `if`, `while`, `do-while`, `for` și câte ori se execută o buclă.",
+  "Știu să scriu un program complet cu `#include`, `main`, citire și afișare."
+ ],
+ "mistakes": [
+  "Calculezi `7/2` ca 3.5. Între întregi rezultatul este 3.",
+  "Negi doar comparațiile și uiți să schimbi `&&` cu `||` (sau invers) când aplici De Morgan.",
+  "Greșești capetele intervalului la negare: `!(x<3)` este `x>=3`, nu `x>3`.",
+  "Alegi `(x+y)%2==0` pentru „ambele pare”. Expresia e adevărată și pentru două numere impare.",
+  "Crezi că `4>3>2` e adevărată. În C/C++ se evaluează `(4>3)>2`, adică `1>2`, deci 0.",
+  "Calculezi `a*b` cu `int` când produsul trece de 2·10^9. Folosește `long long`.",
+  "Pui `;` după `for (...)` sau după `while (...)` și bucla rămâne goală (sau infinită la `while`).",
+  "Scrii `x%2==1` pentru impar la numere care pot fi negative; corect este `x%2!=0`."
+ ],
+ "examTips": [
+  "Grila I.1 valorează 4p și se rezolvă în 2–3 minute dacă evaluezi fiecare variantă pe 2–3 valori concrete. Nu ghici.",
+  "La grilele cu valoarea unei expresii, scrie pe ciornă fiecare pas, de la stânga la dreapta, cu tipul rezultatului (întreg sau real).",
+  "Variantele greșite sunt construite din greșelile tipice: împărțire reală în loc de întreagă, ordinea operațiilor, capăt de interval. Dacă rezultatul tău e printre variante, verifică totuși pasul cu `/`.",
+  "În programe baremul dă 1p pentru declararea variabilelor și 1p pentru corectitudinea globală (sintaxă). Un `;` lipsă sau o variabilă nedeclarată costă puncte.",
+  "Un tip mai mare decât e nevoie este acceptat de barem. În caz de dubiu, `long long` e alegerea sigură pentru produse și sume."
+ ]
+}

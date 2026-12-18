@@ -1,0 +1,38 @@
+{
+  "id": "_sample",
+  "summary": "Fișier de exemplu pentru formatul unui capitol de recapitulare. Fișierele al căror nume începe cu _ nu apar în aplicație. Text cu `cod inline` și **îngroșat**.",
+  "whereInExam": "Unde apare: Subiectul I (grilă), Subiectul II.5, Subiectul III.3.",
+  "sections": [
+    {
+      "title": "Căutarea binară",
+      "blocks": [
+        { "type": "p", "text": "Căutarea binară funcționează doar pe un vector **sortat**. La fiecare pas compari valoarea căutată cu elementul din mijloc, `v[m]`." },
+        { "type": "list", "items": ["Pornești cu `st = 0` și `dr = n - 1`.", "Calculezi `m = (st + dr) / 2`.", "Te oprești când `st > dr`."] },
+        { "type": "code", "lang": "cpp", "code": "int st = 0, dr = n - 1, poz = -1;\nwhile (st <= dr) {\n    int m = (st + dr) / 2;\n    if (v[m] == x) { poz = m; break; }\n    else if (v[m] < x) st = m + 1;\n    else dr = m - 1;\n}" },
+        { "type": "table", "headers": ["Operație", "Complexitate"], "rows": [["căutare secvențială", "O(n)"], ["căutare binară", "O(log n)"]] },
+        { "type": "note", "text": "Atenție: dacă vectorul nu e sortat, căutarea binară dă rezultate greșite." },
+        {
+          "type": "example",
+          "sessionId": "2024-sesiunea-de-vara",
+          "variant2009": null,
+          "subiect": "I",
+          "item": "3",
+          "statement": "Parafrază scurtă a cerinței reale.",
+          "solution": "Rezolvarea explicată pas cu pas.\n\nAl doilea paragraf, cu `cod`."
+        },
+        {
+          "type": "example",
+          "sessionId": "2009-100-de-variante-bac-2009",
+          "variant2009": 37,
+          "subiect": "II",
+          "item": "1",
+          "statement": "Exemplu dintr-o variantă din 2009 (linkul deschide pagina variantei).",
+          "solution": "Rezolvare."
+        }
+      ]
+    }
+  ],
+  "checklist": ["Știu să scriu căutarea binară fără greșeli de indici."],
+  "mistakes": ["Folosești `st < dr` în loc de `st <= dr` și ratezi ultimul element."],
+  "examTips": ["La III.3 baremul cere și descrierea algoritmului, nu doar programul."]
+}

@@ -1,0 +1,221 @@
+             Ministerul EducaŃiei, Cercetării, Tineretului şi Sportului
+                    Centrul NaŃional de Evaluare şi Examinare
+
+             Examenul de bacalaureat naŃional 2013
+                                 Proba E. d)
+                                 Informatică
+
+                              Limbajul C/C++
+
+                                                                                 MODEL
+
+Filiera teoretică, profilul real, specializările: matematică-informatică
+                                                              matematică-informatică intensiv informatică
+
+Filiera vocaŃională, profilul militar, specializarea matematică-informatică
+
+• Toate subiectele sunt obligatorii. Se acordă 10 puncte din oficiu.
+• Timpul efectiv de lucru este de 3 ore.
+• În rezolvările cerute, identificatorii utilizaŃi trebuie să respecte precizările din
+enunŃ (bold), iar în lipsa unor precizări explicite, notaŃiile trebuie să corespundă cu
+semnificaŃiile asociate acestora (eventual în formă prescurtată).
+• În programele cerute, datele de intrare se consideră corecte, validarea acestora
+nefiind necesară.
+
+SUBIECTUL I                                                                (30 de puncte)
+
+Pentru itemul 1, scrieŃi pe foaia de examen litera corespunzătoare răspunsului corect.
+
+1. IndicaŃi expresia care are valoarea 1 dacă şi numai dacă valorile variabilelor întregi x şi y
+
+sunt nenule şi au acelaşi semn.                                                                                        (4p.)
+
+a. x*y>0                                       b. x>0 && y>0
+
+c. x+y>0                                       d. !( x<0 || y<0)
+
+2. Se consideră algoritmul alăturat,            citeşte a,b,k (numere naturale)
+reprezentat în pseudocod.                       nr 1
+                                                s0
+a) ScrieŃi numărul afişat dacă pentru          ┌dacă a>b atunci
+                                               │i a
+variabila a se citeşte valoarea 5, pentru      │a b
+                                               │b i
+variabila b valoarea 10, iar pentru            └■
+                                               ┌pentru i a,b execută
+variabila k valoarea 0.          (6p.)         │ s s+nr*i
+                                               │ nr -1*nr
+b) ScrieŃi două seturi distincte de valori ce  └■
+                                                scrie k+s
+pot fi citite pentru variabilele a, b, k
+
+astfel încât, în urma executării
+
+algoritmului, pentru fiecare dintre cele
+
+două seturi de valori, rezultatul afişat să
+
+fie 0.                           (4p.)
+
+c) ScrieŃi în pseudocod un algoritm, echivalent cu cel dat, în care să se înlocuiască structura
+
+repetitivă de tip pentru... execută cu o structură repetitivă de alt tip.                                              (6p.)
+
+d) ScrieŃi programul C/C++ corespunzător algoritmului dat.                                                             (10p.)
+
+Probă scrisă la informatică
+Limbajul C/C++
+Filiera teoretică, profilul real, specializările: matematică-informatică, matematică-informatică intensiv informatică
+Filiera vocaŃională, profilul militar, specializarea matematică-informatică
+
+                                                                    1
+                     Ministerul EducaŃiei, Cercetării, Tineretului şi Sportului
+                            Centrul NaŃional de Evaluare şi Examinare
+
+SUBIECTUL al II-lea                                                                    (30 de puncte)
+
+Pentru fiecare dintre itemii 1 şi 2 scrieŃi pe foaia de examen litera corespunzătoare
+
+răspunsului corect.
+
+1. În declararea alăturată, câmpurile a şi b ale înregistrării struct dreptunghi {
+                                                                                 int a,b;
+reprezintă lungimea şi lăŃimea unui dreptunghi. IndicaŃi
+                                                                                 } d;
+expresia C/C++ care are valoarea 1 dacă şi numai dacă
+
+dreptunghiul corespunzător variabilei d este pătrat. (4p.)
+
+a. a.d==b.d                            b. a->dreptunghi==b->dreptunghi
+
+c. d.a==d.b                            d. dreptunghi.a==dreptunghi.b
+
+2. Se consideră un graf neorientat cu 7 noduri şi două componente conexe. Numărul de
+
+muchii ale grafului NU poate fi:                                                                                       (4p.)
+
+a. 5                 b. 11             c. 15                                     d. 21
+
+ScrieŃi pe foaia de examen răspunsul pentru fiecare dintre cerinŃele următoare.
+
+3. Variabilele n şi k sunt de tip întreg (1≤k≤n, n par), iar variabila a memorează elementele
+
+unui tablou bidimensional cu n linii şi n coloane, numerotate de la 1 la n.
+
+ScrieŃi o secvenŃă de program C/C++ care să afişeze pe ecran cea mai mică dintre cele
+
+două valori aflate pe linia k şi pe diagonala principală a tabloului, respectiv pe linia k şi pe
+
+diagonala secundară a tabloului.                                                                                       (6p.)
+
+4. Într-un arbore cu rădăcină considerăm că un nod se află pe nivelul x dacă lanŃul elementar
+       care are o extremitate în nodul respectiv şi cealaltă extremitate în rădăcina arborelui are
+       lungimea x.
+       Arborele cu 8 noduri, cu etichete de la 1 la 8, are muchiile [1,3], [1,7], [2,3], [2,5],
+       [4,5], [5,6], [5,8]. ScrieŃi etichetele tuturor nodurilor care pot fi alese drept rădăcină
+
+       astfel încât, în fiecare dintre aceste cazuri, numărul de niveluri ale arborelui să fie minim.
+                                                                                                                           (6p.)
+
+5. Se consideră un text cu cel mult 70 de caractere (litere mici ale alfabetului englez şi spaŃii),
+
+în care cuvintele sunt separate prin unul sau mai multe spaŃii. Înaintea primului cuvânt şi
+
+după ultimul cuvânt nu există spaŃii.
+
+ScrieŃi un program C/C++ care citeşte de la tastatură un text de tipul menŃionat mai sus şi
+
+afişează pe ecran numărul de cuvinte în care apare litera a.
+
+Exemplu: pentru textul
+voi sustine          examenul la       informatica
+
+se afişează 3.                                                                                                         (10p.)
+
+Probă scrisă la informatică
+Limbajul C/C++
+Filiera teoretică, profilul real, specializările: matematică-informatică, matematică-informatică intensiv informatică
+Filiera vocaŃională, profilul militar, specializarea matematică-informatică
+
+                                                                    2
+                      Ministerul EducaŃiei, Cercetării, Tineretului şi Sportului
+                             Centrul NaŃional de Evaluare şi Examinare
+
+SUBIECTUL al III-lea                                                                 (30 de puncte)
+
+Pentru itemul 1, scrieŃi pe foaia de examen litera corespunzătoare răspunsului corect.
+
+1. Se consideră subprogramele f1 şi f2, definite mai jos, în care a este nenul.
+
+int f1(int a, int b)                             int f2 (int a, int b)
+{                                                { if(b%a==0)
+
+   return (b/a)*a;                                      return b;
+}                                                   return f2(a, b-1);
+                                                 }
+
+IdentificaŃi subprogramul care, la apel, pentru parametrii a=3 şi b=10, returnează cel mai
+
+mare multiplu al lui a mai mic sau egal cu b.                                                                          (4p.)
+
+a. atât f1, cât şi f2 b. numai f1              c. numai f2                        d. nici f1, nici f2
+
+ScrieŃi pe foaia de examen răspunsul pentru fiecare dintre cerinŃele următoare.
+
+2. Utilizând metoda bactracking se generează toate numerele cu cifre distincte şi nenule,
+
+numere care au suma cifrelor egală cu 10. Primele patru soluŃii generate sunt, în această
+
+ordine: 1234, 1243, 127, 1324. ScrieŃi cea de a cincea şi cea de a şasea soluŃie, în
+
+ordinea generării acestora.                                                                                            (6p.)
+
+3. Se consideră subprogramul num, cu doi parametri:
+
+• n, prin care primeşte o valoare naturală 2<n<50;
+
+• v, prin care primeşte un tablou unidimensional cu n elemente, numere întregi cu cel mult
+
+4 cifre.
+
+Subprogramul înlocuieşte cu 0 fiecare valoare mai mică sau egală cu prima valoare din
+
+tablou. Tabloul modificat este furnizat tot prin parametrul v.
+
+ScrieŃi definiŃia completă a subprogramului.
+
+Exemplu: dacă n=7 şi v=(4, 5, 0, 9, 3, 4, -2), atunci după apel
+
+v=(0, 5, 0, 9, 0, 0, 0).                                                                                               (10p.)
+
+4. Fişierul numere.in memorează cel mult 1000000 de numere naturale cu cel mult nouă
+
+cifre. Numerele sunt ordonate strict crescător şi separate prin câte un spaŃiu.
+
+Se consideră şirul 1, 4, 7 .... definit astfel: f1=1, f2=4 şi fn=2·fn-1-fn-2, pentru n>2.
+
+Se cere să se afişeze pe ecran numerele din fişier care sunt termeni ai şirului. Numerele
+
+sunt afişate în ordine strict crescătoare, separate prin câte un spaŃiu. Dacă nu există astfel
+
+de numere se afişează pe ecran mesajul Nu exista.
+
+Pentru determinarea numerelor cerute se utilizează un algoritm eficient din punctul de
+
+vedere al memoriei şi al timpului de executare.
+
+Exemplu: dacă fişierul numere.in conŃine numerele 1 2 5 7 17 30, se afişează pe
+
+ecran numerele 1 7.
+
+a) DescrieŃi în limbaj natural algoritmul utilizat, justificând eficienŃa acestuia.                                    (4p.)
+
+b) ScrieŃi programul C/C++ corespunzător algoritmului descris.                                                         (6p.)
+
+Probă scrisă la informatică
+Limbajul C/C++
+Filiera teoretică, profilul real, specializările: matematică-informatică, matematică-informatică intensiv informatică
+Filiera vocaŃională, profilul militar, specializarea matematică-informatică
+
+                                                                    3
+

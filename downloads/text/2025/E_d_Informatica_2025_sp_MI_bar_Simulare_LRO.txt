@@ -1,0 +1,195 @@
+                                          Ministerul Educației și Cercetării
+                              Centrul Național de Politici și Evaluare în Educație
+
+                               Examenul național de bacalaureat 2025
+                                                    Proba E. d)
+
+                                                 INFORMATICĂ
+
+                                             BAREM DE EVALUARE ȘI DE NOTARE
+                                           (comun pentru limbajele C/C++ și Pascal)
+
+                                                                                                                                     Simulare
+Filieră teoretică, profil real, specializare matematică-informatică / matematică-informatică intensiv informatică
+Filieră vocațională, profil militar, specializare matematică-informatică
+
+• Se punctează orice modalitate de rezolvare corectă a cerinţelor.
+• Nu se acordă punctaje intermediare, altele decât cele precizate explicit în barem. Nu se
+acordă fracţiuni de punct.
+• Se acordă zece puncte din oficiu. Nota finală se calculează prin împărțirea la zece a
+punctajului total acordat pentru lucrare.
+• Utilizarea unui tip de date care depăşeşte domeniul de valori precizat în enunţ (de exemplu
+tipuri întregi cu semn pentru memorarea numerelor naturale, dimensiune a tablourilor) este
+acceptată din punctul de vedere al corectitudinii programului, dacă acest lucru nu afectează
+funcționarea sa.
+
+SUBIECTUL I                                                                               (20 de puncte)
+ 1c 2d 3a 4b 5a
+                                            5x4p.
+
+SUBIECTUL al II - lea                                                                     (40 de puncte)
+
+1. a. Răspuns corect:                       6p. Se acordă câte 2p. pentru fiecare triplet format din
+
+25 24 *22 21 *19 18 *                              două valori numerice și un simbol *, conform cerinței,
+
+b. Pentru răspuns corect                    6p. Se acordă câte 3p. pentru fiecare dintre cele două
+
+                                                   numere conform cerinţei (oricare dintre numerele 3,
+
+                                                   10, 11).
+
+c. Pentru program corect                    10p. (*) Se acordă numai 2p. dacă doar una dintre
+
+-declarare a variabilelor                   1p. instrucțiunile de decizie este conform cerinței.
+
+-citire a datelor                           1p.
+
+-afișare a datelor                          1p.
+
+-instrucțiuni de decizie (*)                3p.
+
+-instrucțiune repetitivă                    2p.
+
+-atribuiri                                  1p.
+
+-corectitudine globală a programului1)      1p.
+
+d. Pentru algoritm pseudocod corect 6p. (*) Se acordă punctajul pentru orice formă de structură
+
+-utilizare a unei structuri repetitive de          repetitivă de tipul cerut (cât timp ... execută, while ...
+
+tipul indicat (*)                           2p. do etc.).
+
+-aspecte specifice ale secvenței obținute          (**) Se acordă câte 1p. pentru fiecare aspect specific
+
+prin înlocuire, conform cerinței (**)       3p. (expresie de inițializare a contorului, expresie logică
+
+-algoritm complet, corectitudine globală a         pentru test inițial, instrucțiune de actualizare a
+
+algoritmului1)                              1p. contorului) conform cerinței.
+
+2. Răspuns corect:                          6p. Se acordă câte 3p. pentru fiecare soluție conform
+
+(cască, clipsuri pentru nas,                       cerinței.
+
+dopuri pentru urechi, placă)
+
+(costum de înot, înotătoare)
+
+3. Pentru răspuns corect                    6p. (*) Se acordă câte 1p. pentru fiecare aspect (definire
+
+-definire a structurii/tipului cerute (*)   4p. de bază a unei structuri/înregistrări, etichetă/nume,
+
+-definire a variabilei conform cerinței     1p. câmp de tip simplu - anAngajare, câmp de tip
+
+-corectitudine globală a secvenței1)        1p. structurat - personal) conform cerinței.
+
+                                                   Se punctează câmpul structurat, conform cerinței, atât
+
+                                                   dacă structura/înregistrarea corespunzătoare este
+
+                                                   definită separat cât și dacă este definită în cadrul
+
+                                                   structurii/înregistrării cerute.
+
+Probă scrisă la INFORMATICĂ                                                                                        Simulare
+Filieră teoretică, profil real, specializare matematică-informatică / matematică-informatică intensiv informatică
+Filieră vocațională, profil militar, specializare matematică-informatică
+Barem de evaluare și de notare
+
+                                                                       Pagina 1 din 2
+                                          Ministerul Educației și Cercetării
+                              Centrul Național de Politici și Evaluare în Educație
+
+SUBIECTUL al III - lea                                                                    (30 de puncte)
+
+1. Pentru subprogram conform cerinței          10p. (*) Se acordă câte 1p. pentru fiecare aspect al
+
+-antet al subprogramului (*)                   3p. antetului (structură, parametru de intrare, parametru
+
+-determinare a valorii cerute (**)             6p. de ieșire) conform cerinței.
+
+-declarare a tuturor variabilelor locale,           (**) Se acordă câte 1p. pentru fiecare aspect specific
+
+corectitudine globală a subprogramului1) 1p. (algoritm de bază pentru determinarea sumei unei
+
+                                                    serii de valori, acces la o cifră a unui număr, cifre
+
+                                                    suport în cadrul sumei, identificare a unui număr
+
+                                                    harsad, algoritm de bază pentru determinarea într-o
+
+                                                    serie a primei/ultimei valori ce respectă o anumită
+
+                                                    proprietate, numere harsad suport verificate) conform
+
+                                                    cerinței.
+
+2. Pentru program corect                       10p. (*) Se acordă câte 1p. pentru fiecare aspect specific
+
+-declarare a unei variabile care să                 (algoritm de bază pentru numărare a unei serii de
+
+permită memorarea cuvintelor, conform               valori, identificare a unei vocale/consoane, vocale
+
+cerinței                                       1p. suport numărate pentru un cuvânt, identificare cuvinte
+
+-citire a datelor                              1p. identice/distincte, identificare a două cuvinte cu
+
+-determinare a cuvintelor conform                   același număr de vocale, cuvinte suport asemenea
+
+cerinței (*)                                   6p. identificate) conform cerinței.
+
+-afișare a cuvintelor în formatul cerut și
+
+tratare a cazului nu exista                    1p.
+
+-declarare a variabilelor simple,
+
+corectitudine globală a programului1)          1p.
+
+3. a. Pentru răspuns corect                    2p. (*) Se acordă punctajul chiar dacă algoritmul ales nu
+
+-descriere coerentă a algoritmului (*)         1p. este eficient.
+
+-justificare a elementelor de eficiență,            (**) Se acordă numai 3p. dacă algoritmul parcurge
+
+conform cerinței                               1p. pașii necesari rezolvării, dar cu detalii care conduc la
+
+b. Pentru program corect                       8p. o rezolvare parţială.
+
+-operații cu fișiere: declarare, pregătire în       (***) Se acordă punctajul numai pentru un algoritm liniar.
+
+vederea citirii, citire din fișier             1p. O soluţie posibilă utilizează un vector de apariții pentru
+
+-verificare a proprietății cerute (*),(**)     5p. cercei, ac, în care aci (i[11,99]) este 1 dacă există
+
+-utilizare a unui algoritm eficient (***)      1p. cel puțin o bijuterie (cercei) cu codul x pentru care
+
+-declarare a variabilelor, afișare a                i=[x/10] (dacă x[111,999]) sau i=x (dacă x[11,99]).
+
+datelor, corectitudine globală a                    Vectorul ac se completează pe măsura citirii datelor
+
+programului1)                                  1p. referitoare la cercei, iar la parcurgerea datelor
+
+                                                    referitoare la pandantive, pentru fiecare etichetă, p, se
+
+                                                    determină primele două cifre ale sale, p1 și p2 și
+
+                                                    numerele i și j, unde i=p1*10+p2, iar j=p2*10+p1, iar
+
+                                                    rezultatul este DA, în cazul în care există cel puțin o
+
+                                                    valoare p pentru care aci sau acj sunt nenule, sau este
+
+                                                    NU, în caz contrar.
+
+1) Corectitudinea globală vizează structura, sintaxa, alte aspecte neprecizate în barem.
+
+Probă scrisă la INFORMATICĂ                                                                                        Simulare
+Filieră teoretică, profil real, specializare matematică-informatică / matematică-informatică intensiv informatică
+Filieră vocațională, profil militar, specializare matematică-informatică
+Barem de evaluare și de notare
+
+                                                                       Pagina 2 din 2
+

@@ -1,0 +1,283 @@
+{
+ "id": "recursivitate",
+ "summary": "Recursivitatea apare aproape în fiecare sesiune, mai ales ca grilă în Subiectul I: se dă o funcție care se autoapelează și trebuie să spui ce afișează, ce valoare returnează sau ce expresie o completează. Cheia este o metodă fixă de urmărire: lista (sau arborele) apelurilor, cu ce se face la coborâre și ce se face la urcare. Mai rar se cere în Subiectul II.2 calculul a două valori.",
+ "whereInExam": "Unde apare: Subiectul I.2 (grilă, 4p) în aproape fiecare sesiune 2019–2026; uneori Subiectul II.2 (6p: două valori ale unei funcții recursive); în 2010–2018 itemul III.1 (grilă) sau III.2; în 2009, aproape în fiecare variantă.",
+ "sections": [
+  {
+   "title": "Cum se execută un apel recursiv",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "O funcție **recursivă** se apelează pe ea însăși (autoapel). Are mereu două părți: **condiția de oprire** (cazul simplu, rezolvat direct) și **autoapelul** pe o problemă mai mică (n-1, n/10, o jumătate de tablou)."
+    },
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "int fact(int n)\n{\n    if (n == 0) return 1;          // conditia de oprire\n    return n * fact(n - 1);        // autoapel pe o problema mai mica\n}"
+    },
+    {
+     "type": "list",
+     "items": [
+      "La fiecare apel se creează un **nivel nou** pe stivă, cu **copii proprii** ale parametrilor prin valoare și ale variabilelor locale. `n` din fact(5) și `n` din fact(4) sunt variabile diferite.",
+      "Apelul care a făcut autoapelul **așteaptă** până se termină cel apelat, apoi continuă cu instrucțiunile de după autoapel, cu valorile lui proprii.",
+      "Nivelurile se închid în ordine inversă deschiderii: ultimul apel pornit este primul terminat.",
+      "Parametrii prin referință (`int &x`) nu se copiază: toate nivelurile lucrează pe aceeași variabilă."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Urmărirea lui fact(3): fact(3) așteaptă fact(2), care așteaptă fact(1), care așteaptă fact(0) = 1. La întoarcere: fact(1) = 1·1 = 1, fact(2) = 2·1 = 2, fact(3) = 3·2 = 6."
+    }
+   ]
+  },
+  {
+   "title": "Ce se afișează înainte și după autoapel",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Aceasta este cea mai frecventă întrebare de grilă (Subiectul I.2 aproape în fiecare an). Regula:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Instrucțiunile **dinainte** de autoapel se execută la „coborâre”, în ordinea apelurilor: întâi pentru apelul inițial, apoi pentru următorul etc.",
+      "Instrucțiunile **de după** autoapel se execută la „urcare”, în ordine **inversă**: întâi pentru ultimul apel (cel mai adânc), la final pentru apelul inițial.",
+      "Ce e în afara lui `if`, după tot blocul, se execută la fiecare nivel, inclusiv la cel de oprire."
+     ]
+    },
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "void f(int n)\n{\n    if (n > 0)\n    {\n        cout << n;      // la coborare: 3 2 1\n        f(n - 1);\n        cout << n;      // la urcare:   1 2 3\n    }\n}\n// f(3) afiseaza 321123"
+    },
+    {
+     "type": "p",
+     "text": "Afișarea după autoapel inversează ordinea. De aceea funcția de mai jos scrie un număr în baza 2 corect (de la cifra cea mai semnificativă), deși calculează resturile de la cea mai puțin semnificativă:"
+    },
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "void binar(int n)\n{\n    if (n > 1) binar(n / 2);\n    cout << n % 2;\n}\n// binar(23) afiseaza 10111"
+    },
+    {
+     "type": "example",
+     "sessionId": "2024-sesiunea-de-vara",
+     "variant2009": null,
+     "subiect": "I",
+     "item": "2",
+     "statement": "`void f(int x, int y) { if (x<10) cout<<x; else { f(x/10,y+1); cout<<x%10; } cout<<y; }`. Ce afișează f(2020,0)? a. 23020  b. 2022100  c. 02023210  d. 23022100",
+     "solution": "Scriu lanțul de apeluri, cu ce afișează fiecare nivel înainte și după:\n\nf(2020,0) → f(202,1) → f(20,2) → f(2,3).\n\nf(2,3): x<10, afișează 2, apoi y = 3. Șir: `23`.\nÎnapoi în f(20,2): afișează x%10 = 0, apoi y = 2. Șir: `2302`.\nÎnapoi în f(202,1): afișează 2, apoi 1. Șir: `230221`.\nÎnapoi în f(2020,0): afișează 0, apoi 0. Șir: `23022100`.\n\nRăspuns: **d**. Atenție: `cout<<y` este după if-else, deci se execută la fiecare nivel."
+    },
+    {
+     "type": "example",
+     "sessionId": "2023-sesiunea-de-vara",
+     "variant2009": null,
+     "subiect": "I",
+     "item": "2",
+     "statement": "`void f(int n) { if (n!=0) f(n/2); cout<<n%2; }`. Ce afișează f(23)? a. 100111  b. 111010  c. 010111  d. 01251123",
+     "solution": "Apelurile: f(23) → f(11) → f(5) → f(2) → f(1) → f(0). f(0) nu se mai autoapelează și afișează 0%2 = 0. La urcare, fiecare nivel afișează n%2: f(1) → 1, f(2) → 0, f(5) → 1, f(11) → 1, f(23) → 1.\n\nȘirul: 0 1 0 1 1 1 = `010111`. Răspuns: **c**.\n\nCapcana: spre deosebire de funcția `binar` de mai sus, aici condiția este `n!=0`, deci se ajunge și la f(0), care afișează un 0 în față."
+    }
+   ]
+  },
+  {
+   "title": "Metoda sigură de urmărire: lista apelurilor",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Pe foaie, nu în cap. Pentru orice funcție recursivă:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "**1.** Scrie apelul inițial cu valorile parametrilor.",
+      "**2.** Coboară: scrie fiecare apel nou sub cel care l-a produs, cu noile valori, până la condiția de oprire. Lângă fiecare apel notează ce afișează **înainte** de autoapel.",
+      "**3.** La oprire, notează valoarea returnată (sau ce afișează).",
+      "**4.** Urcă: de jos în sus, calculează valoarea fiecărui nivel folosind rezultatul de dedesubt, și notează ce afișează **după** autoapel.",
+      "**5.** Pentru afișări, citește în ordine: coloana „înainte” de sus în jos, apoi ce afișează oprirea, apoi coloana „după” de jos în sus."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Dacă funcția are două autoapeluri (sau un autoapel într-un `for`), lista devine un **arbore de apeluri**: fiecare nod are ca fii apelurile pe care le face, în ordine. Afișarea urmează parcurgerea arborelui: un nod își face treaba „dinainte”, apoi parcurge complet primul fiu, apoi pe al doilea etc."
+    },
+    {
+     "type": "p",
+     "text": "Exemplu (2025, sesiunea de vară, I.2): `void f(int n) { for(i=1;i<=n;i++) if(i%2==0) { cout<<i; f(i-1); } else { f(i-1); cout<<i; } }`, apelul f(3). f(0) nu face nimic. f(1): i=1, impar → f(0), apoi scrie 1 → „1”. f(2): i=1 → „1”; i=2, par → scrie 2, apoi f(1) → „1”; total „121”. f(3): i=1 → „1”; i=2 → „2” + f(1) = „21”; i=3 → f(2) = „121”, apoi „3”. Total: `1211213` (răspunsul a)."
+    },
+    {
+     "type": "p",
+     "text": "**Numărul de apeluri**: numără nodurile arborelui (inclusiv apelul inițial). Pentru `fib(n) = fib(n-1) + fib(n-2)` cu oprire la n ≤ 1, fib(6) face 25 de apeluri, pentru că aceleași valori se recalculează de multe ori."
+    },
+    {
+     "type": "example",
+     "sessionId": "2021-sesiunea-speciala",
+     "variant2009": null,
+     "subiect": "II",
+     "item": "2",
+     "statement": "`int f(int x) { if (x<=4) return x; else return x-f(x-2); }`. Scrieți valorile f(2) și f(21).",
+     "solution": "f(2): 2 ≤ 4, deci f(2) = **2**.\n\nf(21): cobor din 2 în 2 până la oprire: 21 → 19 → 17 → 15 → 13 → 11 → 9 → 7 → 5 → 3. f(3) = 3.\n\nUrc: f(5) = 5 − 3 = 2; f(7) = 7 − 2 = 5; f(9) = 9 − 5 = 4; f(11) = 11 − 4 = 7; f(13) = 13 − 7 = 6; f(15) = 15 − 6 = 9; f(17) = 17 − 9 = 8; f(19) = 19 − 8 = 11; f(21) = 21 − 11 = **10**.\n\nBaremul dă câte 3p pentru fiecare valoare. Același item a apărut și în 2025 (sesiunea de vară, rezervă) cu f(17) = 8."
+    }
+   ]
+  },
+  {
+   "title": "Funcții recursive pe cifre și pe tablouri",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Pe cifre: cazul de oprire este n = 0 (sau n < 10), autoapelul este pe n/10, iar cifra curentă este n%10."
+    },
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "int sumaCifre(int n)\n{\n    if (n == 0) return 0;\n    return n % 10 + sumaCifre(n / 10);\n}\n\nint nrCifrePare(int n)\n{\n    if (n == 0) return 0;\n    if (n % 10 % 2 == 0) return 1 + nrCifrePare(n / 10);\n    return nrCifrePare(n / 10);\n}\n// sumaCifre(2026) = 10, nrCifrePare(24051) = 3"
+    },
+    {
+     "type": "note",
+     "text": "Atenție: cu oprirea `if (n == 0) return 0;`, nrCifrePare(0) dă 0, deși 0 are o cifră pară. În grile, întreabă-te ce se întâmplă pentru 0 sau pentru un număr de o cifră."
+    },
+    {
+     "type": "p",
+     "text": "Pe tablouri: parametrul care scade este numărul de elemente sau poziția curentă."
+    },
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "int sumaV(int v[], int n)          // suma primelor n elemente: v[0..n-1]\n{\n    if (n == 0) return 0;\n    return sumaV(v, n - 1) + v[n - 1];\n}\n\nint cmmdc(int a, int b)            // Euclid recursiv\n{\n    if (b == 0) return a;\n    return cmmdc(b, a % b);\n}"
+    },
+    {
+     "type": "p",
+     "text": "Tipuri de întrebări întâlnite: „ce valoare returnează f(1234)” (de exemplu suma cifrelor impare: `(n%2)*(n%10)+f(n/10)`, 2017 și 2021), „pentru ce valori n și c f(n,c) dă 2021”, „ce expresie completează autoapelul”. La completare, **încearcă fiecare variantă** pe apelul dat. De exemplu (2026, sesiunea de vară): `if(n%d==0) cout<<d; else f(......);` cu apelul f(35,17) și rezultatul 7: doar `n,d-1` coboară d de la 17 la 7, primul divizor al lui 35 (răspunsul d)."
+    }
+   ]
+  },
+  {
+   "title": "Recursivitate cu parametri prin referință",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Când parametrul e `int &n`, toate nivelurile văd **aceeași** variabilă. O modificare făcută la un nivel adânc se vede și în instrucțiunile „de după autoapel” ale nivelurilor de deasupra."
+    },
+    {
+     "type": "example",
+     "sessionId": "2026-simulare",
+     "variant2009": null,
+     "subiect": "I",
+     "item": "3",
+     "statement": "`void f(int &n) { if(n>0) { cout<<n; n=n-1; f(n); cout<<n; } }`, apoi `x=3; f(x);`. Ce se afișează? a. 321000  b. 321012  c. 321123  d. 3210123",
+     "solution": "n este referință la x, deci există o singură variabilă.\n\nCoborâre: afișează 3, x=2; afișează 2, x=1; afișează 1, x=0; apelul f(0) nu face nimic.\n\nUrcare: fiecare nivel afișează n, adică valoarea curentă a lui x, care este 0. Se afișează 0 de trei ori.\n\nTotal: `321000`. Răspuns: **a**. Dacă parametrul ar fi fost prin valoare (`int n`), răspunsul ar fi fost 321012 (fiecare nivel își păstrează propriul n−1: 0, 1, 2) — de aceea varianta b este capcana."
+    },
+    {
+     "type": "p",
+     "text": "Același tip a apărut în 2022 (model, I.2), cu un contor transmis prin referință care crește la întoarcerea din fiecare apel; vezi exemplul din capitolul „Subprograme”."
+    }
+   ]
+  },
+  {
+   "title": "Divide et impera",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Divide et impera împarte problema în două (sau mai multe) subprobleme de același tip, le rezolvă recursiv și combină rezultatele. Pe un tablou: împarți intervalul [st, dr] la mijloc `m = (st+dr)/2`, rezolvi [st, m] și [m+1, dr], combini. Oprirea: intervalul are un singur element (st == dr)."
+    },
+    {
+     "type": "code",
+     "lang": "cpp",
+     "code": "int maxDI(int v[], int st, int dr)\n{\n    if (st == dr) return v[st];\n    int m = (st + dr) / 2;\n    int a = maxDI(v, st, m);\n    int b = maxDI(v, m + 1, dr);\n    if (a > b) return a;\n    return b;\n}\n\nint putere(int x, int n)           // x la puterea n, prin injumatatirea exponentului\n{\n    if (n == 0) return 1;\n    int p = putere(x, n / 2);\n    if (n % 2 == 0) return p * p;\n    return p * p * x;\n}"
+    },
+    {
+     "type": "p",
+     "text": "Căutarea binară, sortarea prin interclasare (merge sort) și sortarea rapidă (quick sort) sunt tot divide et impera. La examen, de obicei ți se dă funcția și trebuie să calculezi rezultatul: practic adună/combină rezultatele pe toate elementele."
+    },
+    {
+     "type": "example",
+     "sessionId": "2022-simulare-clasa-a-xii-a",
+     "variant2009": null,
+     "subiect": "I",
+     "item": "2",
+     "statement": "`int f(int st,int dr,int v[]) { if(st==dr) if(v[st]==st) return 1; else return 0; else return f(st,(st+dr)/2,v)+f(1+(st+dr)/2,dr,v); }`, cu x = (7,1,2,5,4), indici 0…4. Cât este f(0,4,x)? a. 2  b. 3  c. 4  d. 5",
+     "solution": "Funcția împarte intervalul până la câte un element și adună 1 pentru fiecare poziție i cu v[i] == i. Deci numără pozițiile egale cu valoarea.\n\nVerific: v[0]=7 ≠ 0; v[1]=1 ✓; v[2]=2 ✓; v[3]=5 ≠ 3; v[4]=4 ✓. Rezultat 3. Răspuns: **b**.\n\nNu trebuie să desenezi tot arborele: înțelege ce face funcția pe un element și cum combină (aici, suma). În 2026 (model) a revenit aceeași funcție cu condiția v[i] == 2*i."
+    }
+   ]
+  },
+  {
+   "title": "Apeluri imbricate și funcții care returnează valori",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Când un argument al autoapelului este tot un apel (`f(f(n-2,x)-2, x-5)`), calculează întâi apelul din interior, complet, și abia apoi pe cel exterior. Scrie fiecare rezultat intermediar."
+    },
+    {
+     "type": "example",
+     "sessionId": "2025-model",
+     "variant2009": null,
+     "subiect": "I",
+     "item": "2",
+     "statement": "`int f(int n,int x) { if(n>0) return f(f(n-2,x)-2,x-5); return x; }`. Cât este f(2,5)? a. 3  b. 0  c. -2  d. -5",
+     "solution": "f(2,5): n>0, deci trebuie f(f(0,5)−2, 0).\n• f(0,5) = 5 (n nu e > 0). Deci f(2,5) = f(3, 0).\n\nf(3,0): trebuie f(f(1,0)−2, −5).\n• f(1,0) = f(f(−1,0)−2, −5). f(−1,0) = 0, deci f(1,0) = f(−2, −5) = −5.\n• Deci f(3,0) = f(−5−2, −5) = f(−7, −5) = −5.\n\nf(2,5) = **−5**. Răspuns: **d**. Observație: când n ≤ 0 funcția returnează direct al doilea parametru, deci tot ce contează este ultimul x."
+    },
+    {
+     "type": "p",
+     "text": "Altă formă: „pentru care dintre f1, f2, f3 se obține aceeași valoare”. Calculează-le pe toate pe valoarea dată. În 2024 (model), pentru n=24: `n*(n+1)/2` = 300, suma recursivă n + f2(n−1) = 300, iar f3 (`n*n/4 + 2*f3(n/2)` pentru n par, `n + f3(n-1)` pentru n impar, 0 pentru n=0) dă, de jos în sus: f3(1)=1, f3(2)=3, f3(3)=6, f3(6)=21, f3(12)=78, f3(24)=144+156=300. Deci răspunsul a fost „f1, f2 și f3” (d)."
+    },
+    {
+     "type": "p",
+     "text": "Mai poate apărea o funcție cu doi parametri care se apropie unul de altul: `f(a,b) = a` dacă a ≤ b, altfel f(a−1, b+1) (2022, sesiunea de vară, II.2: valori x din [2000,2025] cu f(2022,x) = 2022 — orice x ≥ 2022 merge, pentru că se oprește din prima). Sau `1 + f(n+1, m-2)`, care numără pașii până când n ≥ m: f(1,10) → (2,8) → (3,6) → (4,4), deci 3 (2026, sesiunea specială)."
+    }
+   ]
+  },
+  {
+   "title": "Când recursivitatea nu se oprește",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Recursivitatea este infinită (programul se oprește cu eroare de depășire a stivei) când:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "lipsește condiția de oprire sau nu e verificată înaintea autoapelului;",
+      "parametrul nu se apropie de cazul de oprire (de exemplu `f(n)` apelează `f(n)` sau `f(n+1)` cu oprire la n == 0);",
+      "parametrul „sare” peste cazul de oprire: oprire la `n == 0` și autoapel `f(n-2)` pentru n impar (1, −1, −3, …). Folosește `n <= 0`;",
+      "o condiție de forma `x%5 != 0` pe un parametru care nu ajunge niciodată multiplu de 5."
+     ]
+    },
+    {
+     "type": "note",
+     "text": "La grilele de tip „pentru care apel se afișează de trei ori *” sau „condiția care completează funcția”, verifică și că apelul se termină. O variantă care ar produce recursivitate infinită este greșită chiar dacă începutul afișării pare bun."
+    },
+    {
+     "type": "p",
+     "text": "Exemplu (2026, sesiunea de toamnă, I.2): `void f(int x) { if(......) { f(x-1); cout<<x<<' '; } }` trebuie să afișeze 1 2 … 10 pentru f(10). Cu `x>=1`, apelurile coboară până la f(0), care nu face nimic, iar la urcare se scriu 1, 2, …, 10 (răspunsul d). Cu `x>=2` lipsește 1; cu `x<=10` sau `x<=11` condiția rămâne adevărată la nesfârșit (x scade mereu), deci recursivitatea nu se oprește."
+    }
+   ]
+  }
+ ],
+ "checklist": [
+  "Știu să identific condiția de oprire și autoapelul unei funcții recursive.",
+  "Știu că fiecare apel are copiile lui de parametri (prin valoare) și variabile locale.",
+  "Știu ce se afișează înainte de autoapel (ordinea apelurilor) și după (ordinea inversă).",
+  "Știu să urmăresc o funcție cu lista apelurilor: cobor până la oprire, apoi urc calculând.",
+  "Știu să desenez arborele de apeluri pentru două autoapeluri sau autoapel într-un for și să număr apelurile.",
+  "Știu să scriu funcții recursive pe cifre (suma, numărul cifrelor cu o proprietate) și pe tablouri.",
+  "Știu cum se comportă un parametru prin referință într-o funcție recursivă.",
+  "Știu ce este divide et impera și pot calcula rezultatul unei funcții care împarte intervalul la mijloc.",
+  "Știu să calculez apeluri imbricate, din interior spre exterior.",
+  "Știu să recunosc o recursivitate infinită."
+ ],
+ "mistakes": [
+  "Afișezi la urcare în aceeași ordine ca la coborâre: ce e după autoapel iese în ordine inversă.",
+  "Uiți instrucțiunile din afara lui if (de exemplu un `cout` după if-else), care se execută și la nivelul de oprire.",
+  "Tratezi un parametru prin referință ca pe unul prin valoare (sau invers): la referință toate nivelurile văd ultima valoare.",
+  "Te oprești cu un nivel prea devreme sau prea târziu: verifică exact condiția (`n>0` față de `n>1`, `x<10` față de `x<=10`).",
+  "Calculezi în cap și sari peste un nivel. Scrie fiecare apel pe un rând.",
+  "La apeluri imbricate calculezi exteriorul înainte de interior.",
+  "La „completează funcția” alegi varianta care pare bună la primul pas, fără să verifici că apelul se termină și dă exact rezultatul cerut."
+ ],
+ "examTips": [
+  "La grilă nu se dau puncte parțiale: lucrează pe ciornă cu lista apelurilor și verifică rezultatul cu una dintre variante.",
+  "Variantele greșite sunt construite din greșelile tipice (ordine inversă, un nivel în plus, referință tratată ca valoare). Dacă rezultatul tău coincide cu o variantă, verifică totuși încă o dată ordinea.",
+  "Dacă recunoști ce face funcția (suma cifrelor, baza 2, cmmdc, numărare), verifică ideea pe un caz mic și apoi aplic-o direct.",
+  "La II.2 (două valori) fiecare valoare se notează separat cu 3p: scrie-le clar, fiecare cu apelul ei (f(2)=2, f(21)=10).",
+  "Pentru numărarea apelurilor, numără și apelul inițial și apelurile care se opresc imediat."
+ ]
+}

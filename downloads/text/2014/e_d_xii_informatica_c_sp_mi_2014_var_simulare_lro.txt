@@ -1,0 +1,257 @@
+                                     Ministerul Educaţiei Naționale
+                             Centrul Naţional de Evaluare şi Examinare
+
+                             Examenul de bacalaureat naţional 2014
+                                                 Proba E. d)
+                                                 Informatică
+
+                                              Limbajul C/C++
+
+                                                                                                           Simulare
+
+Filiera teoretică, profilul real, specializările: matematică-informatică
+                                                              matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+• Toate subiectele sunt obligatorii. Se acordă 10 puncte din oficiu.
+• Timpul de lucru efectiv este de 3 ore.
+• În rezolvările cerute, identificatorii utilizaţi trebuie să respecte precizările din
+enunţ (bold), iar în lipsa unor precizări explicite, notaţiile trebuie să corespundă cu
+semnificaţiile asociate acestora (eventual în formă prescurtată).
+
+• În programele cerute, datele de intrare se consideră corecte, validarea acestora
+nefiind necesară.
+
+SUBIECTUL I                                                                  (30 de puncte)
+
+Pentru itemul 1, scrieţi pe foaia de examen litera corespunzătoare răspunsului corect.
+
+1. Expresia C/C++ alăturată are valoarea:                                    (4p.) 7/2*5
+
+a. 0            b. 0.7                                  c. 15                d. 17.5
+
+2. Se consideră algoritmul alăturat,                     citeşte a,b
+reprezentat în pseudocod.
+S-a notat cu x%y restul împărţirii numărului                   (numere naturale nenule, a<b)
+natural x la numărul natural nenul y şi cu [z]
+partea întreagă a numărului real z.                      k←0
+
+a) Scrieţi valoarea afişată dacă se citesc, în           nr←a
+                                                        ┌cât timp nr≤b execută
+această ordine, numerele 21520 și
+                                                        │ aux←nr
+21523.                       (6p.)                      │┌cât timp aux>100 execută
+
+b) Dacă pentru b se citeşte valoarea 334,               ││ aux←[aux/10]
+      scrieţi patru valori naturale de trei cifre care  │└■
+      pot fi citite pentru a, astfel încât, în urma     │┌dacă nr%100=aux atunci
+                                                        ││ k k+1
+      executării algoritmului, pentru fiecare dintre    │└■
+      acestea, să se afişeze valoarea 3. (4p.)
+                                                        │ nr←nr+1
+                                                        └■
+
+                                                         scrie k
+
+c) Scrieţi în pseudocod un algoritm, echivalent cu cel dat, în care să se înlocuiască prima
+     structură cât timp...execută cu o structură repetitivă de tip pentru...execută.
+
+                                                                                                                        (6p.)
+
+d) Scrieţi programul C/C++ corespunzător algoritmului dat.                                                 (10p.)
+
+Probă scrisă la informatică                                                                                Simulare
+
+Limbajul C/C++
+
+Filiera teoretică, profilul real, specializările: matematică-informatică, matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+                                           1
+                                     Ministerul Educaţiei Naționale
+                             Centrul Naţional de Evaluare şi Examinare
+
+SUBIECTUL al II-lea                                                                     (30 de puncte)
+
+Pentru fiecare dintre itemii 1 şi 2 scrieţi pe foaia de examen litera corespunzătoare
+
+răspunsului corect.
+
+1. Într-un arbore cu 20 de noduri, gradul maxim pe care îl poate avea un nod este:             (4p.)
+
+a. 2                         b. 10            c. 19                                     d. 20
+
+2. Două grafuri sunt distincte dacă matricele lor de adiacenţă sunt 0 1 0 1 0 1
+
+diferite.                                                                               000010
+
+Se consideră graful orientat cu 6 vârfuri, reprezentat prin matricea de 0 0 0 0 0 0
+
+adiacenţă alăturată. Numărul tuturor grafurilor parţiale distincte ale 0 0 0 0 1 0
+                                                                                 (4p.) 0 0 0 0 0 1
+acestuia, fiecare având exact 3 arce, este:
+
+                                                                                        001000
+
+a. 5                         b. 25            c. 30                                     d. 35
+
+Scrieţi pe foaia de examen răspunsul pentru fiecare dintre cerinţele următoare.
+
+3. Variabilele i şi j sunt de tip întreg, iar variabila a memorează un 1 1 2 2 2 2 2 2 2
+
+tablou bidimensional cu 9 linii şi 9 coloane, numerotate de la 0 la 1 1 1 2 2 2 2 2 2
+
+8, având iniţial toate elementele nule.                                                 211122222
+                                                                                        221112222
+Scrieţi secvenţa de instrucţiuni de mai jos, înlocuind punctele de                      222111222
+                                                                                        222211122
+suspensie astfel încât, în urma executării secvenţei obţinute,                          222221112
+                                                                                        222222111
+variabila a să memoreze tabloul alăturat.                                               222222211
+
+for(i=0;i<9;i++)
+
+      for(j=0;j<9;j++)
+
+      ..................                                                         (6p.)
+
+4. În declararea alăturată, variabila m memorează struct data {
+
+data cumpărării (luna şi anul) şi marca unei                                 int luna, an;
+
+maşini. Câmpul luna are o valoare din                                        };
+
+intervalul [1,12], iar câmpul an are o valoare struct masina {
+                                                                                struct data cumparare;
+din intervalul [1900,2200]. Scrieţi o expresie                                  char marca[20];
+care să aibă valoarea 1, dacă maşina a fost                                  } m;
+cumpărată în una dintre primele două luni ale
+
+anului 2014, sau valoarea 0 în caz contrar.
+
+                                              (6p.)
+
+5. Se consideră un text cu cel mult 100 de caractere (litere mici ale alfabetului englez şi
+
+spaţii), care conţine cel puţin o vocală.
+
+Scrieţi un program C/C++ care citeşte de la tastatură un text de tipul menţionat mai sus şi
+
+determină transformarea acestuia în memorie prin duplicarea tuturor vocalelor din text, ca
+
+în exemplu. Programul afişează pe ecran textul obţinut.
+Se consideră vocale literele a, e, i, o, u.
+
+Exemplu: pentru textul
+
+problema aceea frumoasa
+
+se afişează
+
+proobleemaa aaceeeeaa fruumooaasaa                                                             (10p.)
+
+Probă scrisă la informatică                                                                    Simulare
+
+Limbajul C/C++
+
+Filiera teoretică, profilul real, specializările: matematică-informatică, matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+                                           2
+                                     Ministerul Educaţiei Naționale
+                             Centrul Naţional de Evaluare şi Examinare
+
+SUBIECTUL al III-lea                                                                 (30 de puncte)
+
+Pentru itemul 1, scrieţi pe foaia de examen litera corespunzătoare răspunsului corect.
+
+1. Utilizând metoda backtracking se generează, în ordine crescătoare, toate numerele de
+
+patru cifre din mulțimea {1, 4, 6, 8, 9}, cu proprietatea că nu au două cifre alăturate egale.
+
+Primele patru numere generate sunt, în această ordine: 1414, 1416, 1418, 1419. Al
+
+cincilea număr generat este:                                                            (4p.)
+
+a. 1441                      b. 1461            c. 1468                      d. 1491
+
+Scrieţi pe foaia de examen răspunsul pentru fiecare dintre cerinţele următoare.
+
+2. Se consideră subprogramul f, definit void f(int x)
+
+alăturat. Scrieţi ce se afişează în { if(x>3)
+
+urma apelului de mai jos.                       { cout<<x; | printf(“%d“,x);
+
+f(6);                                           f(x-1);
+
+                                      (6p.)     }
+                                                cout<<x; | printf(“%d“,x);
+
+                                             }
+
+3. Se consideră subprogramul divizori, cu trei parametri:
+
+• n, prin care primeşte o valoare naturală (0<n<106);
+
+• mic şi mare, prin care furnizează cel mai mic şi respectiv cel mai mare divizor propriu
+
+pozitiv al lui n (diferit de 1 şi de n) sau valoarea 0, prin amândoi, dacă numărul nu are
+
+cel puţin doi astfel de divizori.
+
+Scrieţi definiţia completă a subprogramului.
+
+Exemplu: pentru numărul n=12, în urma apelului, mic=2 şi mare=6, iar pentru numărul
+
+n=9, în urma apelului, mic=0 şi mare=0.                                               (10p.)
+
+4. Se consideră un șir ai cărui termeni sunt numere naturale nenule, de o singură cifră.
+
+Numim număr asociat al acestui șir un număr natural format cu termenii șirului, în ordinea
+
+în care aceștia apar în șir.
+
+Exemplu: numărul asociat șirului 1, 2, 5, 3, 2 este 12532.
+
+Fişierul text bac.txt conţine un șir de cel puţin trei şi cel mult 80 de termeni, numere
+
+naturale nenule, de o singură cifră, separate prin câte un spaţiu.
+
+Se cere determinarea unui șir obținut prin eliminarea a doi termeni situați pe poziții
+
+consecutive în șirul aflat în fișier, astfel încât numărul asociat șirului obținut să fie maxim.
+
+Termenii șirului obținut se afișează pe ecran, separați prin câte un spațiu.
+
+Se utilizează un algoritm eficient din punctul de vedere al memoriei utilizate și al timpului
+
+de executare.
+
+Exemplu: dacă fişierul bac.txt conţine șirul
+
+98576234
+
+atunci, pentru că numerele asociate șirurilor care se pot obține sunt 576234, 976234,
+
+986234, 985234, 985734, 985764, 985762, pe ecran se afişează șirul:
+
+986234
+
+a) Descrieţi în limbaj natural algoritmul utilizat, justificând eficienţa acestuia.     (4p.)
+
+b) Scrieţi programul C/C++ corespunzător algoritmului descris.                          (6p.)
+
+Probă scrisă la informatică                                                           Simulare
+
+Limbajul C/C++
+
+Filiera teoretică, profilul real, specializările: matematică-informatică, matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+                                             3
+

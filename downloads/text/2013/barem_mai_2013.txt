@@ -1,0 +1,179 @@
+                                        Ministerul Educaţiei Naționale
+                                Centrul Naţional de Evaluare şi Examinare
+
+                             Examenul de bacalaureat naţional 2013
+                                                 Proba E. d)
+                                                Informatică
+
+                                           Barem de evaluare și de notare
+
+                                    (comun pentru limbajele C/C++ şi Pascal)
+
+                                                                                                                    Varianta 7
+Filiera teoretică, profilul real, specializările: matematică-informatică
+
+                                                              matematică-informatică intensiv informatică
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+• Se punctează oricare alte modalităţi de rezolvare corectă a cerinţelor.
+• Nu se acordă punctaje intermediare, altele decât cele precizate explicit prin barem.
+Nu se acordă fracţiuni de punct.
+• Se acordă 10 puncte din oficiu. Nota finală se calculează prin împărţirea punctajului
+total acordat pentru lucrare la 10.
+
+• Utilizarea unui tip de date care depăşeşte domeniul de valori precizat în enunţ este
+acceptată dacă acest lucru nu afectează corectitudinea în funcţionarea programului.
+• Se vor lua în considerare atât implementările concepute pentru compilatoare pe 16
+biţi, cât şi cele pentru compilatoare pe 32 de biţi.
+
+SUBIECTUL I                                                                                     (30 de puncte)
+1. a                                                4p.
+2. a) Răspuns corect: *******#**#*                  6p. Se acordă numai 4p. dacă şirul este parţial
+
+    b) Răspuns corect: 16                                 corect şi include primele 6 caractere *.
+    c) Pentru algoritm pseudocod corect             4p.
+
+         -echivalenţa prelucrării realizate,        6p. (*) Se acordă numai 2p. dacă algoritmul are
+         conform cerinţei (*)                             o structură repetitivă conform cerinţei,
+         -corectitudinea globală a algoritmului1)
+                                                    5p. principial corectă, dar nu este echivalent cu
+d) Pentru program corect                            1p. cel dat.
+
+      -declarare corectă a tuturor                        Se va puncta orice formă corectă de
+                                                          structură repetitivă conform cerinței.
+      variabilelor                                 10p. (*) Se acordă numai 1p. dacă doar o parte
+                                                          dintre instrucțiunile de afișare sunt corecte.
+      -citire corectă                               1p.
+                                                    1p.
+      -afişare corectă (*)                          2p.
+                                                    2p.
+      -instrucţiune de decizie corectă              2p.
+                                                    1p.
+      -instrucţiune repetitivă corectă
+                                                    1p.
+      -atribuiri corecte
+
+      -corectitudinea           globală     a
+
+      programului1)
+
+SUBIECTUL al II - lea                                                        (30 de puncte)
+
+1. d                                               4p.
+
+2. b                                               4p.
+
+3. Pentru rezolvare corectă                        6p.
+
+-accesul corect la câmpurile înregistrării         2p.
+
+-determinarea numărătorului cerut                  2p.
+
+-determinarea numitorului cerut                    2p.
+
+Probă scrisă la informatică                                                  Varianta 7
+
+Filiera teoretică, profilul real, specializările: matematică-informatică, matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+Barem de evaluare şi de notare
+
+                                                   1
+                                        Ministerul Educaţiei Naționale
+                                Centrul Naţional de Evaluare şi Examinare
+
+4. Răspuns corect:                                 6p. Se acordă câte 2p. pentru fiecare dintre cele
+    1,3,5,1;                                             trei cicluri menţionate corect. Se acordă
+    3,4,5,3;                                             punctajul şi pentru o altă ordine corectă a
+    1,3,4,5,1.                                           nodurilor în ciclu. Se acordă numai 1p. din
+                                                         cele 2p. menţionate mai sus dacă nu s-a scris
+5. Pentru program corect                                 nodul de revenire al ciclului.
+    -declararea corectă a unei variabile care să
+    memoreze un șir de caractere                  10p. (*) Se acordă câte 2p. pentru fiecare aspect
+    -citirea şirului                                     al cerinței (cuvinte suport transformate,
+    -determinarea lungimii unui cuvânt
+    -înlocuirea unui cuvânt cu simbolul            1p. transformare în memorie).
+    menționat                                      1p.
+    -transformarea șirului conform cerinței (*)    1p.
+    -afişarea datelor
+    -declarare variabile simple, corectitudinea    1p.
+    globală a programului1)                        4p.
+                                                   1p.
+
+                                                   1p.
+
+SUBIECTUL al III - lea                                                             (30 de puncte)
+
+1. a                                              4p.
+
+2. Răspuns corect:                                6p. Se acordă câte 2p. pentru fiecare aspect al
+
+{3,5,7,8} {3,5,8}                                      cerinţei (conţinut prima soluţie scrisă, conţinut
+
+                                                       a doua soluţie scrisă, ordinea soluţiilor).
+
+3. Pentru subprogram corect                       10p. (*) Se acordă doar 3p. dacă algoritmul
+
+-structură antet principial corectă               1p. utilizat este principial corect, dar numai unul
+
+-declararea corectă a parametrilor                     dintre aspectele specificate (plasarea
+
+(de tip simplu şi tablou)                         2x1p. elementelor egale cu x, plasarea
+
+-accesarea corectă a unui element al                   elementelor diferite de x) este conform
+
+tabloului                                         1p. cerinței.
+
+-plasarea valorilor în tablou conform
+
+cerinței (*)                                      5p.
+
+-declararea tuturor variabilelor locale,
+
+corectitudinea               globală      a
+subprogramului1)                                 1p.
+
+4. a) Pentru răspuns corect                       4p. (*) Se acordă punctajul chiar dacă metoda
+
+-coerenţa explicării metodei (*)                  2p. aleasă nu este eficientă.
+
+-explicarea unor elemente de eficienţă 2p.
+
+b) Pentru program corect                          6p. (*) Se acordă punctajul chiar dacă soluţia
+
+-operaţii cu fişiere: declarare, pregătire             propusă nu prezintă elemente de eficienţă.
+
+în vederea citirii, citire din fişier             1p. (**) Se acordă câte 1p. pentru fiecare dintre
+
+-determinarea valorilor cerute (*, **)            3p. cele trei condiţii impuse (numere pare cu
+
+-afişarea datelor şi tratarea cazului Nu               două cifre, minim, maxim).
+
+exista                                            1p. (***) Se acordă punctajul numai pentru un
+
+-utilizarea unui algoritm eficient (***)          1p. algoritm liniar (de complexitate O(n)).
+
+                                                       O soluţie posibilă utilizează un vector
+
+                                                       caracteristic, în care se marchează apariţia
+
+                                                       fiecărui număr cu două cifre, la parcurgerea
+
+                                                       fişierului. Numerele cerute sunt cel mai mic
+
+                                                       şi cel mai mare număr par cu două cifre,
+
+                                                                       nemarcate.
+1) Corectitudinea globală vizează structura, sintaxa, alte aspecte neprecizate în barem.
+
+Probă scrisă la informatică                                                               Varianta 7
+
+Filiera teoretică, profilul real, specializările: matematică-informatică, matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+Barem de evaluare şi de notare
+
+                                                  2
+

@@ -1,0 +1,234 @@
+                             Ministerul Educaţiei Naționale și Cercetării Științifice
+                                   Centrul Naţional de Evaluare şi Examinare
+
+                             Examenul de bacalaureat național 2016
+                                                 Proba E. d)
+
+                                                 Informatică
+                                              Limbajul C/C++
+
+                                                                                       Varianta 4
+
+Filiera teoretică, profilul real, specializările: matematică-informatică
+                                                               matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+• Toate subiectele sunt obligatorii. Se acordă 10 puncte din oficiu.
+• Timpul de lucru efectiv este de 3 ore.
+• În rezolvările cerute, identificatorii utilizaţi trebuie să respecte precizările din
+enunţ (bold), iar în lipsa unor precizări explicite, notaţiile trebuie să corespundă cu
+semnificaţiile asociate acestora (eventual în formă prescurtată).
+
+• În programele cerute, datele de intrare se consideră corecte, validarea acestora
+nefiind necesară.
+
+SUBIECTUL I                                                                            (30 de puncte)
+
+Pentru itemul 1, scrieţi pe foaia de examen litera corespunzătoare răspunsului corect.
+
+1. Variabilele x, y și z sunt de tip întreg și memorează numere naturale din intervalul
+
+[1,103]. Indicați o expresie C/C++ care are valoarea 1 dacă și numai dacă valoarea
+
+variabilei x este strict mai mare decât valoarea oricăreia dintre variabilele y și z.                                  (4p.)
+
+a. x*y>y*z && x*z>y*z           b. x*z>x*y && y*z>y*x
+
+c. y*z>x*z && y*x>z*x           d. y*z>y*x && y*z>z*x
+
+2. Se consideră algoritmul alăturat, reprezentat             citeşte n
+în pseudocod.
+S-a notat cu a%b restul împărţirii numărului natural a           (număr natural nenul)
+la numărul natural nenul b şi cu [c] partea întreagă         k1
+a numărului real c.
+                                                             m1
+a) Scrieţi valoarea afişată în urma executării              ┌cât timp n>9 execută
+                                                            │┌dacă n%10=[n/10]%10 atunci
+algoritmului dacă se citeşte numărul                        ││ k k+1
+                                                            ││┌dacă k>m atunci
+81112337.                       (6p.)                       │││ m k
+                                                            ││└■
+b) Scrieţi numărul de valori din intervalul                 ││altfel
+      [10000,99999] care să înceapă cu cifra 1,             ││ k 1
+      care pot fi citite pentru variabila n, astfel încât,  │└■
+                                                            │ n [n/10]
+      în urma executării algoritmului, pentru fiecare       └■
+      dintre acestea, să se afişeze valoarea 4. (4p.)
+                                                             scrie m
+
+c) Scrieţi în pseudocod un algoritm echivalent cu cel dat, înlocuind structura cât
+
+timp...execută cu o structură repetitivă de alt tip.                                                                   (6p.)
+
+d) Scrieţi programul C/C++ corespunzător algoritmului dat.                                                             (10p.)
+
+Probă scrisă la informatică                                                            Varianta 4
+
+Limbajul C/C++
+
+Filiera teoretică, profilul real, specializările: matematică-informatică, matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+                             1
+                             Ministerul Educaţiei Naționale și Cercetării Științifice
+                                   Centrul Naţional de Evaluare şi Examinare
+
+SUBIECTUL al II-lea                                                                       (30 de puncte)
+
+Pentru fiecare dintre itemii 1 şi 2 scrieţi pe foaia de examen litera corespunzătoare
+
+răspunsului corect.
+
+1. Variabilele i şi j sunt de tip întreg, iar variabila m memorează un tablou bidimensional cu 5
+
+linii şi 5 coloane, numerotate de la 0 la 4, cu elemente numere întregi.
+
+O expresie C/C++ a cărei valoare este egală cu produsul dintre primul element de pe linia i
+
+și ultimul element de pe coloana j din acest tablou este:                                                              (4p.)
+
+a. m[0,i]*m[j,4]                           b. m(0,i)*m(j,4)
+
+c. m(i)(0)*m(4)(j)                         d. m[i][0]*m[4][j]
+
+2. Un graf orientat are 12 arce, 3 componente tare conexe, iar fiecare vârf al său are gradul
+       interior un număr nenul. Numărul maxim de noduri pe care le poate avea graful este: (4p.)
+
+a. 12                        b. 11         c. 9                                        d. 8
+
+Scrieţi pe foaia de examen răspunsul pentru fiecare dintre cerinţele următoare.
+
+3. Un arbore cu 8 noduri, numerotate de la 1 la 8, este reprezentat prin următorul vector de
+
+„taţi” (3, 0, 2, 5, 2, 5, 1, 5). Determinați cel mai lung lanţ elementar care are o extremitate
+
+în rădăcină și enumerați nodurile sale, în ordinea apariției în acesta.                                                (6p.)
+
+4. Variabilele i și s sunt întregi, iar variabila p struct parcare
+
+memorează, pentru fiecare dintre cele 20 de                                  { int nrLocuriInchiriate;
+
+zone de parcare ale unui oraș, numărul de                                       int pretOra;
+locuri închiriate pe parcursul orei curente,                                 } p[20];
+
+precum și prețul practicat de zona respectivă
+
+pentru închirierea unui loc pentru o oră.
+
+Fără a utiliza alte variabile decât cele menționate, scrieți o secvență de instrucțiuni în urma
+
+executării căreia variabila s să memoreze suma totală obținută în urma închirierii locurilor
+
+de parcare din oraș pe parcursul orei curente.                                                                         (6p.)
+
+5. Scrieţi un program C/C++ care citeşte de la tastatură, în această ordine, un număr natural
+       n, apoi n cuvinte, separate prin Enter, urmate de un număr natural k. Numerele citite sunt
+       din intervalul [1,20], iar fiecare cuvânt este format din cel mult 20 de caractere, numai
+
+       litere mici ale alfabetului englez. Cel puţin unul dintre cuvinte are k litere. Programul
+       construiește în memorie, apoi afișează pe ecran, un șir care să cuprindă cuvintele citite,
+       separate prin câte un spațiu, astfel încât toate cele care au k litere să ocupe primele poziţii,
+       iar celelalte să se regăsească în continuarea acestora, într-o ordine oarecare.
+
+Exemplu: dacă se citesc, în această ordine, datele alăturate, unul dintre 5
+
+șirurile obținute poate fi:                                                            am
+
+am un de cires mai                                                                     un
+
+                                                                                       (10p.) cires
+
+                                                                                       de
+
+                                                                                       mai
+
+                                                                                       2
+
+Probă scrisă la informatică                                                                          Varianta 4
+
+Limbajul C/C++
+
+Filiera teoretică, profilul real, specializările: matematică-informatică, matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+                                    2
+                             Ministerul Educaţiei Naționale și Cercetării Științifice
+                                   Centrul Naţional de Evaluare şi Examinare
+
+SUBIECTUL al III-lea                                                                          (30 de puncte)
+
+Pentru itemul 1, scrieţi pe foaia de examen litera corespunzătoare răspunsului corect.
+
+1. Subprogramul f este definit alăturat. void f(int n, int p)
+
+Indicați cea mai mare valoare din { if(n>0)
+
+intervalul [20,25] pe care o poate { if(n%2==1)
+
+avea variabila întreagă x, astfel încât,         cout<<p<<" "; | printf(" ",p);
+
+în urma apelului de mai jos, să se               f(n/2, p*2);
+
+afișeze numerele 2 4 16.                      }
+
+f(x,1);                             (4p.) }
+
+a. 21                        b. 22           c. 23                                     d. 24
+
+Scrieţi pe foaia de examen răspunsul pentru fiecare dintre cerinţele următoare.
+
+2. Utilizând metoda backtracking se generează, în ordine lexicografică, toate şirurile de câte 6
+
+cifre din mulţimea {0,1} cu proprietatea că au cel mult două cifre cu valori egale pe poziţii
+
+consecutive. Primele 5 soluții generate sunt, în această ordine: 001001, 001010, 001011,
+
+001100, 001101. Scrieți a 7-a și a 8-a soluție, în ordinea generării acestora.                                         (6p.)
+
+3. Subprogramul minDivPrim are un singur parametru, n, prin care primeşte un număr
+
+natural (n∈[2,109]). Subprogramul returnează cel mai mic număr natural care are
+
+aceiași divizori primi ca n.
+
+Scrieţi definiţia completă a subprogramului.
+
+Exemplu: dacă n=75, subprogramul returnează numărul 15, iar dacă n=7, subprogramul
+
+returnează numărul 7.                                                                                                  (10p.)
+
+4. Se consideră șirul 1, -1, 2 ... definit astfel: f1=1, f2=-1, iar fn=1-2·fn-1-fn-2, dacă
+
+n≥3 (unde n este un număr natural).
+
+Se citește de la tastatură un număr natural, n (n∈[1,109]), și se cere să se scrie în
+
+fișierul text bac.out, separați prin câte un spațiu, primii n termeni ai șirului, în ordine
+
+inversă apariției lor în acesta.
+
+Pentru determinarea și afișarea numerelor cerute se utilizează un algoritm eficient din
+
+punctul de vedere al spațiului de memorie și al timpului de executare.
+
+Exemplu: dacă n=3, fişierul conţine valorile
+
+2 -1 1
+
+a) Descrieţi în limbaj natural algoritmul utilizat, justificând eficienţa acestuia.                                    (4p.)
+
+b) Scrieţi programul C/C++ corespunzător algoritmului descris.                                                         (6p.)
+
+Probă scrisă la informatică                                                                   Varianta 4
+
+Limbajul C/C++
+
+Filiera teoretică, profilul real, specializările: matematică-informatică, matematică-informatică intensiv informatică
+
+Filiera vocaţională, profilul militar, specializarea matematică-informatică
+
+                                          3
+

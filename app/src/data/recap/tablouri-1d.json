@@ -1,0 +1,467 @@
+{
+  "id": "tablouri-1d",
+  "summary": "Tablourile unidimensionale (vectorii) sunt baza pentru aproape toate programele de la examen. Din 2019 rar apar ca item separat: le folosești în III.3 (vector de frecvență, interclasare, secvențe), în funcțiile recursive pe tablouri din Subiectul I și în tablourile de structuri. În 2009–2013, III.3 cerea des un subprogram care inserează, șterge sau rearanjează elementele unui tablou.",
+  "whereInExam": "Unde apare: Subiectul I (funcții recursive pe tablouri, divide et impera), Subiectul II.2/II.3 (secvențe cu tablouri de structuri sau ordonări), Subiectul III.3 (vector de frecvență, interclasare, secvențe — vezi și capitolul Fișiere text și algoritmi eficienți). În 2010–2013: III.3 subprogram cu parametru tablou.",
+  "sections": [
+    {
+      "title": "Declarare, citire, afișare",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Un tablou unidimensional (vector) are elemente de același tip, accesate prin indice: `v[0]`, `v[1]`, … Dimensiunea din declarare trebuie să fie o constantă și să acopere valoarea maximă din enunț. Dacă enunțul spune „cel mult 100 de elemente”, declari `int v[101];` (lași un loc în plus dacă numerotezi de la 1)."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Indicii încep de la 0. Un tablou `int v[100];` are elementele `v[0]` … `v[99]`; `v[100]` nu există.",
+            "Poți numerota și de la 1 (`v[1]` … `v[n]`), dacă declari tabloul cu un element în plus. Ambele variante sunt acceptate la barem.",
+            "Un tablou declarat **global** (în afara lui `main`) are toate elementele inițial 0. Unul declarat **local** are valori întâmplătoare, deci îl inițializezi: `int fr[1001] = {0};`.",
+            "Tablourile mari (de exemplu 10^6 elemente) se declară global, altfel pot depăși memoria stivei."
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "int v[101], n, i;\ncin >> n;\nfor (i = 1; i <= n; i++)\n    cin >> v[i];\nfor (i = 1; i <= n; i++)\n    cout << v[i] << ' ';"
+        },
+        {
+          "type": "note",
+          "text": "La examen nu ai voie să ignori formatul de afișare: dacă se cere „separate prin câte un spațiu”, afișezi `' '` după fiecare element. Un spațiu în plus la final nu se depunctează."
+        }
+      ]
+    },
+    {
+      "title": "Parcurgeri de bază: sumă, numărare, maxim, verificare",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Aproape orice cerință pe tablou se reduce la o parcurgere cu una dintre aceste scheme. Baremul le numește „algoritm de bază pentru …” și dă câte 1–2p. pentru fiecare."
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "// suma si numarul elementelor pare\nint s = 0, nr = 0;\nfor (i = 1; i <= n; i++)\n    if (v[i] % 2 == 0) { s = s + v[i]; nr++; }\n\n// maximul si pozitia lui\nint pmax = 1;                 // pornesti de la primul element, nu de la 0\nfor (i = 2; i <= n; i++)\n    if (v[i] > v[pmax]) pmax = i;     // '>' da PRIMA aparitie a maximului\n// cu '>=' obtii ULTIMA aparitie a maximului\n\n// verificarea unei proprietati pentru toate elementele\nint ok = 1;\nfor (i = 1; i <= n; i++)\n    if (v[i] % 2 != 0) { ok = 0; break; }\nif (ok) cout << \"DA\"; else cout << \"NU\";"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Ce cauți",
+            "Cum inițializezi",
+            "Condiția"
+          ],
+          "rows": [
+            [
+              "maxim",
+              "`max = v[1]` (sau o valoare mai mică decât orice element)",
+              "`if (v[i] > max) max = v[i];`"
+            ],
+            [
+              "minim",
+              "`min = v[1]`",
+              "`if (v[i] < min) min = v[i];`"
+            ],
+            [
+              "prima poziție a maximului",
+              "`p = 1`",
+              "`v[i] > v[p]`"
+            ],
+            [
+              "ultima poziție a maximului",
+              "`p = 1`",
+              "`v[i] >= v[p]`"
+            ],
+            [
+              "„toate au proprietatea”",
+              "`ok = 1`",
+              "găsești unul care nu are → `ok = 0`"
+            ],
+            [
+              "„există cel puțin unul”",
+              "`ok = 0`",
+              "găsești unul care are → `ok = 1`"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Nu inițializa maximul cu 0 dacă tabloul poate avea numere negative. Nu inițializa minimul cu 0 niciodată: pornește de la primul element."
+        }
+      ]
+    },
+    {
+      "title": "Tabloul ca parametru al unui subprogram",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Un tablou transmis unui subprogram nu se copiază: subprogramul lucrează direct pe tabloul apelantului. De aceea modificările făcute în subprogram rămân după apel, fără `&`. În schimb, dacă subprogramul schimbă numărul de elemente, `n` se transmite prin referință (`int &n`)."
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "void dublu(int &n, int v[])      // n se modifica, deci &n\n{\n    for (int i = n - 1; i >= 0; i--)\n        if (v[i] > 0)\n        {\n            for (int j = n; j > i + 1; j--)   // fac loc pe pozitia i+1\n                v[j] = v[j - 1];\n            v[i + 1] = v[i];\n            n++;\n        }\n}"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Antetul se scrie exact cu numele și ordinea parametrilor din enunț. Baremul dă puncte separat pentru „parametru de tip simplu” și „parametru de tip tablou”.",
+            "Forma `int v[]` și forma `int v[100]` sunt ambele corecte pentru parametru.",
+            "Pentru detalii despre antete, parametri și apeluri vezi capitolul Subprograme."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Codul de mai sus rezolvă 2012, sesiunea de vară, III.3 (inserarea unei copii după fiecare element strict pozitiv). Parcurgerea de la dreapta la stânga evită să dai din nou peste copiile deja inserate. Rezolvarea pas cu pas este în capitolul Subprograme."
+        }
+      ]
+    },
+    {
+      "title": "Inserare, ștergere, deplasare, permutare circulară",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Inserarea și ștergerea pe o poziție k înseamnă deplasarea unei părți din tablou cu o poziție. Regula: la inserare muți **de la sfârșit spre k** (spre dreapta), la ștergere muți **de la k spre sfârșit** (spre stânga). Dacă inversezi sensul, suprascrii valori."
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "// inserarea lui x pe pozitia k (indici 0..n-1, k intre 0 si n)\nfor (i = n; i > k; i--)\n    v[i] = v[i - 1];\nv[k] = x;\nn++;\n\n// stergerea elementului de pe pozitia k\nfor (i = k; i < n - 1; i++)\n    v[i] = v[i + 1];\nn--;\n\n// permutare circulara spre stanga cu o pozitie: (1,2,3,4,5) -> (2,3,4,5,1)\naux = v[0];\nfor (i = 0; i < n - 1; i++) v[i] = v[i + 1];\nv[n - 1] = aux;\n\n// permutare circulara spre dreapta cu o pozitie: (1,2,3,4,5) -> (5,1,2,3,4)\naux = v[n - 1];\nfor (i = n - 1; i > 0; i--) v[i] = v[i - 1];\nv[0] = aux;"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Ștergerea mai multor elemente cu o proprietate: parcurgi cu un `while` și **nu** crești `i` după o ștergere (pe poziția `i` a venit alt element, care trebuie și el verificat). Sau parcurgi de la dreapta la stânga.",
+            "Mai simplu și fără deplasări repetate: construiești tabloul „în loc” cu un al doilea indice: `k = 0; for (i = 0; i < n; i++) if (păstrez v[i]) v[k++] = v[i]; n = k;`.",
+            "Inserarea după fiecare element cu o proprietate: parcurgi de la dreapta la stânga (vezi exemplul `dublu`)."
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Verifică mereu că tabloul are loc pentru elementele inserate: dacă n<50 și poți dubla fiecare element, declari cel puțin 100 de elemente."
+        }
+      ]
+    },
+    {
+      "title": "Rearanjări fără sortare",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cerințe ca „mută toate valorile egale cu x la început”, „negativele înaintea pozitivelor” sau „nulele la sfârșit” nu cer sortare. Ții un indice `k` = locul unde trebuie pus următorul element „bun” și interschimbi."
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "void sub(int n, int v[], int x)\n{\n    int k = 0;                       // primele k pozitii contin deja x\n    for (int i = 0; i < n; i++)\n        if (v[i] == x)\n        {\n            int aux = v[i]; v[i] = v[k]; v[k] = aux;\n            k++;\n        }\n}"
+        },
+        {
+          "type": "example",
+          "sessionId": "2013-sesiunea-speciala",
+          "variant2009": null,
+          "subiect": "III",
+          "item": "3",
+          "statement": "Subprogramul sub primește n (2<n<50), un tablou v cu n numere naturale și un număr x care apare în tablou. Rearanjează tabloul astfel încât toate valorile egale cu x să fie pe primele poziții, iar celelalte după ele. Exemplu: n=9, v=(2,1,0,1,7,0,1,4,5), x=1 → o soluție posibilă (1,1,1,2,0,7,0,4,5).",
+          "solution": "1. Antet: `void sub(int n, int v[], int x)` — n nu se schimbă, deci nu are nevoie de `&`; tabloul se modifică direct.\n\n2. Ții `k` = numărul de valori x deja aduse în față (inițial 0). Parcurgi tabloul; când `v[i] == x`, interschimbi `v[i]` cu `v[k]` și crești `k`. Pozițiile 0..k-1 conțin mereu doar x.\n\n3. Pe exemplu obții (1,1,1,2,7,0,0,4,5). Enunțul spune „o soluție posibilă”, deci ordinea celorlalte valori nu contează. Baremul dă 5p. pentru plasarea valorilor (doar 3p. dacă e corectă doar plasarea lui x sau doar a celorlalte) și câte 1p. pentru antet, fiecare parametru și accesul la elemente."
+        }
+      ]
+    },
+    {
+      "title": "Sortarea",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "La examen ți se poate cere să ordonezi un tablou mic (o secvență la II.3, un tablou de structuri, o coloană dintr-o matrice) sau să urmărești ce face o secvență de sortare. Baremul dă puncte pentru „algoritm de ordonare principial corect” și pentru „criteriu de ordonare”, deci orice metodă corectă e bună. Învață una pe care o scrii fără greșeli."
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "// 1. Metoda interschimbarii (cea mai scurta, O(n^2))\nfor (i = 0; i < n - 1; i++)\n    for (j = i + 1; j < n; j++)\n        if (v[i] > v[j])          // '<' pentru descrescator\n        { aux = v[i]; v[i] = v[j]; v[j] = aux; }\n\n// 2. Metoda bulelor\nint sortat;\ndo {\n    sortat = 1;\n    for (i = 0; i < n - 1; i++)\n        if (v[i] > v[i + 1])\n        { aux = v[i]; v[i] = v[i + 1]; v[i + 1] = aux; sortat = 0; }\n} while (!sortat);\n\n// 3. Selectia minimului\nfor (i = 0; i < n - 1; i++)\n{\n    pmin = i;\n    for (j = i + 1; j < n; j++)\n        if (v[j] < v[pmin]) pmin = j;\n    aux = v[i]; v[i] = v[pmin]; v[pmin] = aux;\n}\n\n// 4. Insertia\nfor (i = 1; i < n; i++)\n{\n    x = v[i]; j = i - 1;\n    while (j >= 0 && v[j] > x) { v[j + 1] = v[j]; j--; }\n    v[j + 1] = x;\n}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Metodă",
+            "Complexitate",
+            "Când o folosești"
+          ],
+          "rows": [
+            [
+              "interschimbare / bule / selecție / inserție",
+              "O(n²)",
+              "tablouri mici (zeci, sute de elemente), secvențe la II.x"
+            ],
+            [
+              "vector de frecvență (sortare prin numărare)",
+              "O(n + valoarea maximă)",
+              "multe numere (până la 10^6) cu valori mici (de exemplu ≤ 1000) — III.3"
+            ],
+            [
+              "interclasare",
+              "O(n + m)",
+              "două șiruri deja ordonate"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "La III.3 („algoritm eficient”), o sortare O(n²) pe 10^6 numere nu primește punctul de eficiență. Dacă valorile sunt mici, folosește vectorul de frecvență."
+        },
+        {
+          "type": "p",
+          "text": "Sortarea doar a unor elemente (de exemplu doar cele pare), cu celelalte rămase pe loc: folosești metoda interschimbării și pui condiția pe ambele elemente: `if (v[i]%2==0 && v[j]%2==0 && v[i]>v[j])`. Exact așa se rezolvă 2020, sesiunea de toamnă, II.3 (pe o coloană de matrice, vezi capitolul Tablouri bidimensionale)."
+        },
+        {
+          "type": "example",
+          "sessionId": "2009-100-de-variante-bac-2009",
+          "variant2009": 40,
+          "subiect": "III",
+          "item": "2",
+          "statement": "Secvența `for(i=1;i<5;i++) for(j=5;j>i;j--) if(v[i]<v[j]) {aux=v[i]; v[i]=v[j]; v[j]=aux;}` se aplică pe v=(2,13,1,5,-4) (indici 1..5). Câte interschimbări se fac? Dați 5 valori pentru care nu se face nicio interschimbare.",
+          "solution": "Secvența ordonează **descrescător** (interschimbă când elementul din stânga e mai mic).\n\n- i=1 (v[1]=2): j=5 (-4) nu; j=4 (5>2) da → v=(5,13,1,2,-4); j=3 (1) nu; j=2 (13>5) da → v=(13,5,1,2,-4).\n- i=2 (v[2]=5): 2, -4, 1 nu sunt mai mari → nicio interschimbare.\n- i=3 (v[3]=1): j=5 nu; j=4 (2>1) da → v=(13,5,2,1,-4).\n- i=4: -4 nu e mai mare decât 1.\n\nRăspuns: **3 interschimbări**. Fără interschimbări: orice tablou ordonat descrescător (nestrict), de exemplu 9 7 5 3 1."
+        }
+      ]
+    },
+    {
+      "title": "Căutarea secvențială și căutarea binară",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Căutarea secvențială verifică elementele unul câte unul: O(n), merge pe orice tablou. Căutarea binară merge **doar pe un tablou ordonat**: compari cu elementul din mijloc și păstrezi doar jumătatea în care poate fi valoarea. Fiecare pas înjumătățește intervalul, deci O(log n): pentru 10^6 elemente, cel mult 20 de pași."
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "// cautare binara: pozitia lui x sau -1 (v ordonat crescator, indici 0..n-1)\nint st = 0, dr = n - 1, poz = -1;\nwhile (st <= dr)\n{\n    int m = (st + dr) / 2;\n    if (v[m] == x) { poz = m; break; }\n    else if (v[m] < x) st = m + 1;\n    else dr = m - 1;\n}\n\n// prima pozitie p cu v[p] >= x (pozitia de inserare a lui x); n daca nu exista\nint p = n;\nst = 0; dr = n - 1;\nwhile (st <= dr)\n{\n    int m = (st + dr) / 2;\n    if (v[m] >= x) { p = m; dr = m - 1; }\n    else st = m + 1;\n}"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Condiția buclei este `st <= dr` (cu `<` ratezi cazul când intervalul are un singur element).",
+            "După comparare muți capătul **dincolo** de m: `st = m + 1` sau `dr = m - 1`. Dacă scrii `st = m`, bucla poate să nu se mai termine.",
+            "Varianta „prima poziție ≥ x” rezolvă „poziția de inserare într-un șir ordonat” și „cel mai mic număr din [a,b]” (2009, variantele 24 și 73)."
+          ]
+        },
+        {
+          "type": "example",
+          "sessionId": "2009-100-de-variante-bac-2009",
+          "variant2009": 60,
+          "subiect": "III",
+          "item": "3",
+          "statement": "Fișierul bac.txt conține pe prima linie 100 de numere naturale ordonate crescător, iar pe a doua linie un număr x. Afișați DA dacă x se află printre cele 100 de numere, altfel NU.",
+          "solution": "Numărul x vine **după** șir, deci trebuie să memorezi șirul într-un tablou. Apoi, pentru că șirul e ordonat, cauți binar (codul de sub exemplu). Pentru exemplul cu 52 se afișează DA. Pentru 2009 nu există barem publicat; o căutare secvențială ar fi și ea corectă, dar căutarea binară arată că ai folosit faptul că șirul e ordonat."
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "int v[100], x, i;\nifstream fin(\"bac.txt\");\nfor (i = 0; i < 100; i++) fin >> v[i];\nfin >> x;\nint st = 0, dr = 99, gasit = 0;\nwhile (st <= dr && !gasit)\n{\n    int m = (st + dr) / 2;\n    if (v[m] == x) gasit = 1;\n    else if (v[m] < x) st = m + 1;\n    else dr = m - 1;\n}\nif (gasit) cout << \"DA\";\nelse cout << \"NU\";"
+        }
+      ]
+    },
+    {
+      "title": "Interclasarea a două șiruri ordonate",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ai două șiruri ordonate crescător și vrei un singur șir ordonat cu toate elementele. Compari primele elemente încă nefolosite din fiecare șir și îl iei pe cel mai mic. Când un șir se termină, copiezi restul celuilalt. Complexitate O(n + m), o singură trecere."
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "i = 0; j = 0; k = 0;\nwhile (i < n && j < m)\n    if (a[i] < b[j]) c[k++] = a[i++];\n    else c[k++] = b[j++];\nwhile (i < n) c[k++] = a[i++];\nwhile (j < m) c[k++] = b[j++];\n// c are k = n + m elemente, ordonate crescator"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Reuniune fără repetări: afișezi/pui un element doar dacă diferă de ultimul pus.",
+            "Intersecție: avansezi în șirul cu elementul mai mic; când `a[i] == b[j]`, ai găsit un element comun și avansezi în ambele.",
+            "Ordine descrescătoare: parcurgi ambele șiruri de la dreapta la stânga și iei de fiecare dată elementul mai mare.",
+            "Interclasarea se poate face și direct din fișier, ținând doar elementul curent din fiecare șir, dacă cele două șiruri sunt în fișiere diferite."
+          ]
+        },
+        {
+          "type": "example",
+          "sessionId": "2017-simulare-clasa-a-xii-a",
+          "variant2009": null,
+          "subiect": "III",
+          "item": "4",
+          "statement": "Fișierul bac.in conține m și n (din [2,10^4]), apoi două șiruri de m, respectiv n numere ordonate strict crescător. Afișați în ordine strict descrescătoare numerele pare care apar în cel puțin unul dintre șiruri, sau nu exista. Algoritm eficient ca timp.",
+          "solution": "Baremul sugerează exact interclasarea: memorezi șirurile în două tablouri și le parcurgi simultan **de la dreapta la stânga**, alegând de fiecare dată elementul mai mare. Afișezi doar elementele pare diferite de ultimul afișat (un număr poate fi în ambele șiruri). `ultim` rămâne -1 dacă nu s-a afișat nimic, deci tratează și cazul nu exista (1p. separat în barem).\n\nPe exemplu (1 4 8 9 10 și 2 4 10 12 15 18) se afișează 18 12 10 8 4 2. Algoritmul e liniar (O(m+n)), deci primește punctul de eficiență. Codul este sub exemplu."
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "int a[10001], b[10001];          // globale\n...\nifstream fin(\"bac.in\");\nint m, n, i, j, x, ultim = -1;\nfin >> m >> n;\nfor (i = 0; i < m; i++) fin >> a[i];\nfor (j = 0; j < n; j++) fin >> b[j];\ni = m - 1; j = n - 1;\nwhile (i >= 0 || j >= 0)\n{\n    if (j < 0 || (i >= 0 && a[i] > b[j])) x = a[i--];\n    else x = b[j--];\n    if (x % 2 == 0 && x != ultim)\n    {\n        cout << x << ' ';\n        ultim = x;\n    }\n}\nif (ultim == -1) cout << \"nu exista\";"
+        }
+      ]
+    },
+    {
+      "title": "Vectorul de frecvență",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Când valorile sunt numere naturale mici (de exemplu din [0,1000]), folosești un tablou `fr` în care `fr[x]` = de câte ori a apărut valoarea x. Indicele este valoarea, iar elementul este numărul de apariții. Citești o singură dată datele, fără să le memorezi, apoi parcurgi `fr`. Este tehnica cea mai folosită la III.3; aplicarea ei pe problemele cu fișiere este explicată în capitolul Fișiere text și algoritmi eficienți."
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "int fr[1001];                  // global, deci plin de 0\n...\nwhile (fin >> x) fr[x]++;      // O(n)\n\n// valorile in ordine crescatoare, fiecare de cate ori apare (sortare prin numarare)\nfor (v = 0; v <= 1000; v++)\n    for (k = 1; k <= fr[v]; k++) cout << v << ' ';\n\n// valorile distincte, o singura data\nfor (v = 0; v <= 1000; v++)\n    if (fr[v] > 0) cout << v << ' ';\n\n// valoarea care apare de cele mai multe ori (cea mai mica, la egalitate)\nint vmax = 0;\nfor (v = 1; v <= 1000; v++)\n    if (fr[v] > fr[vmax]) vmax = v;"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Cerință",
+            "Ce faci cu fr"
+          ],
+          "rows": [
+            [
+              "afișare crescătoare / descrescătoare",
+              "parcurgi indicii crescător / descrescător, afișezi fiecare valoare de `fr[v]` ori"
+            ],
+            [
+              "valori distincte, câte valori distincte",
+              "`fr[v] > 0`"
+            ],
+            [
+              "valori care apar o singură dată",
+              "`fr[v] == 1`"
+            ],
+            [
+              "valori din interval care lipsesc",
+              "`fr[v] == 0`"
+            ],
+            [
+              "se poate rearanja ca palindrom",
+              "cel mult o valoare are `fr[v]` impar"
+            ],
+            [
+              "perechi de valori egale între două șiruri",
+              "doi vectori `fa`, `fb`; suma de `min(fa[v], fb[v])`"
+            ],
+            [
+              "frecvența cifrelor unui număr",
+              "`fr[n % 10]++` într-o buclă pe cifre; tablou de 10 elemente"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Vectorul de frecvență merge doar dacă valorile încap ca indici (cel mult câteva milioane). Pentru valori până la 10^9 nu îl poți folosi direct. Dacă valorile pot fi negative, adaugi o constantă: `fr[x + 1000]++`."
+        },
+        {
+          "type": "example",
+          "sessionId": "2019-sesiunea-de-toamna",
+          "variant2009": null,
+          "subiect": "III",
+          "item": "3",
+          "statement": "Fișierul bac.txt conține cel mult 10^6 numere din [0,10^3]. Afișați termenii astfel încât toți cei impari să fie înaintea celor pari, iar fiecare dintre cele două grupe să fie în ordine crescătoare. Exemplu: 12 2 3 1 2 5 → 1 3 5 2 2 12.",
+          "solution": "Soluția din barem: un vector de frecvență actualizat la citire, parcurs apoi de două ori — întâi indicii impari, apoi cei pari — afișând fiecare valoare i de `fr[i]` ori (codul de sub exemplu).\n\nEficiență (pentru 2p. la a): o singură parcurgere a fișierului, O(n); parcurgerea lui `fr` are lungime constantă (1001), deci nu depinde de n. Memoria nu depinde de numărul de termeni."
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "#include <fstream>\n#include <iostream>\nusing namespace std;\nint fr[1001];                         // global: initial 0\nint main()\n{\n    ifstream fin(\"bac.txt\");\n    int x, i, k;\n    while (fin >> x) fr[x]++;\n    for (i = 1; i <= 1000; i += 2)    // intai impare\n        for (k = 1; k <= fr[i]; k++) cout << i << ' ';\n    for (i = 0; i <= 1000; i += 2)    // apoi pare\n        for (k = 1; k <= fr[i]; k++) cout << i << ' ';\n    return 0;\n}"
+        }
+      ]
+    },
+    {
+      "title": "Sume parțiale (prefix)",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Dacă trebuie să afli de multe ori suma unei secvențe `v[i..j]`, calculezi o dată `s[k] = v[1] + … + v[k]`. Atunci suma de la i la j este `s[j] - s[i-1]`, calculată în O(1)."
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "s[0] = 0;\nfor (k = 1; k <= n; k++)\n    s[k] = s[k - 1] + v[k];\n// suma v[i] + ... + v[j]:\nsuma = s[j] - s[i - 1];"
+        },
+        {
+          "type": "p",
+          "text": "Tot pe ideea de sumă parțială se bazează „fereastra glisantă”: suma a k elemente consecutive se actualizează adunând elementul care intră și scăzând elementul care iese (de exemplu 2009, varianta 21: secvența de k elemente cu media maximă)."
+        }
+      ]
+    },
+    {
+      "title": "Secvențe de elemente consecutive",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "O **secvență** înseamnă elemente aflate pe poziții consecutive (spre deosebire de subșir, unde pozițiile pot fi oricare, dar în ordine). Cerințele tipice: lungimea maximă a unei secvențe cu o proprietate, câte secvențe au lungimea maximă, unde începe/se termină. Se rezolvă într-o singură parcurgere, cu o lungime curentă și o lungime maximă."
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "// cea mai lunga secventa de numere pare si cate secvente au lungimea maxima\nlc = 0; lmax = 0; nrmax = 0;\nfor (i = 0; i < n; i++)\n{\n    if (v[i] % 2 == 0) lc++;      // secventa curenta continua\n    else lc = 0;                  // secventa curenta se rupe\n    if (lc > lmax) { lmax = lc; nrmax = 1; }\n    else if (lc == lmax && lc > 0) nrmax++;\n}"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Pentru proprietăți care leagă elemente vecine (crescătoare, egale, aceeași paritate) compari `v[i]` cu `v[i-1]` și ții minte doar elementul anterior. Nu e nevoie de tablou: poți citi direct din fișier.",
+            "Dacă trebuie afișată secvența, memorezi și poziția de început (`inceput = i - lc + 1` când găsești un nou maxim).",
+            "Atenție la `nrmax`: o secvență de lungime maximă se numără o singură dată, în momentul în care lungimea curentă atinge maximul."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Divide et impera pe tablouri",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "În Subiectul I apare des o funcție recursivă care împarte intervalul `[s,d]` în două jumătăți, rezolvă fiecare jumătate și combină rezultatele (adunare, maxim). Cazul de bază este un singur element (`s == d`). Trebuie să știi să urmărești apelurile și să înțelegi ce calculează funcția în total."
+        },
+        {
+          "type": "code",
+          "lang": "cpp",
+          "code": "int suma(int v[], int s, int d)\n{\n    if (s == d) return v[s];\n    int m = (s + d) / 2;\n    return suma(v, s, m) + suma(v, m + 1, d);\n}"
+        },
+        {
+          "type": "p",
+          "text": "Trucul pentru grilă: nu urmări toate apelurile. Observă că fiecare element ajunge exact o dată în cazul de bază, deci funcția aplică „cazul de bază” pe fiecare element și adună rezultatele."
+        },
+        {
+          "type": "example",
+          "sessionId": "2026-model",
+          "variant2009": null,
+          "subiect": "I",
+          "item": "2",
+          "statement": "`int f(int s,int d,int v[]) { if(s==d) if(v[d]==2*d) return 1; else return 0; else return f(s,(s+d)/2,v)+f(1+(s+d)/2,d,v); }`. Pentru x=(2,0,2,6,8), cu indici 0..4, cât este f(0,4,x)? a. 1, b. 2, c. 4, d. 5.",
+          "solution": "Funcția împarte intervalul în două până ajunge la un singur element și adună rezultatele. Pentru un element de pe poziția d întoarce 1 dacă `v[d] == 2*d`. Deci f(0,4,x) numără pozițiile i cu v[i] = 2·i.\n\n- i=0: 2 ≠ 0; i=1: 0 ≠ 2; i=2: 2 ≠ 4; i=3: 6 = 6 ✓; i=4: 8 = 8 ✓.\n\nRezultat 2, răspuns **b**. (Varianta din 2022, simulare, I.2 era aceeași funcție cu condiția `v[i]==i`.)"
+        },
+        {
+          "type": "p",
+          "text": "Pentru recursivitate în general vezi capitolul Recursivitate."
+        }
+      ]
+    }
+  ],
+  "checklist": [
+    "Știu să declar, să citesc și să afișez un tablou, cu indici de la 0 sau de la 1.",
+    "Știu să găsesc maximul/minimul și prima sau ultima poziție pe care apare.",
+    "Știu să scriu un subprogram cu parametru tablou și să transmit n prin referință când se schimbă.",
+    "Știu să inserez și să șterg un element pe o poziție, deplasând în sensul corect.",
+    "Știu să fac o permutare circulară spre stânga și spre dreapta.",
+    "Știu să scriu fără greșeli cel puțin o metodă de sortare și să urmăresc o secvență de sortare dată.",
+    "Știu căutarea binară și știu că merge doar pe un tablou ordonat.",
+    "Știu să interclasez două șiruri ordonate și să adaptez metoda pentru reuniune, intersecție sau ordine descrescătoare.",
+    "Știu să construiesc și să folosesc un vector de frecvență (sortare prin numărare, valori distincte, valori lipsă).",
+    "Știu să determin într-o singură parcurgere cea mai lungă secvență cu o proprietate și câte secvențe au lungimea maximă.",
+    "Știu să urmăresc o funcție divide et impera pe un tablou și să spun ce calculează."
+  ],
+  "mistakes": [
+    "Declari `int v[100]` și folosești indici de la 1 la 100: `v[100]` nu există. Declară cu un element în plus.",
+    "Inițializezi maximul cu 0 deși pot exista valori negative, sau minimul cu 0. Pornește de la primul element.",
+    "La inserare deplasezi de la stânga la dreapta și copiezi același element peste tot. La inserare mergi de la sfârșit spre poziție.",
+    "Ștergi un element și apoi crești indicele: elementul venit pe poziția curentă nu mai e verificat.",
+    "Uiți `&` la n într-un subprogram care inserează sau șterge: apelantul rămâne cu vechiul n.",
+    "Folosești căutarea binară pe un șir neordonat sau scrii `while (st < dr)` și ratezi ultimul element.",
+    "Declari vectorul de frecvență local fără inițializare: conține valori întâmplătoare. Declară-l global sau `= {0}`.",
+    "La secvențe uiți să compari lungimea curentă cu maximul și după ultimul element (dacă actualizezi maximul doar când secvența se rupe)."
+  ],
+  "examTips": [
+    "Baremul punctează separat „algoritm de bază” (parcurgere, maxim, numărare, inserare) și „elemente suport” (valorile corecte prelucrate). Chiar dacă nu rezolvi complet, scrie corect schema de bază.",
+    "La III.3 punctul de eficiență se dă doar pentru un algoritm liniar care folosește memoria eficient. Sortarea O(n²) a 10^6 numere nu îl primește; vectorul de frecvență sau o singură parcurgere da.",
+    "La III.3 a, descrierea în limbaj natural trebuie să spună ce memorezi (de exemplu „fr[x] = numărul de apariții ale lui x”) și de ce e eficient (o singură parcurgere, memorie care nu depinde de numărul de termeni).",
+    "La un subprogram, antetul valorează 2–3p.: respectă numele, ordinea și tipul parametrilor din enunț.",
+    "La grila cu divide et impera nu urmări toate apelurile: află ce face cazul de bază pentru un element și aplică-l pe fiecare element.",
+    "Orice metodă corectă de sortare e acceptată; scrie-o pe cea pe care o știi sigur (metoda interschimbării are doar două `for`-uri)."
+  ]
+}

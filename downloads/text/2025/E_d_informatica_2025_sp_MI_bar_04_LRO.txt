@@ -1,0 +1,200 @@
+                                          Ministerul Educației și Cercetării
+                                Centrul Național pentru Curriculum și Evaluare
+
+                                Examenul național de bacalaureat 2025
+                                                    Proba E. d)
+                                                    Informatică
+
+                                             BAREM DE EVALUARE ȘI DE NOTARE
+                                           (comun pentru limbajele C/C++ și Pascal)
+
+                                                                                                                                    Varianta 4
+
+Filieră teoretică, profil real, specializare matematică-informatică / matematică-informatică intensiv informatică
+Filieră vocațională, profil militar, specializare matematică-informatică
+
+• Se punctează orice modalitate de rezolvare corectă a cerinţelor.
+• Nu se acordă punctaje intermediare, altele decât cele precizate explicit în barem. Nu se
+acordă fracţiuni de punct.
+
+• Se acordă zece puncte din oficiu. Nota finală se calculează prin împărțirea la zece a
+punctajului total acordat pentru lucrare.
+
+• Utilizarea unui tip de date care depăşeşte domeniul de valori precizat în enunţ (de exemplu
+tipuri întregi cu semn pentru memorarea numerelor naturale, dimensiune a tablourilor) este
+acceptată din punctul de vedere al corectitudinii programului, dacă acest lucru nu afectează
+funcționarea sa.
+
+SUBIECTUL I                                                                     (20 de puncte)
+ 1a 2d 3c 4b 5b
+                                                     5x4p.
+
+SUBIECTUL al II - lea                                                           (40 de puncte)
+ 1. a. Răspuns corect: NU 2 5
+                                                     6p. Se acordă câte 2p. pentru fiecare valoare afișată
+     b. Pentru răspuns corect                              (mesaj, respectiv cele două numere) conform cerinței.
+
+     c. Pentru program corect                        6p. Se acordă câte 3p. pentru fiecare dintre cele două valori
+     -declarare a variabilelor                             conform cerinței (orice număr de două cifre, cu suma
+     -citire a datelor                                     cifrelor egală cu 9 sau cu 18) sau numai câte 2p. pentru
+     -afișare a datelor                                    fiecare dintre cele două valori care conduc la afișarea
+     -instrucțiune de decizie                              datelor cerute, dar nu aparțin intervalului indicat.
+     -instrucțiuni repetitive (*)
+     -atribuiri                                      10p. (*) Se acordă numai 2p. dacă doar una                    dintre
+     -corectitudine globală a programului1)           1p. instrucțiunile repetitive este conform cerinței.
+     d. Pentru algoritm pseudocod corect              1p.
+     -utilizare a unei structuri repetitive cu test   1p.
+     final (*)                                        2p.
+     -aspecte specifice ale secvenței obținute        3p.
+     prin înlocuire, conform cerinței (**)
+     -algoritm complet, corectitudine globală a      1p.
+     algoritmului1)
+                                                     1p.
+ 2. Pentru rezolvare corectă
+                                                     6p. (*) Se acordă punctajul chiar dacă algoritmul obținut
+ 3. Răspuns corect                                         nu este echivalent cu cel dat.
+     -definire a structurii cerute (*)
+     -definire a variabilei conform cerinței         2p. Se punctează orice formă de structură repetitivă
+     -corectitudine globală a secvenței1)                 conform cerinței (repetă...până când, repetă... cât
+
+                                                     3p. timp, execută...cât timp, do...while etc.).
+                                                          (**) Se acordă numai 2p. dacă doar un aspect
+
+                                                     1p. (expresie logică pentru test final, algoritm echivalent
+                                                          pentru cazul inițial în care x<10 și y<10) este conform
+                                                          cerinței.
+
+                                                     6p. Se acordă câte 3p. pentru fiecare dintre cele două
+                                                           valori conform cerinței.
+
+                                                            f(3,9)=3
+
+                                                            f(1,1000)=25
+
+                                                     6p. (*) Se acordă câte 1p. pentru fiecare aspect (definire
+                                                     4p. de bază a unei structuri/înregistrări, etichetă, câmp de
+                                                     1p. tip simplu - greutate, câmp de tip structurat - metal)
+
+                                                     1p. conform cerinței.
+                                                          Se punctează câmpul de tip structurat, conform
+                                                          cerinței, atât dacă structura/înregistrarea
+                                                          corespunzătoare este definită înainte de
+                                                          structura/înregistrarea cerută, cât și dacă este definită
+                                                          în cadrul structurii/înregistrării cerute.
+
+Probă scrisă la informatică                                                                                        Varianta 4
+
+Filieră teoretică, profil real, specializare matematică-informatică / matematică-informatică intensiv informatică
+
+Filieră vocațională, profil militar, specializare matematică-informatică
+
+Barem de evaluare și de notare
+
+                                                     Pagina 1 din 2
+                                         Ministerul Educației și Cercetării
+                                Centrul Național pentru Curriculum și Evaluare
+
+SUBIECTUL al III - lea                                                                         (30 de puncte)
+
+1. Pentru subprogram corect                    10p. (*) Se acordă câte 1p. pentru fiecare aspect al
+
+-antet al subprogramului (*)                   2p. antetului (structură, parametri de intrare) conform
+
+-determinare a valorilor cerute (**)           6p. cerinței.
+
+-afișare a datelor și tratare a cazului nu          (**) Se acordă câte 1p. pentru fiecare aspect
+
+exista conform cerinței                        1p. (identificare a ariei unei parcele/a unui divizor al ariei
+
+-declarare a tuturor variabilelor locale,           totale, identificare a numărului de parcele
+
+corectitudine globală a subprogramului1) 1p. corespunzător ariei identificate, număr par de parcele,
+
+                                                    număr de parcele mai mic decât aria unei parcele,
+
+                                                    identificare a unei perechi corespunzătoare număr de
+
+                                                    parcele-arie a unei parcele, perechi suport număr de
+
+                                                    parcele-arie a unei parcele identificate) conform
+
+                                                    cerinței.
+
+2. Pentru program corect                       10p. (*) Se acordă câte 1p. pentru fiecare aspect (algoritm
+
+-declarare a unei variabile care să                 de bază pentru determinarea unei valori minime, valori
+
+memoreze un tablou bidimensional,                   suport verificate pentru determinarea minimului,
+
+conform cerinței                               1p. identificare coloană suport a minimului, identificare
+
+-citire a datelor, conform cerinței            1p. element aflat pe ultima linie și ultima coloană,
+
+-modificare a tabloului conform cerinței            elemente suport înlocuite/nemodificate, modificare în
+
+(*)                                            6p. memorie) conform cerinței.
+
+-afişare a datelor, conform cerinței           1p.
+
+-declarare a variabilelor simple,
+
+corectitudine globală a programului1)          1p.
+
+3. a. Pentru răspuns corect                    2p. (*) Se acordă punctajul chiar dacă algoritmul ales nu
+
+-descriere coerentă a algoritmului (*)         1p. este eficient.
+
+-justificare a elementelor de eficiență,            (**) Se acordă numai 3p. dacă algoritmul parcurge
+
+conform cerinței                               1p. pașii necesari rezolvării, dar cu detalii care conduc la
+
+b. Pentru program corect                       8p. o rezolvare parţială.
+
+-operații cu fișiere: declarare, pregătire în       (***) Se acordă punctajul numai pentru un algoritm
+
+vederea citirii, citire din fișier, conform         liniar, care utilizează eficient memoria.
+
+cerinței                                       1p. O soluţie posibilă citește primele două valori din fișier
+
+-determinare a valorilor cerute (*),(**)       5p. (minZ și minP), apoi, pe măsura citirii stocurilor zilnice,
+
+-utilizare a unui algoritm eficient (***)      1p. se incrementează numărul zilei curente (ziCrt), iar
+
+-declarare a variabilelor, afișare a                dacă stocul curent citit (x) corespunde unei zile
+
+datelor, tratare a cazului nu exista,               validate (x≥minZ), se actualizează următoarele date
+
+corectitudine globală a programului1)          1p. corespunzătoare perioadei curente:
+
+                                                    - prima zi (prima=ziCrt) - doar dacă stocul total al
+
+                                                    acestei perioade este nul (dacă stocCrt=0);
+
+                                                    - ultima zi (ultima=ziCrt);
+
+                                                    - stocul total (stocCrt=stocCrt+x);
+
+                                                    Dacă ziua nu este validată (x<minZ) sau dacă s-a
+
+                                                    încheiat citirea, se afișează tripletul cerut (prima,
+
+                                                    ultima și stocCrt), dacă stocul total determinat
+
+                                                    corespunde unei perioade validate (stocCrt≥minP și
+
+                                                    ultima-prima≥1), apoi se reinițializează aceste trei
+
+                                                    valori cu 0.
+
+1) Corectitudinea globală vizează structura, sintaxa, alte aspecte neprecizate în barem.
+
+Probă scrisă la informatică                                                                                        Varianta 4
+
+Filieră teoretică, profil real, specializare matematică-informatică / matematică-informatică intensiv informatică
+
+Filieră vocațională, profil militar, specializare matematică-informatică
+
+Barem de evaluare și de notare
+
+                                               Pagina 2 din 2
+

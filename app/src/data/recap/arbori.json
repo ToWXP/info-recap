@@ -1,0 +1,150 @@
+{
+  "id": "arbori",
+  "summary": "Un arbore este un graf neorientat conex și fără cicluri. La examen apare aproape mereu ca arbore cu rădăcină dat prin vectorul de „tați”: se cer rădăcina, fiii, frații, frunzele, descendenții, nivelurile sau cel mai lung lanț din rădăcină. A doua familie de întrebări: arborele e dat prin muchii și tu alegi rădăcina astfel încât să se îndeplinească o condiție.",
+  "whereInExam": "Unde apare: Subiectul I, itemul 4 sau 5 (grilă, 4p) și/sau Subiectul II.2 (6p, răspuns scris) în fiecare sesiune 2019–2026. În 2010–2018: Subiectul II.1–II.4. În 2009: Subiectul II, în aproape fiecare variantă.",
+  "sections": [
+    {
+      "title": "Arborele ca graf",
+      "blocks": [
+        { "type": "p", "text": "**Arbore** = graf neorientat **conex** și **fără cicluri**. Proprietăți (oricare două dintre ele o implică pe a treia, pentru un graf cu n noduri): conex, fără cicluri, are **n − 1 muchii**." },
+        { "type": "list", "items": [
+          "Între oricare două noduri există un **singur** lanț elementar.",
+          "Dacă elimini o muchie, graful nu mai e conex; dacă adaugi o muchie, apare exact un ciclu (2021, toamna, I.4: răspuns 1).",
+          "Suma gradelor = 2(n − 1). Un arbore cu cel puțin 2 noduri are cel puțin 2 noduri de grad 1.",
+          "Gradul maxim al unui nod este n − 1 (arborele „stea”; 2014, simulare: 20 de noduri → 19).",
+          "**Numărul nodurilor de grad 1:** L = 2 + Σ(d − 2), suma fiind peste nodurile cu gradul d ≥ 3. Fiecare nod de grad 4 „costă” 2 frunze în plus, fiecare nod de grad 3 una. Exemplu (2014, speciala): 6 noduri de grad 1, grade ≤ 4 → 6 = 2 + 2x + … → maxim **2** noduri de grad 4.",
+          "**Pădure** = graf fără cicluri; cu k componente are n − k muchii (detalii în capitolul Grafuri neorientate)."
+        ] }
+      ]
+    },
+    {
+      "title": "Arbore cu rădăcină: termeni",
+      "blocks": [
+        { "type": "p", "text": "Într-un **arbore cu rădăcină** alegi un nod, **rădăcina**, și „atârni” arborele de el. Fiecare alt nod x are un unic lanț elementar până la rădăcină; nodurile de pe acest lanț sunt deasupra lui x." },
+        { "type": "table", "headers": ["Termen (ca în programă)", "Ce înseamnă"], "rows": [
+          ["**ascendent** al lui x", "orice nod de pe lanțul de la x la rădăcină (fără x)"],
+          ["ascendent direct = **părinte** = **tată**", "primul nod de pe lanțul de la x spre rădăcină; rădăcina nu are tată"],
+          ["**descendent** al lui x", "orice nod y pentru care x este ascendent al lui y (tot ce „atârnă” sub x)"],
+          ["descendent direct = **fiu**", "nod al cărui tată este x"],
+          ["**frați**", "noduri care au același tată"],
+          ["nod terminal = **frunză**", "nod fără fii"],
+          ["**nivel**", "lungimea lanțului de la nod la rădăcină; rădăcina este pe nivelul 0"],
+          ["**înălțimea** arborelui", "nivelul maxim = lungimea celui mai lung lanț de la rădăcină la o frunză"]
+        ] },
+        { "type": "note", "text": "Enunțurile din 2021–2026 definesc nivelul explicit: „un nod se află pe nivelul x dacă lanțul elementar … până la rădăcină are lungimea x; pe nivelul 0 se află un singur nod (rădăcina)”. Deci **numărul de niveluri = înălțimea + 1**. Un arbore cu niveluri 0, 1, 2, 3 are 4 niveluri." },
+        { "type": "list", "items": [
+          "Rădăcina nu este frunză dacă are cel puțin un fiu, chiar dacă are gradul 1.",
+          "Suma numerelor de fii ale tuturor nodurilor = n − 1 (fiecare nod, în afară de rădăcină, e fiul cuiva). Exemplu (2019, speciala): pentru 6 noduri, numerele de fii trebuie să aibă suma 5 → `0,0,0,0,2,3`.",
+          "Dacă fiecare nod interior are exact k fii și sunt I noduri interioare: n = k·I + 1."
+        ] }
+      ]
+    },
+    {
+      "title": "Vectorul de „tați”: procedura fixă",
+      "blocks": [
+        { "type": "p", "text": "Vectorul de tați t are n elemente: `t[i]` = tatăl nodului i, iar pentru rădăcină `t[r] = 0`. Indicii încep de la 1. Lucrează **mereu** în aceiași pași:" },
+        { "type": "list", "items": [
+          "Pasul 1. Scrie două rânduri: sus nodurile 1, 2, …, n, jos valorile t[i]. Așa nu încurci poziția cu valoarea.",
+          "Pasul 2. **Rădăcina** = nodul i cu t[i] = 0 (exact unul).",
+          "Pasul 3. **Fiii lui x** = toate pozițiile i pentru care t[i] = x. Scrie lista „x: fii” pentru fiecare valoare care apare în vector. **Numărul de fii ai lui x** = de câte ori apare x în vector.",
+          "Pasul 4. **Frunzele** = nodurile care **nu apar** printre valori. Numărul de frunze = n − (numărul de valori nenule distincte).",
+          "Pasul 5. Desenează pe niveluri: rădăcina sus, fiii ei dedesubt, apoi fiii fiilor.",
+          "**Frații lui x** = celelalte poziții cu aceeași valoare t[x]. **Ascendenții lui x**: x → t[x] → t[t[x]] → … până la 0. **Descendenții lui x**: fiii lui x, fiii lor și așa mai departe (de pe desen)."
+        ] },
+        { "type": "code", "lang": "text", "code": "Vector: (3,0,2,5,2,5,1,5)    (2024 vara, 2025 speciala)\n\nnod:  1 2 3 4 5 6 7 8\nt:    3 0 2 5 2 5 1 5\n\nrădăcina: 2\n2: 3, 5      3: 1      1: 7      5: 4, 6, 8\n\nnivel 0:          2\n                /   \\\nnivel 1:       3     5\n               |   / | \\\nnivel 2:       1  4  6  8\n               |\nnivel 3:       7\n\nfrunze: 4, 6, 7, 8 (nu apar în vector)" },
+        { "type": "note", "text": "Un vector **nu** reprezintă un arbore dacă: are mai multe zerouri sau niciunul, un nod e propriul tată (t[i] = i) sau urcând din tată în tată intri într-un ciclu (de exemplu t[1] = 2 și t[2] = 1, ca în (2,1,0,3), 2014 toamna)." },
+        { "type": "p", "text": "Programul următor face aceiași pași: rădăcina, frunzele (nodurile cu 0 fii), înălțimea și numărul de niveluri." },
+        { "type": "code", "lang": "cpp", "code": "#include <iostream>\nusing namespace std;\n\nint t[101], n;\n\nint nivel(int x)                    // lungimea lanțului de la x la rădăcină\n{\n    int k = 0;\n    while (t[x] != 0) {\n        x = t[x];\n        k++;\n    }\n    return k;\n}\n\nint main()\n{\n    cin >> n;\n    for (int i = 1; i <= n; i++)\n        cin >> t[i];\n    int fii[101] = {0};\n    for (int i = 1; i <= n; i++)\n        if (t[i] != 0) fii[t[i]]++;      // i este fiul lui t[i]\n    for (int i = 1; i <= n; i++)\n        if (t[i] == 0) cout << \"radacina: \" << i << \"\\n\";\n    cout << \"frunze:\";\n    for (int i = 1; i <= n; i++)\n        if (fii[i] == 0) cout << \" \" << i;\n    cout << \"\\n\";\n    int h = 0;\n    for (int i = 1; i <= n; i++)\n        if (nivel(i) > h) h = nivel(i);\n    cout << \"inaltime: \" << h << \", numar de niveluri: \" << h + 1 << \"\\n\";\n    return 0;\n}" },
+        { "type": "example", "sessionId": "2024-sesiunea-de-vara", "variant2009": null, "subiect": "II", "item": "2",
+          "statement": "Un arbore cu 8 noduri are vectorul de tați (3,0,2,5,2,5,1,5). Enumerați, în ordinea parcurgerii, nodurile celui mai lung lanț elementar care are extremitatea inițială în rădăcină. (6p)",
+          "solution": "Rădăcina: t[2] = 0, deci nodul 2.\n\nFiii: 2: 3, 5; 3: 1; 1: 7; 5: 4, 6, 8 (desenul de mai sus).\n\nNiveluri: 7 este singurul nod pe nivelul 3. Urci din 7 până la rădăcină: 7 → t[7] = 1 → t[1] = 3 → t[3] = 2.\n\nÎn ordinea parcurgerii, de la rădăcină: **2, 3, 1, 7** (răspunsul din barem). Atenție la sens: lanțul începe în rădăcină, deci nu scrii 7, 1, 3, 2." },
+        { "type": "example", "sessionId": "2024-simulare-clasa-a-xii-a", "variant2009": null, "subiect": "II", "item": "2",
+          "statement": "Un arbore cu 10 noduri are vectorul de tați (8,1,4,5,0,9,4,5,4,3). Enumerați toate nodurile care au câte un singur fiu. (6p)",
+          "solution": "Numeri de câte ori apare fiecare valoare în vector:\n\n1 apare o dată (poziția 2); 3 o dată (poziția 10); 4 de trei ori (pozițiile 3, 7, 9); 5 de două ori (pozițiile 4, 8); 8 o dată (poziția 1); 9 o dată (poziția 6).\n\nNodurile cu exact un fiu: **1, 3, 8, 9** (barem). Rădăcina 5 are doi fii, deci nu intră; nodurile 2, 6, 7, 10 sunt frunze." }
+      ]
+    },
+    {
+      "title": "Schimbarea rădăcinii",
+      "blocks": [
+        { "type": "p", "text": "Același arbore (aceleași muchii) poate avea orice nod drept rădăcină. Când rădăcina se schimbă, se întorc doar legăturile de pe lanțul dintre rădăcina nouă și cea veche; restul vectorului rămâne la fel." },
+        { "type": "list", "items": [
+          "Vectorul de tați pentru rădăcina nouă r: scrii lanțul r = v0, v1 = t[v0], v2 = t[v1], …, până la rădăcina veche. Pui t[r] = 0 și t[v(i+1)] = v(i) pentru fiecare pereche de pe lanț. Celelalte valori nu se schimbă.",
+          "Exemplu: (3,0,2,5,2,5,1,5) cu rădăcina nouă 7. Lanțul: 7, 1, 3, 2. Devine t[7] = 0, t[1] = 7, t[3] = 1, t[2] = 3, deci vectorul nou este (7,3,1,5,2,5,0,5).",
+          "Dacă arborele e dat prin muchii și rădăcina r: fiii lui r sunt toți vecinii lui r; pentru orice alt nod x, fiii lui x sunt vecinii lui x în afară de tatăl lui."
+        ] },
+        { "type": "table", "headers": ["Cerința (arbore dat prin muchii)", "Regula de lucru"], "rows": [
+          ["număr de fii ai lui F", "grad(F) dacă F e rădăcină, altfel grad(F) − 1"],
+          ["x să aibă k frați", "tatăl F al lui x trebuie să aibă k + 1 fii: F rădăcină cu grad(F) = k + 1, sau F nerădăcină cu grad(F) = k + 2 și rădăcina în afara ramurii lui x"],
+          ["numărul de frunze", "nodurile de grad 1, minus 1 dacă rădăcina însăși are gradul 1"],
+          ["număr minim de niveluri", "rădăcina în **mijlocul** celui mai lung lanț din arbore (unul sau două noduri)"],
+          ["înălțime maximă", "rădăcina la un **capăt** al celui mai lung lanț"],
+          ["x să aibă cât mai puțini descendenți", "elimini mental x; rădăcina trebuie să fie în cea mai mare dintre bucățile rămase"]
+        ] },
+        { "type": "example", "sessionId": "2026-model", "variant2009": null, "subiect": "II", "item": "2",
+          "statement": "Un arbore cu 9 noduri are muchiile [1,2], [2,8], [2,9], [3,6], [4,6], [5,8], [6,8], [7,8]. Scrieți două noduri care pot fi alese drept rădăcină astfel încât nodul 8 să aibă doi frați. (6p)",
+          "solution": "Vecinii lui 8: 2, 5, 6, 7. Tatăl lui 8 va fi unul dintre ei, iar 8 are doi frați dacă tatăl lui are exact 3 fii.\n\nTatăl 2 (vecini 1, 8, 9, grad 3): are 3 fii doar dacă 2 e rădăcina (fiii 1, 8, 9).\nTatăl 6 (vecini 3, 4, 8, grad 3): are 3 fii doar dacă 6 e rădăcina (fiii 3, 4, 8).\nTatăl 5 sau 7 (grad 1): ar avea un singur fiu, deci 8 n-ar avea frați.\n\nRăspuns: **2 și 6** (barem: câte 3p pentru fiecare nod)." },
+        { "type": "example", "sessionId": "2023-sesiunea-de-toamna", "variant2009": null, "subiect": "II", "item": "2",
+          "statement": "Un arbore cu 6 noduri are muchiile [1,2], [2,3], [2,6], [3,4], [3,5]. Scrieți nodurile care pot fi alese drept rădăcină astfel încât arborele să aibă un număr minim de niveluri. (6p)",
+          "solution": "Cel mai lung lanț din arbore: 1, 2, 3, 4 (sau 6, 2, 3, 5), de lungime 3. Mijlocul lui este format din nodurile 2 și 3.\n\nVerificare. Rădăcina 2: nivelul 1 = {1, 3, 6}, nivelul 2 = {4, 5} → 3 niveluri. Rădăcina 3: nivelul 1 = {2, 4, 5}, nivelul 2 = {1, 6} → 3 niveluri. Rădăcina 1: 1; 2; 3, 6; 4, 5 → 4 niveluri, mai mult.\n\nRăspuns: **2, 3**. Se cer **toate** nodurile, deci scrie-le pe amândouă." }
+      ]
+    },
+    {
+      "title": "Arbori definiți printr-o regulă",
+      "blocks": [
+        { "type": "p", "text": "Unele grile nu dau vectorul, ci o regulă. Scrie primele niveluri ca să vezi forma, apoi lucrează cu regula direct." },
+        { "type": "list", "items": [
+          "**Tatăl lui i este [i/2]** (rădăcina 1): fiii lui x sunt 2x și 2x+1. Lanțul dintre a și b: înjumătățești mereu numărul mai mare până ajung egale; numeri pașii. (2017, toamna: 14 și 47 → 8.)",
+          "**Tatăl lui i este [√i]** (2015, vara, 37 de noduri): fiii lui 1 sunt 2, 3; ai lui 2 sunt 4…8; ai lui 3 sunt 9…15; ai lui 4: 16…24; ai lui 5: 25…35; ai lui 6: 36, 37. Nodurile interioare 1…6 → 37 − 6 = **31** frunze.",
+          "**F(i) = numărul de fii, cu o formulă** (2022 speciala, 2026 simulare): folosești că suma fiilor este n − 1 și cauți ce noduri pot fi interioare.",
+          "**Toate nodurile de pe un nivel au același număr de fii și niveluri cu număr diferit de noduri** (2021 vara, 2013, 2014): numărul de noduri de pe un nivel e (nivelul anterior) × (fii); ca să fie diferit, multiplicatorul e cel puțin 2. Nivelurile 1, 2, 4, 8 → minim **8** pe nivelul 3."
+        ] },
+        { "type": "example", "sessionId": "2025-sesiunea-de-toamna", "variant2009": null, "subiect": "I", "item": "5",
+          "statement": "Un arbore cu 50 de noduri are rădăcina 1, iar tatăl oricărui alt nod i este [i/2]. Care este lungimea lanțului elementar dintre nodurile 32 și 23? a. 5; b. 7; c. 9; d. 11.",
+          "solution": "Urci din fiecare nod spre rădăcină:\n32 → 16 → 8 → 4 → 2 → 1\n23 → 11 → 5 → 2 → 1\n\nPrimul nod comun este 2. De la 32 la 2 sunt 4 muchii (32-16-8-4-2), de la 23 la 2 sunt 3 muchii (23-11-5-2).\n\nLungimea: 4 + 3 = **7**, varianta **b**. Nu merge până la 1: lanțul elementar trece o singură dată prin fiecare nod, deci se oprește la primul ascendent comun." },
+        { "type": "example", "sessionId": "2026-simulare", "variant2009": null, "subiect": "I", "item": "5",
+          "statement": "Un arbore cu 7 noduri are rădăcina 3; F(i) = numărul de fii ai lui i este 0 dacă i e frunză, altfel i − 1. Care este numărul maxim de frați ai nodului 1? a. 1; b. 2; c. 3; d. 4.",
+          "solution": "Suma fiilor este n − 1 = 6. Rădăcina 3 e interioară: F(3) = 2. Restul de 4 fii vin din alte noduri interioare, fiecare cu i − 1 fii. Nodul 1 nu poate fi interior (ar avea 0 fii). Variante: nodul 5 (4 fii) sau nodurile 2 și 4 (1 + 3 fii).\n\nCazul {3, 5}: 3 are fiii 5 și încă un nod; 5 are 4 fii. Dacă 1 este fiul lui 5, are 3 frați.\nCazul {3, 2, 4}: cel mai mulți fii îi are 4 (3 fii), deci 1 ar avea cel mult 2 frați.\n\nMaximul: **3**, varianta **c**." }
+      ]
+    },
+    {
+      "title": "Arbore binar (doar în 2009)",
+      "blocks": [
+        { "type": "p", "text": "Arborele binar nu mai apare în subiectele din 2010 încoace; îl întâlnești doar dacă exersezi variantele din 2009." },
+        { "type": "list", "items": [
+          "**Arbore binar**: arbore cu rădăcină în care fiecare nod are cel mult 2 fii (fiul stâng și fiul drept).",
+          "Pe nivelul k sunt cel mult 2^k noduri; un arbore binar de înălțime h are cel mult 2^(h+1) − 1 noduri.",
+          "**Arbore binar complet**: toate nodurile interioare au câte 2 fii și toate frunzele sunt pe ultimul nivel (de exemplu cu 7 noduri: nivelurile au 1, 2, 4 noduri).",
+          "Într-un arbore în care fiecare nod are 0 sau 2 fii: frunze = noduri cu 2 fii + 1."
+        ] }
+      ]
+    }
+  ],
+  "checklist": [
+    "Știu că un arbore e conex, fără cicluri și are n − 1 muchii.",
+    "Știu termenii: rădăcină, tată, fiu, frați, ascendent, descendent, frunză, nivel, înălțime.",
+    "Știu că rădăcina e pe nivelul 0 și că numărul de niveluri = înălțimea + 1.",
+    "Știu să găsesc din vectorul de tați: rădăcina, fiii unui nod, frații, frunzele, ascendenții și descendenții.",
+    "Știu să desenez arborele pe niveluri pornind de la vectorul de tați.",
+    "Știu să găsesc cel mai lung lanț din rădăcină și să-l scriu de la rădăcină spre frunză.",
+    "Știu să scriu vectorul de tați pentru o altă rădăcină (întorc legăturile de pe lanțul dintre rădăcini).",
+    "Știu să aleg rădăcina pentru: număr minim de niveluri, număr dat de frunze, un nod cu k frați.",
+    "Știu să lucrez cu arbori dați prin regulă ([i/2], [√i], formule pentru numărul de fii).",
+    "Știu să verific dacă un vector poate fi vector de tați."
+  ],
+  "mistakes": [
+    "Confunzi poziția din vector cu valoarea: t[i] = x înseamnă „tatăl lui i este x”, nu „tatăl lui x este i”.",
+    "Numeri înălțimea ca număr de niveluri (sau invers); rădăcina este pe nivelul 0.",
+    "Socotești rădăcina frunză pentru că are gradul 1 în graf.",
+    "Scrii un lanț de la frunză spre rădăcină când cerința spune că pornește din rădăcină.",
+    "La „descendenți” scrii doar fiii; descendenții includ și fiii fiilor.",
+    "La schimbarea rădăcinii păstrezi tatăl vechi pentru nodurile de pe lanțul dintre rădăcini.",
+    "La „nodurile care pot fi rădăcină” scrii doar unul când se cer toate sau două; baremul punctează fiecare nod separat."
+  ],
+  "examTips": [
+    "Pentru orice vector de tați, scrie întâi tabelul „nod / t” și lista „x: fii”; durează un minut și elimină aproape toate greșelile.",
+    "La II.2 baremul dă de obicei câte 2p sau 3p pentru fiecare nod corect; un nod greșit nu anulează celelalte, dar un nod în plus poate costa. Scrie exact câte noduri se cer.",
+    "Când se cer „două noduri” sau „trei noduri” dintr-o mulțime mai mare, oricare corecte primesc punctajul (barem: „oricare dintre nodurile 1, 3, 7”).",
+    "La grilele cu rădăcină aleasă, verifică varianta aleasă desenând arborele atârnat de nodul respectiv.",
+    "Dacă enunțul definește nivelul, recitește definiția: răspunsul depinde de faptul că rădăcina e pe nivelul 0."
+  ]
+}
