@@ -1,6 +1,8 @@
 # BAC Informatică Mate-Info: subiecte și recapitulare
 
-Aplicație locală pentru pregătirea examenului de Bacalaureat la Informatică, profilul Mate-Info, limbajul C/C++. Conține subiectele oficiale din 2009–2026 și o recapitulare pe capitole, făcută pornind de la ce s-a cerut în ele.
+Aplicație pentru pregătirea examenului de Bacalaureat la Informatică, profilul Mate-Info, limbajul C/C++. Conține subiectele oficiale din 2009–2026 și o recapitulare pe capitole, făcută pornind de la ce s-a cerut în ele.
+
+**Deschide aplicația: https://towxp.github.io/info-recap/**
 
 ![Pagina Subiecte](docs/subiecte.png)
 
@@ -14,7 +16,7 @@ Aplicație locală pentru pregătirea examenului de Bacalaureat la Informatică,
 
 ![O pagină de recapitulare](docs/recapitulare.png)
 
-## Pornire
+## Pornire pe calculatorul tău
 
 Ai nevoie de [Node.js](https://nodejs.org/) 20.19 sau mai nou (din seria 22, cel puțin 22.12).
 
