@@ -105,6 +105,11 @@ export function baremUrl(sessionId) {
   return doc ? docUrl(doc.path) : null;
 }
 
+// Cheie stabilă pentru un item (folosită în progres, la „Greșelile mele”).
+export function itemKey(it) {
+  return `${it.sessionId}|${it.variant2009 || ''}|${it.subiect}.${it.item}`;
+}
+
 // "Subiectul I.3"
 export function itemLabel(it) {
   if (it.subiect && it.item) return `Subiectul ${it.subiect}.${it.item}`;

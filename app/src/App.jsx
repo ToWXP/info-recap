@@ -5,11 +5,15 @@ import SubiectePage from './pages/SubiectePage.jsx';
 import ViewerPage from './pages/ViewerPage.jsx';
 import RecapPage from './pages/RecapPage.jsx';
 import FrecventaPage from './pages/FrecventaPage.jsx';
+import GreseliPage from './pages/GreseliPage.jsx';
+import PunctajePage from './pages/PunctajePage.jsx';
 
 const NAV = [
   { page: 'subiecte', label: 'Subiecte' },
   { page: 'recapitulare', label: 'Recapitulare' },
   { page: 'frecventa', label: 'Ce apare des' },
+  { page: 'greseli', label: 'Greșelile mele' },
+  { page: 'punctaje', label: 'Punctaje' },
 ];
 
 const TITLES = {
@@ -17,6 +21,8 @@ const TITLES = {
   vezi: 'Subiect și barem',
   recapitulare: 'Recapitulare',
   frecventa: 'Ce apare des',
+  greseli: 'Greșelile mele',
+  punctaje: 'Punctaje',
 };
 
 function ProgressTools() {
@@ -102,6 +108,11 @@ export default function App() {
   const [lastOpened, setLastOpened] = useState(null);
 
   const page = TITLES[route.page] ? route.page : 'subiecte';
+  // „Înapoi” din vizualizator duce la pagina de unde ai venit
+  const cameFrom = useRef({ page: 'subiecte', param: null });
+  useEffect(() => {
+    if (page !== 'vezi') cameFrom.current = { page, param: route.param };
+  }, [page, route.param]);
   const activeNav = page === 'vezi' ? 'subiecte' : page;
 
   useEffect(() => {
@@ -149,9 +160,11 @@ export default function App() {
             onOpen={setLastOpened}
           />
         )}
-        {page === 'vezi' && <ViewerPage sessionId={route.param} />}
+        {page === 'vezi' && <ViewerPage sessionId={route.param} backHref={href(cameFrom.current.page, cameFrom.current.param)} />}
         {page === 'recapitulare' && <RecapPage chapterId={route.param} />}
         {page === 'frecventa' && <FrecventaPage />}
+        {page === 'greseli' && <GreseliPage />}
+        {page === 'punctaje' && <PunctajePage />}
       </main>
     </div>
   );

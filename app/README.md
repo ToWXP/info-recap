@@ -9,4 +9,4 @@ Unde sunt datele:
 - `src/data/items.json` – itemii din subiecte, etichetați pe capitole (folosiți la „Ce conține”, „A apărut în subiecte” și „Ce apare des”).
 - `src/data/recap/<idCapitol>.json` – recapitularea fiecărui capitol (formatul e în `_sample.json`; fișierele cu `_` la început sunt ignorate).
 
-Progresul (subiecte rezolvate, punctaje, variante 2009, capitole recapitulate, bifele „Verifică-te”) se salvează automat în browser (`localStorage`, cheia `bac-info-progress-v1`). Din meniu îl poți exporta sau importa ca fișier JSON, ca să-l muți pe alt calculator.
+Progresul (subiecte rezolvate, punctaje și data lor, itemii greșiți, variante 2009, capitole recapitulate, bifele „Verifică-te”) se salvează automat în browser (`localStorage`, cheia `bac-info-progress-v1`). Din meniu îl poți exporta sau importa ca fișier JSON, ca să-l muți pe alt calculator.

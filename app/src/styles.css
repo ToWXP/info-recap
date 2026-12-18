@@ -526,7 +526,7 @@ code {
 
 .item-list li {
   display: grid;
-  grid-template-columns: 130px 1fr auto;
+  grid-template-columns: 130px 1fr auto auto;
   gap: 4px 14px;
   padding: 7px 0;
   border-bottom: 1px solid var(--border);
@@ -993,6 +993,159 @@ tbody th {
   color: #b3b9c2;
 }
 
+/* ---------- Greșelile mele ---------- */
+
+.mistake-btn {
+  grid-column: 4;
+  align-self: start;
+  min-width: 92px;
+  min-height: 28px;
+  padding: 2px 10px;
+  border: 1px solid #c9ced6;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mistake-btn:hover,
+.chip-wrong:hover {
+  border-color: var(--danger);
+}
+
+.mistake-btn.is-wrong,
+.chip-wrong[aria-pressed='true'] {
+  background: #fdecec;
+  border-color: var(--danger);
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.mistake-topic {
+  margin: 4px 0 0;
+}
+
+.mistake-status {
+  min-height: 1.4em;
+  margin: 0 0 8px;
+}
+
+.viewer-notes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+}
+
+.viewer-wrong {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---------- Punctaje ---------- */
+
+.stats {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.stats li {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 18px;
+}
+
+.stat-label {
+  font-size: 0.925rem;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.chart {
+  position: relative;
+  margin-top: 8px;
+}
+
+.chart svg {
+  display: block;
+  touch-action: pan-y;
+}
+
+.chart-text {
+  fill: var(--muted);
+  font-size: 12px;
+}
+
+.chart-y {
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-value {
+  fill: var(--text);
+  stroke: var(--card);
+  stroke-width: 4;
+  paint-order: stroke;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.chart-grid {
+  stroke: var(--border);
+}
+
+.chart-ref {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+
+.chart-cross {
+  stroke: #9aa3af;
+}
+
+.chart-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.chart-dot {
+  fill: var(--accent);
+  stroke: var(--card);
+  stroke-width: 2;
+}
+
+.chart-tip {
+  position: absolute;
+  width: 210px;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 12px;
+  background: var(--card);
+  border: 1px solid #c9ced6;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(31, 41, 55, 0.14);
+  font-size: 0.875rem;
+  pointer-events: none;
+}
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 1000px) {
@@ -1148,6 +1301,16 @@ tbody th {
 
   .item-chapters {
     text-align: left;
+  }
+
+  .mistake-btn {
+    grid-column: 1;
+    justify-self: start;
+    min-height: 34px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
   }
 
   .occ-list li {

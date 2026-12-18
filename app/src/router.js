@@ -1,4 +1,4 @@
-// Router minim pe hash: #/subiecte, #/vezi/<id>, #/recapitulare/<id>, #/frecventa
+// Router minim pe hash: #/subiecte, #/vezi/<id>, #/recapitulare/<id>, #/frecventa, #/greseli, #/punctaje
 import { useEffect, useState } from 'react';
 
 function parse() {

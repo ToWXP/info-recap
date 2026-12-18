@@ -13,9 +13,22 @@ export function normalize(raw) {
   const scores = Object.fromEntries(
     Object.entries(obj(r.scores)).filter(([, v]) => typeof v === 'number' && Number.isFinite(v)),
   );
+  // data la care a fost notat fiecare punctaj (lipsește la cele notate înainte de pagina Punctaje)
+  const validDate = (v) => typeof v === 'string' && !Number.isNaN(Date.parse(v));
+  const scoreDates = Object.fromEntries(
+    Object.entries(obj(r.scoreDates)).filter(([k, v]) => k in scores && validDate(v)),
+  );
+  // itemii greșiți: { [itemKey]: { at, fixed } }
+  const mistakes = Object.fromEntries(
+    Object.entries(obj(r.mistakes))
+      .filter(([, v]) => v && typeof v === 'object' && !Array.isArray(v))
+      .map(([k, v]) => [k, { at: validDate(v.at) ? v.at : null, fixed: v.fixed === true }]),
+  );
   return {
     done: bools(r.done),
     scores,
+    scoreDates,
+    mistakes,
     variants2009: bools(r.variants2009),
     chapters: bools(r.chapters),
     checklist: bools(r.checklist),
@@ -77,9 +90,29 @@ export function ProgressProvider({ children }) {
     (sessionId, value) =>
       update((p) => {
         const scores = { ...p.scores };
-        if (value === null || value === '' || Number.isNaN(value)) delete scores[sessionId];
-        else scores[sessionId] = Math.max(0, Math.min(100, value));
-        return { ...p, scores };
+        const scoreDates = { ...p.scoreDates };
+        if (value === null || value === '' || Number.isNaN(value)) {
+          delete scores[sessionId];
+          delete scoreDates[sessionId];
+        } else {
+          const v = Math.max(0, Math.min(100, value));
+          if (scores[sessionId] === v) return p;
+          scores[sessionId] = v;
+          scoreDates[sessionId] = new Date().toISOString();
+        }
+        return { ...p, scores, scoreDates };
+      }),
+    [update],
+  );
+
+  // state: 'todo' (de refăcut), 'fixed' (refăcut corect) sau null (scos din listă)
+  const setMistake = useCallback(
+    (key, state) =>
+      update((p) => {
+        const mistakes = { ...p.mistakes };
+        if (!state) delete mistakes[key];
+        else mistakes[key] = { at: new Date().toISOString(), fixed: state === 'fixed' };
+        return { ...p, mistakes };
       }),
     [update],
   );
@@ -87,7 +120,7 @@ export function ProgressProvider({ children }) {
   const replaceAll = useCallback((raw) => update(() => raw), [update]);
 
   return (
-    <ProgressContext.Provider value={{ progress, toggle, setScore, replaceAll }}>
+    <ProgressContext.Provider value={{ progress, toggle, setScore, setMistake, replaceAll }}>
       {children}
     </ProgressContext.Provider>
   );

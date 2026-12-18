@@ -12,6 +12,8 @@ Aplicație pentru pregătirea examenului de Bacalaureat la Informatică, profilu
 - **Subiect + barem**: le deschizi unul lângă altul. Pentru 2009 nu există bareme.
 - **Recapitulare**: 16 capitole cu explicații, cod C++, exemple din subiecte reale, greșeli frecvente, sfaturi și o listă „Verifică-te”.
 - **Ce apare des**: câți itemi a avut fiecare capitol, pe ani (2.636 de itemi etichetați).
+- **Greșelile mele**: marchezi itemii greșiți, îi filtrezi pe capitole și îi refaci mai târziu.
+- **Punctaje**: un grafic cu punctajele tale, ca să vezi cum evoluezi.
 - **Progres**: se salvează în browser și se poate exporta sau importa ca fișier JSON.
 
 ![O pagină de recapitulare](screenshots/recapitulare.png)

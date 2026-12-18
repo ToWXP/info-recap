@@ -6,6 +6,7 @@ import {
   chapterById,
   docUrl,
   getDoc,
+  itemKey,
   itemLabel,
   plural,
   YEAR_2009_ID,
@@ -46,14 +47,34 @@ export function ChapterLinks({ ids }) {
   ));
 }
 
+// Niciuna → de refăcut → scoasă. Dacă era refăcută, o apăsare o pune înapoi la „De refăcut”.
+function MistakeButton({ item }) {
+  const { progress, setMistake } = useProgress();
+  const key = itemKey(item);
+  const m = progress.mistakes[key];
+  const wrong = !!m && !m.fixed;
+  return (
+    <button
+      type="button"
+      className={`mistake-btn ${wrong ? 'is-wrong' : ''}`}
+      aria-pressed={wrong}
+      aria-label={`${itemLabel(item)}: am greșit`}
+      title={m?.fixed ? 'L-ai refăcut corect. Apasă dacă ai greșit din nou.' : undefined}
+      onClick={() => setMistake(key, wrong ? null : 'todo')}
+    >
+      {wrong ? '✗ Greșit' : m ? '✓ Refăcut' : 'Am greșit'}
+    </button>
+  );
+}
+
 function SessionItems({ session, list }) {
   return (
     <div className="row-contents">
       {session.yearSummary && <p className="muted">{session.yearSummary}</p>}
       {list.length > 0 && (
         <ul className="item-list">
-          {list.map((it, i) => (
-            <li key={i}>
+          {list.map((it) => (
+            <li key={itemKey(it)}>
               <span className="item-label">{itemLabel(it)}</span>
               <span className="item-topic">
                 <Text>{it.topic}</Text>
@@ -63,6 +84,7 @@ function SessionItems({ session, list }) {
                   <ChapterLinks ids={it.chapters} />
                 </span>
               )}
+              <MistakeButton item={it} />
             </li>
           ))}
         </ul>
@@ -71,7 +93,7 @@ function SessionItems({ session, list }) {
   );
 }
 
-function ScoreInput({ sessionId }) {
+export function ScoreInput({ sessionId }) {
   const { progress, setScore } = useProgress();
   const saved = progress.scores[sessionId];
   const [value, setValue] = useState(saved == null ? '' : String(saved));

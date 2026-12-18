@@ -23,7 +23,8 @@ Run: `cd E:\bac-info\app && npm run dev` (or `npm run build`). Details in `app/R
 - `app/src/data/chapters.json`: 16 fixed chapter ids.
 - `app/src/data/items.json`: 2,636 tagged items.
 - `app/src/data/recap/<chapterId>.json`: chapter recaps (Format B). They are loaded by glob, and files starting with `_` are ignored (`_sample.json` = format reference).
-- `app/src/`: `App.jsx`, `router.js` (hash routes), `progress.jsx` (localStorage `bac-info-progress-v1`, export/import), `content.js`, `Text.jsx` (inline `code`/**bold** only), `pages/{Subiecte,Viewer,Recap,Frecventa}Page.jsx`.
+- `app/src/`: `App.jsx`, `router.js` (hash routes), `progress.jsx` (localStorage `bac-info-progress-v1`, export/import), `content.js`, `Text.jsx` (inline `code`/**bold** only), `pages/{Subiecte,Viewer,Recap,Frecventa,Greseli,Punctaje}Page.jsx`.
+  - Progress also holds `scoreDates` (ISO date per score; missing for old scores) and `mistakes` (`{[itemKey]: {at, fixed}}`, key from `itemKey()` in `content.js`). `normalize()` drops unknown fields, so add any new field there. Changing `sessionId`/`subiect`/`item` in items.json orphans saved mistakes.
 - `docs/`: build output, published by GitHub Pages from `main`. `npm run build` empties and regenerates it; never edit it or store anything there. The live site changes only after build + commit + push. Root `index.html` just redirects to `docs/`.
 - `screenshots/`: images used by `README.md`.
 - C++ compiler for checking code snippets: `C:\msys64\ucrt64\bin\g++.exe -std=c++17`.
@@ -32,6 +33,7 @@ Run: `cd E:\bac-info\app && npm run dev` (or `npm run build`). Details in `app/R
 Everything planned is done:
 - Download (174 PDFs), text extraction, tagging of every item 2009–2026.
 - The React app: Subiecte, the viewer, Recapitulare, Ce apare des, progress export/import. Builds cleanly.
+- Greșelile mele (marked from "Ce conține" or from the viewer) and Punctaje (score chart), added 2026-12-18.
 - All 16 recap chapters, passing the format check.
   - `tablouri-1d`, `tablouri-2d`, `siruri-caractere`, `subprograme`, `recursivitate`, `backtracking` were reviewed on 2026-12-18: snippets run on tests, examples compared with the subject and the barem (2009 has no barem).
 - Visual check in headless Chrome at 1400px and 390px: all chapters, Subiecte, viewer, Ce apare des. No horizontal overflow, no JS errors, checkboxes persist after reload. `"lang": "text"` blocks display fine.
