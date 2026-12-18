@@ -6,5 +6,6 @@ export default defineConfig({
   base: './',
   plugins: [react()],
   // items.json (~800 kB) e inclus în bundle intenționat; aplicația rulează local.
-  build: { chunkSizeWarningLimit: 2000 },
+  // build-ul ajunge în docs/, de unde îl publică GitHub Pages (ramura main, folderul /docs).
+  build: { outDir: '../docs', emptyOutDir: true, chunkSizeWarningLimit: 2000 },
 });

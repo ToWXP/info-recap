@@ -4,7 +4,7 @@ Aplicație pentru pregătirea examenului de Bacalaureat la Informatică, profilu
 
 **Deschide aplicația: https://towxp.github.io/info-recap/**
 
-![Pagina Subiecte](docs/subiecte.png)
+![Pagina Subiecte](screenshots/subiecte.png)
 
 ## Ce poți face
 
@@ -14,7 +14,7 @@ Aplicație pentru pregătirea examenului de Bacalaureat la Informatică, profilu
 - **Ce apare des**: câți itemi a avut fiecare capitol, pe ani (2.636 de itemi etichetați).
 - **Progres**: se salvează în browser și se poate exporta sau importa ca fișier JSON.
 
-![O pagină de recapitulare](docs/recapitulare.png)
+![O pagină de recapitulare](screenshots/recapitulare.png)
 
 ## Pornire pe calculatorul tău
 
@@ -29,7 +29,7 @@ npm run dev
 
 Apoi deschizi adresa afișată în terminal, de obicei http://localhost:5173.
 
-Pentru versiunea finală: `npm run build`, apoi `npm run preview`.
+Pentru versiunea finală: `npm run build`, apoi `npm run preview`. Build-ul ajunge în `docs/`, folderul publicat cu GitHub Pages, deci site-ul se actualizează după ce faci build, commit și push.
 
 ## Structura proiectului
 
@@ -38,6 +38,7 @@ Pentru versiunea finală: `npm run build`, apoi `npm run preview`.
 | `app/` | aplicația (React + Vite); detalii în [app/README.md](app/README.md) |
 | `app/public/subiecte/` | PDF-urile afișate în aplicație |
 | `app/src/data/` | lista sesiunilor, itemii etichetați și capitolele de recapitulare |
+| `docs/` | versiunea publicată a aplicației, generată de `npm run build` (nu se editează de mână) |
 | `downloads/` | PDF-urile originale și textul extras din ele |
 | `analysis/` | formatul datelor și itemii etichetați, pe ani |
 | `tools/` | scripturile Python de descărcare și pregătire a datelor |

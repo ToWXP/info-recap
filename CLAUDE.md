@@ -24,6 +24,8 @@ Run: `cd E:\bac-info\app && npm run dev` (or `npm run build`). Details in `app/R
 - `app/src/data/items.json`: 2,636 tagged items.
 - `app/src/data/recap/<chapterId>.json`: chapter recaps (Format B). They are loaded by glob, and files starting with `_` are ignored (`_sample.json` = format reference).
 - `app/src/`: `App.jsx`, `router.js` (hash routes), `progress.jsx` (localStorage `bac-info-progress-v1`, export/import), `content.js`, `Text.jsx` (inline `code`/**bold** only), `pages/{Subiecte,Viewer,Recap,Frecventa}Page.jsx`.
+- `docs/`: build output, published by GitHub Pages from `main`. `npm run build` empties and regenerates it; never edit it or store anything there. The live site changes only after build + commit + push. Root `index.html` just redirects to `docs/`.
+- `screenshots/`: images used by `README.md`.
 - C++ compiler for checking code snippets: `C:\msys64\ucrt64\bin\g++.exe -std=c++17`.
 
 ## Status (updated 2026-12-18)

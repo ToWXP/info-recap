@@ -1,7 +1,7 @@
 # BAC Informatică – subiecte și recapitulare
 
 Pornire: în folderul `app` rulezi `npm install` (o singură dată), apoi `npm run dev` și deschizi adresa afișată (de obicei http://localhost:5173).
-Versiunea finală: `npm run build` creează folderul `dist/`; o poți vedea cu `npm run preview`.
+Versiunea finală: `npm run build` creează folderul `docs/` din rădăcina proiectului (publicat cu GitHub Pages); o poți vedea cu `npm run preview`.
 
 Unde sunt datele:
 - `public/subiecte/<an>/*.pdf` – PDF-urile subiectelor și baremelor.
